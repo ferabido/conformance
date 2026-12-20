@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //
-// rgit-conformance: ported from git v2.56.1, path t/unit-tests/u-hash.c
+// ferabido-conformance: ported from git v2.56.1, path t/unit-tests/u-hash.c
 // (https://github.com/git/git/blob/v2.56.1/t/unit-tests/u-hash.c).
 // GPL-2.0, see LICENSE.
 //
 // Same cases and expected values as upstream; the clar harness is replaced by
-// Rust tests, git_hash_{init,update,final} by rgit_hash::Hasher.
+// Rust tests, git_hash_{init,update,final} by ferabido_hash::Hasher.
 
-use rgit_hash::{HashKind, Hasher};
+use ferabido_hash::{HashKind, Hasher};
 
 /// Upstream `check_hash_data`: hash `data` with every algorithm and compare
 /// the hex digest. `expected` is in upstream order: SHA-1, SHA-256.

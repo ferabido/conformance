@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-httpd/http-429.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-httpd/http-429.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-httpd/http-429.sh). GPL-2.0, see LICENSE.
 
 # Script to return HTTP 429 Too Many Requests responses for testing retry logic.

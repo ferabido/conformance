@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6600-test-reach.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6600-test-reach.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6600-test-reach.sh). GPL-2.0, see LICENSE.
 
 test_description='basic commit reachability tests'

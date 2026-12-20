@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Conformance runner for rgit (rgit issue #5, ADR 0001).
+# Conformance runner for ferabido (ferabido issue #5, ADR 0001).
 #
-# Runs the ported scripts in t/ against the reference git and against rgit,
+# Runs the ported scripts in t/ against the reference git and against ferabido,
 # records per-case results (TAP), writes STATUS.md and compares against the
 # baseline. See README.md for usage.
 set -euo pipefail
@@ -18,11 +18,11 @@ usage: run [options] [script...]
 Scripts are names in t/ (t0000-basic.sh or t0000); default: all t/t[0-9]*.sh.
 
 Passes:
-  --mode MODE          rgit passes to run: fallback, strict, both or none
-                       (default: fallback if an rgit binary is found, else none)
-  --rgit PATH          rgit binary (default: \$RGIT, else 'rgit' in PATH)
+  --mode MODE          ferabido passes to run: fallback, strict, both or none
+                       (default: fallback if a ferabido binary is found, else none)
+  --ferabido PATH      ferabido binary (default: \$FERABIDO, else 'ferabido' in PATH)
   --reference-only     same as --mode none
-  --implemented FILE   subcommands sent to rgit in fallback mode
+  --implemented FILE   subcommands sent to ferabido in fallback mode
                        (default: implemented.txt)
 
 Results:
@@ -47,10 +47,10 @@ Other:
   -h, --help
 
 Environment:
-  RGIT_CONFORMANCE_CACHE   cache directory (default: ~/.cache/rgit-conformance)
-  RGIT_REFERENCE_SOURCE    where to clone git from
+  FERABIDO_CONFORMANCE_CACHE   cache directory (default: ~/.cache/ferabido-conformance)
+  FERABIDO_REFERENCE_SOURCE    where to clone git from
                            (default: https://github.com/git/git.git)
-  RGIT_REFERENCE_BUILD     use this already-built git tree instead
+  FERABIDO_REFERENCE_BUILD     use this already-built git tree instead
 EOF
 }
 
@@ -59,7 +59,7 @@ note() { echo "run: $*" >&2; }
 
 # ---------------------------------------------------------------- options
 MODE=
-RGIT_BIN=${RGIT:-}
+FERABIDO_BIN=${FERABIDO:-}
 IMPLEMENTED=$ROOT/implemented.txt
 OUT=$ROOT/results
 STATUS_FILE=
@@ -70,7 +70,7 @@ CHECK_STATUS=
 UPDATE_BASELINE=
 HASH=
 REF_FORMAT=
-JOBS=$(nproc 2>/dev/null || echo 4)
+JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 BUILD_ONLY=
 TIMEOUT=1800
 SCRIPTS=()
@@ -80,8 +80,8 @@ do
 	case "$1" in
 	--mode) MODE=$2; shift ;;
 	--mode=*) MODE=${1#*=} ;;
-	--rgit) RGIT_BIN=$2; shift ;;
-	--rgit=*) RGIT_BIN=${1#*=} ;;
+	--ferabido) FERABIDO_BIN=$2; shift ;;
+	--ferabido=*) FERABIDO_BIN=${1#*=} ;;
 	--reference-only) MODE=none ;;
 	--implemented) IMPLEMENTED=$2; shift ;;
 	--out) OUT=$2; shift ;;
@@ -104,6 +104,17 @@ do
 	shift
 done
 
+# macOS has no timeout(1) unless coreutils is installed (then as gtimeout).
+if command -v timeout >/dev/null 2>&1
+then
+	TIMEOUT_CMD=timeout
+elif command -v gtimeout >/dev/null 2>&1
+then
+	TIMEOUT_CMD=gtimeout
+else
+	die "timeout(1) not found (macOS: brew install coreutils)"
+fi
+
 # A variant name keeps results of whole-suite switches apart.
 VARIANT=$(printf '%s\n' $HASH $REF_FORMAT | paste -sd- -)
 if test -z "$VARIANT"
@@ -115,27 +126,27 @@ else
 fi
 : "${STATUS_FILE:=$ROOT/STATUS$suffix.md}"
 : "${BASELINE:=$ROOT/baseline$suffix.txt}"
-CACHE=${RGIT_CONFORMANCE_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/rgit-conformance}
-# The reference is built without Rust (NO_RUST) until rgit supports
-# extensions.compatObjectFormat (rgit #12): with Rust, test-lib sets the RUST
+CACHE=${FERABIDO_CONFORMANCE_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/ferabido-conformance}
+# The reference is built without Rust (NO_RUST) until ferabido supports
+# extensions.compatObjectFormat (ferabido #12): with Rust, test-lib sets the RUST
 # prerequisite and scripts like t1006 switch their repositories to a compat
-# object format that rgit refuses. The suffix keeps old Rust builds out.
-REF_BUILD=${RGIT_REFERENCE_BUILD:-$CACHE/git-$REF_VERSION-norust}
+# object format that ferabido refuses. The suffix keeps old Rust builds out.
+REF_BUILD=${FERABIDO_REFERENCE_BUILD:-$CACHE/git-$REF_VERSION-norust}
 RES=$OUT/$VARIANT
 
 # ---------------------------------------------------------------- reference build
 # Builds git $REF_VERSION including t/helper/test-tool with `make` (NO_RUST).
 # The runner never looks at git's sources, it only runs the build.
 build_reference() {
-	if test -f "$REF_BUILD/.rgit-conformance-built"
+	if test -f "$REF_BUILD/.ferabido-conformance-built"
 	then
 		return 0
 	fi
-	if test -n "${RGIT_REFERENCE_BUILD:-}"
+	if test -n "${FERABIDO_REFERENCE_BUILD:-}"
 	then
-		die "RGIT_REFERENCE_BUILD=$REF_BUILD is not a finished build"
+		die "FERABIDO_REFERENCE_BUILD=$REF_BUILD is not a finished build"
 	fi
-	local src=${RGIT_REFERENCE_SOURCE:-https://github.com/git/git.git}
+	local src=${FERABIDO_REFERENCE_SOURCE:-https://github.com/git/git.git}
 	case "$src" in
 	/*) src=file://$src ;;
 	esac
@@ -156,14 +167,14 @@ build_reference() {
 	fi
 	test -x "$REF_BUILD/t/helper/test-tool" ||
 		die "build finished without t/helper/test-tool"
-	"$REF_BUILD/git" version >"$REF_BUILD/.rgit-conformance-built"
-	note "built $(cat "$REF_BUILD/.rgit-conformance-built")"
+	"$REF_BUILD/git" version >"$REF_BUILD/.ferabido-conformance-built"
+	note "built $(cat "$REF_BUILD/.ferabido-conformance-built")"
 }
 
 # ---------------------------------------------------------------- windows
 # On Windows (MSYS2 / Git Bash) the programs are native .exe files, which only
-# run from a name ending in .exe when another native program starts them (rgit
-# starts `git` itself). A symbolic link to rgit.exe called `git` is not enough
+# run from a name ending in .exe when another native program starts them (ferabido
+# starts `git` itself). A symbolic link to ferabido.exe called `git` is not enough
 # there, so link_prog gives such programs a hard link (or copy) with the .exe
 # suffix. Everywhere else it is the plain `ln -s` the runner always used.
 case $(uname -s) in
@@ -188,49 +199,49 @@ link_prog() {
 }
 
 # ---------------------------------------------------------------- install dirs
-# Directory used as GIT_TEST_INSTALLED for the rgit passes.
+# Directory used as GIT_TEST_INSTALLED for the ferabido passes.
 #
 # fallback: `git` and the dashed programs are a wrapper. Calls that match a
-#   line of implemented.txt go to rgit, everything else to the reference git.
+#   line of implemented.txt go to ferabido, everything else to the reference git.
 #   Every call is appended to the TAP file of the running script, as
-#   "# rgit-routed: <matching implemented.txt line>" or
-#   "# rgit-forwarded: <subcommand>", so the parser can attribute it to the
+#   "# ferabido-routed: <matching implemented.txt line>" or
+#   "# ferabido-forwarded: <subcommand>", so the parser can attribute it to the
 #   test case that follows.
 # Both: `test-tool` is the dispatcher test-tool/test-tool (see TEST-TOOL.md);
-#   its substitutes use rgit-test-tool when one is found next to rgit.
-# strict: `git` is rgit. Until rgit answers `--exec-path` (rgit #73) a small
-#   shim answers it with the install directory and execs rgit for the rest.
-# `git-http-backend` is the CGI lib-httpd.sh's Apache runs (rgit #692), see
+#   its substitutes use ferabido-test-tool when one is found next to ferabido.
+# strict: `git` is ferabido. Until ferabido answers `--exec-path` (ferabido #73) a small
+#   shim answers it with the install directory and execs ferabido for the rest.
+# `git-http-backend` is the CGI lib-httpd.sh's Apache runs (ferabido #692), see
 # make_httpd_wrapper.
 DASHED="git-upload-pack git-receive-pack git-upload-archive git-http-backend"
-# legacy hand-off, owner decision 2026-12-01: rgit hands these commands to an
-# installed git-<cmd> (rgit #710). Both install directories carry them, as for
-# a user who installed rgit plus git-svn/git-p4/...: strict links the
-# reference build's programs (they find rgit as `git` through PATH), fallback
+# legacy hand-off, owner decision 2026-12-01: ferabido hands these commands to an
+# installed git-<cmd> (ferabido #710). Both install directories carry them, as for
+# a user who installed ferabido plus git-svn/git-p4/...: strict links the
+# reference build's programs (they find ferabido as `git` through PATH), fallback
 # links the wrapper (forwarded to the reference program, logged). Being in
 # GIT_TEST_INSTALLED, they are also on PATH (cvs runs git-cvsserver from PATH).
 LEGACY="git-svn git-p4 git-cvsimport git-cvsexportcommit git-cvsserver git-archimport git-quiltimport git-instaweb git-web--browse"
 
 # The native wrapper (fallback-git/fallback-git.c), same behaviour as the bash
 # one below. It is what the fallback pass uses on Windows, where test-lib wants
-# a native git.exe and rgit cannot start a script as `git`; elsewhere only with
-# RGIT_FALLBACK_NATIVE=1 (selftest/fallback-wrapper.sh compares the two).
+# a native git.exe and ferabido cannot start a script as `git`; elsewhere only with
+# FERABIDO_FALLBACK_NATIVE=1 (selftest/fallback-wrapper.sh compares the two).
 make_fallback_native_install() {
-	local dir=$1 cc=${CC:-gcc} exe= libs= d rgit ref impl sh
+	local dir=$1 cc=${CC:-gcc} exe= libs= d ferabido ref impl sh
 	rm -rf "$dir"
 	mkdir -p "$dir"
 	command -v "$cc" >/dev/null 2>&1 || die "the native fallback wrapper needs a C compiler ($cc)"
 	if test -n "$ON_WINDOWS"
 	then
 		exe=.exe libs=-lshell32
-		rgit=$(cygpath -m "$RGIT_BIN") ref=$(cygpath -m "$REF_BUILD")
+		ferabido=$(cygpath -m "$FERABIDO_BIN") ref=$(cygpath -m "$REF_BUILD")
 		impl=$(cygpath -m "$IMPLEMENTED") sh=$(cygpath -m "$(command -v sh)")
 	else
-		rgit=$RGIT_BIN ref=$REF_BUILD impl=$IMPLEMENTED sh=$(command -v sh)
+		ferabido=$FERABIDO_BIN ref=$REF_BUILD impl=$IMPLEMENTED sh=$(command -v sh)
 	fi
 	"$cc" -O2 -o "$dir/git$exe" "$ROOT/fallback-git/fallback-git.c" $libs ||
 		die "cannot build fallback-git/fallback-git.c"
-	printf 'RGIT=%s\nREF=%s\nIMPLEMENTED=%s\nSH=%s\n' "$rgit" "$ref" "$impl" "$sh" >"$dir/.fallback-git.conf"
+	printf 'FERABIDO=%s\nREF=%s\nIMPLEMENTED=%s\nSH=%s\n' "$ferabido" "$ref" "$impl" "$sh" >"$dir/.fallback-git.conf"
 	for d in $DASHED scalar $LEGACY
 	do
 		link_prog "$dir/git" "$dir/$d"
@@ -240,7 +251,7 @@ make_fallback_native_install() {
 
 make_fallback_install() {
 	local dir=$1
-	if test -n "$ON_WINDOWS" || test -n "${RGIT_FALLBACK_NATIVE:-}"
+	if test -n "$ON_WINDOWS" || test -n "${FERABIDO_FALLBACK_NATIVE:-}"
 	then
 		make_fallback_native_install "$dir"
 		return
@@ -249,8 +260,8 @@ make_fallback_install() {
 	mkdir -p "$dir"
 	{
 		echo '#!/usr/bin/env bash'
-		echo '# Generated by rgit-conformance/run: fallback-mode git wrapper.'
-		printf 'RGIT=%q\nREF=%q\nIMPLEMENTED=%q\n' "$RGIT_BIN" "$REF_BUILD" "$IMPLEMENTED"
+		echo '# Generated by ferabido-conformance/run: fallback-mode git wrapper.'
+		printf 'FERABIDO=%q\nREF=%q\nIMPLEMENTED=%q\n' "$FERABIDO_BIN" "$REF_BUILD" "$IMPLEMENTED"
 		cat <<-'EOF'
 		shopt -s extglob
 		name=${0##*/}
@@ -258,7 +269,7 @@ make_fallback_install() {
 		args=()
 		case "$name" in
 		git-*) sub=${name#git-}; args=("$@") ;;
-		scalar) sub=scalar; args=("$@") ;;  # rgit #824
+		scalar) sub=scalar; args=("$@") ;;  # ferabido #824
 		*)
 			info=
 			skip=
@@ -323,15 +334,15 @@ make_fallback_install() {
 		fi
 		if test -n "$matched"
 		then
-			if test -n "${RGIT_CONFORMANCE_TAP:-}"
+			if test -n "${FERABIDO_CONFORMANCE_TAP:-}"
 			then
-				printf '# rgit-routed: %s\n' "$matched" >>"$RGIT_CONFORMANCE_TAP"
+				printf '# ferabido-routed: %s\n' "$matched" >>"$FERABIDO_CONFORMANCE_TAP"
 			fi
-			exec -a "$name" "$RGIT" "$@"
+			exec -a "$name" "$FERABIDO" "$@"
 		fi
-		if test -n "${RGIT_CONFORMANCE_TAP:-}"
+		if test -n "${FERABIDO_CONFORMANCE_TAP:-}"
 		then
-			printf '# rgit-forwarded: %s\n' "$sub" >>"$RGIT_CONFORMANCE_TAP"
+			printf '# ferabido-forwarded: %s\n' "$sub" >>"$FERABIDO_CONFORMANCE_TAP"
 		fi
 		: "${GIT_EXEC_PATH:=$REF}"
 		export GIT_EXEC_PATH
@@ -350,32 +361,32 @@ make_strict_install() {
 	local dir=$1
 	rm -rf "$dir"
 	mkdir -p "$dir"
-	if "$RGIT_BIN" --exec-path >/dev/null 2>&1
+	if "$FERABIDO_BIN" --exec-path >/dev/null 2>&1
 	then
-		link_prog "$RGIT_BIN" "$dir/git"
+		link_prog "$FERABIDO_BIN" "$dir/git"
 	else
-		# rgit: stub until rgit implements --exec-path (rgit #73).
+		# ferabido: stub until ferabido implements --exec-path (ferabido #73).
 		{
 			echo '#!/usr/bin/env bash'
-			echo '# Generated by rgit-conformance/run: strict-mode shim, only'
-			echo '# answers --exec-path until rgit implements it (rgit #73).'
-			printf 'RGIT=%q\nDIR=%q\n' "$RGIT_BIN" "$dir"
+			echo '# Generated by ferabido-conformance/run: strict-mode shim, only'
+			echo '# answers --exec-path until ferabido implements it (ferabido #73).'
+			printf 'FERABIDO=%q\nDIR=%q\n' "$FERABIDO_BIN" "$dir"
 			cat <<-'EOF'
 			if test "$#" = 1 && test "$1" = --exec-path
 			then
 				echo "$DIR"
 				exit 0
 			fi
-			exec -a "${0##*/}" "$RGIT" "$@"
+			exec -a "${0##*/}" "$FERABIDO" "$@"
 			EOF
 		} >"$dir/git"
 		chmod +x "$dir/git"
 		echo "exec-path stubbed" >"$dir/.stubbed"
 	fi
-	# rgit's own git-sh-setup / git-sh-i18n (rgit #432); older rgit
+	# ferabido's own git-sh-setup / git-sh-i18n (ferabido #432); older ferabido
 	# without the option simply has none.
-	"$RGIT_BIN" --install-shell-libs="$dir" 2>/dev/null || :
-	link_prog "$RGIT_BIN" "$dir/scalar"  # rgit #824
+	"$FERABIDO_BIN" --install-shell-libs="$dir" 2>/dev/null || :
+	link_prog "$FERABIDO_BIN" "$dir/scalar"  # ferabido #824
 	for d in $DASHED
 	do
 		if test -n "$ON_WINDOWS"; then link_prog "$dir/git" "$dir/$d"; else ln -s git "$dir/$d"; fi
@@ -388,7 +399,7 @@ make_strict_install() {
 	# The reference build tree also holds the script sources (git-*.perl,
 	# git-*.sh, git-*.py) and a few helpers; `git --list-cmds=main` lists
 	# them, so t1517 numbers its cases by them. Link them too, so the strict
-	# install lists the same commands (rgit-conformance, t1517).
+	# install lists the same commands (ferabido-conformance, t1517).
 	for d in "$REF_BUILD"/git-*.perl "$REF_BUILD"/git-*.sh "$REF_BUILD"/git-*.py \
 		"$REF_BUILD"/git-remote-ftp "$REF_BUILD"/git-remote-ftps "$REF_BUILD"/git-sh-i18n--envsubst \
 		"$REF_BUILD"/git-remote-ftp.exe "$REF_BUILD"/git-remote-ftps.exe "$REF_BUILD"/git-sh-i18n--envsubst.exe
@@ -400,7 +411,7 @@ make_strict_install() {
 }
 
 # ---------------------------------------------------------------- build overlay
-# GIT_BUILD_DIR for the rgit passes (rgit #706): symbolic links to the
+# GIT_BUILD_DIR for the ferabido passes (ferabido #706): symbolic links to the
 # reference build, except t/helper/test-tool, which is the dispatcher.
 # t0210-t0213 put $GIT_BUILD_DIR/t/helper in front of PATH themselves, so with
 # the reference build there they would never reach the dispatcher. The
@@ -428,12 +439,12 @@ make_build_overlay() {
 }
 
 # ---------------------------------------------------------------- web server
-# LIB_HTTPD_PATH for the rgit passes (rgit #692): lib-httpd.sh's apache.conf
+# LIB_HTTPD_PATH for the ferabido passes (ferabido #692): lib-httpd.sh's apache.conf
 # serves ${GIT_EXEC_PATH}/git-http-backend, and GIT_EXEC_PATH is the reference
 # build in fallback mode (where it must stay, the forwarded calls need it) and
-# rgit's own directory in strict mode. The wrapper starts the web server lib-
+# ferabido's own directory in strict mode. The wrapper starts the web server lib-
 # httpd.sh would use with GIT_EXEC_PATH set to the install directory, so the
-# CGI is the install directory's git-http-backend: rgit in strict mode, the
+# CGI is the install directory's git-http-backend: ferabido in strict mode, the
 # fallback wrapper (routed by implemented.txt) in fallback mode. Without a web
 # server no wrapper is written and lib-httpd.sh skips as before.
 REAL_HTTPD=
@@ -471,8 +482,8 @@ make_httpd_wrapper() {
 	test -n "$REAL_HTTPD" || return 0
 	{
 		echo '#!/bin/sh'
-		echo '# Generated by rgit-conformance/run: web server for lib-httpd.sh'
-		echo '# whose CGI git-http-backend is the install directory (rgit #692).'
+		echo '# Generated by ferabido-conformance/run: web server for lib-httpd.sh'
+		echo '# whose CGI git-http-backend is the install directory (ferabido #692).'
 		printf 'GIT_EXEC_PATH=%q\nexport GIT_EXEC_PATH\n' "$install"
 		printf 'exec %q "$@"\n' "$REAL_HTTPD"
 	} >"$file"
@@ -480,7 +491,7 @@ make_httpd_wrapper() {
 }
 
 # ---------------------------------------------------------------- TAP parsing
-# Turns raw TAP (plus "# rgit-forwarded:" and "# rgit-routed:" lines) into
+# Turns raw TAP (plus "# ferabido-forwarded:" and "# ferabido-routed:" lines) into
 #   <num> TAB <status> TAB <forwarded,commands|-> TAB <routed; patterns|-> TAB <description>
 # status: pass, fail, skip, todo (known breakage), fixed (known breakage vanished)
 # and a meta file with the script state.
@@ -501,8 +512,8 @@ parse_tap() {
 		delete set
 		return s == "" ? "-" : s
 	}
-	/^# rgit-forwarded: / { fw[$3] = 1; next }
-	/^# rgit-routed: / { r = $0; sub(/^# rgit-routed: /, "", r); gsub(/\t/, " ", r); rt[r] = 1; next }
+	/^# ferabido-forwarded: / { fw[$3] = 1; next }
+	/^# ferabido-routed: / { r = $0; sub(/^# ferabido-routed: /, "", r); gsub(/\t/, " ", r); rt[r] = 1; next }
 	/^(not )?ok [0-9]+/ {
 		line = $0
 		notok = (line ~ /^not /)
@@ -560,7 +571,7 @@ run_one() {
 	: >"$tap"
 	local -a env=(
 		TEST_OUTPUT_DIRECTORY="$dir/output"
-		RGIT_CONFORMANCE_TAP="$tap"
+		FERABIDO_CONFORMANCE_TAP="$tap"
 	)
 	test -n "$HASH" && env+=(GIT_TEST_DEFAULT_HASH="$HASH")
 	test -n "$REF_FORMAT" && env+=(GIT_TEST_DEFAULT_REF_FORMAT="$REF_FORMAT")
@@ -576,13 +587,13 @@ run_one() {
 			REF_TEST_TOOL="${REF_TEST_TOOL:-$REF_BUILD/t/helper/test-tool}"
 		)
 		# In fallback mode `git version` goes to the reference git, while the
-		# trace2 substitute reports rgit's version (t0210-t0213, rgit #706).
+		# trace2 substitute reports ferabido's version (t0210-t0213, ferabido #706).
 		test "$pass" = fallback &&
-			env+=(RGIT_TEST_TOOL_DISABLE="${RGIT_TEST_TOOL_DISABLE:+$RGIT_TEST_TOOL_DISABLE }trace2")
+			env+=(FERABIDO_TEST_TOOL_DISABLE="${FERABIDO_TEST_TOOL_DISABLE:+$FERABIDO_TEST_TOOL_DISABLE }trace2")
 		test -x "$RES/httpd-$pass" && env+=(LIB_HTTPD_PATH="$RES/httpd-$pass")
-		if test -z "${RGIT_TEST_TOOL:-}" && test -x "${RGIT_BIN%/*}/rgit-test-tool"
+		if test -z "${FERABIDO_TEST_TOOL:-}" && test -x "${FERABIDO_BIN%/*}/ferabido-test-tool"
 		then
-			env+=(RGIT_TEST_TOOL="${RGIT_BIN%/*}/rgit-test-tool")
+			env+=(FERABIDO_TEST_TOOL="${FERABIDO_BIN%/*}/ferabido-test-tool")
 		fi
 		;;
 	esac
@@ -590,7 +601,7 @@ run_one() {
 	(
 		cd "$ROOT/t" &&
 		env "${env[@]}" \
-			timeout "$TIMEOUT" "${TEST_SHELL:-/bin/sh}" "./$script" </dev/null >>"$tap" 2>"$dir/$script.stderr"
+			$TIMEOUT_CMD "$TIMEOUT" "${TEST_SHELL:-/bin/sh}" "./$script" </dev/null >>"$tap" 2>"$dir/$script.stderr"
 	) || rc=$?
 	parse_tap "$tap" "$dir/$script.tsv" "$dir/$script.meta" "$rc"
 	local state
@@ -622,7 +633,7 @@ meta_get() {
 
 # Combined per-case table for one script:
 #   num ref fallback strict forwarded routed description
-# rgit columns: pass/fail/skip/todo/fixed, "excluded" when the case is not a
+# ferabido columns: pass/fail/skip/todo/fixed, "excluded" when the case is not a
 # valid check (reference did not pass), "missing" when the case did not run,
 # "-" when the pass was not run.
 combine() {
@@ -659,18 +670,18 @@ write_status() {
 		test "$VARIANT" = default || echo "Variant: \`$VARIANT\`."
 		echo
 		echo "- **reference**: the script run against the reference git. A case that does not"
-		echo "  pass there is not a valid check and is excluded from the rgit columns."
-		echo "- **fallback**: calls that match a line of \`implemented.txt\` run rgit, all other"
+		echo "  pass there is not a valid check and is excluded from the ferabido columns."
+		echo "- **fallback**: calls that match a line of \`implemented.txt\` run ferabido, all other"
 		echo "  calls are forwarded to the reference git (both listed per case below)."
-		echo "  **via rgit** counts the passing valid cases in which at least one call ran rgit."
-		echo "- **strict**: everything runs through rgit."
+		echo "  **via ferabido** counts the passing valid cases in which at least one call ran ferabido."
+		echo "- **strict**: everything runs through ferabido."
 		echo "- **skipped (prereq)**: the reference pass skipped the whole script, or the rest"
 		echo "  of it, for a missing prerequisite (e.g. no web server for \`lib-httpd.sh\`)."
 		echo "  Those cases are not counted as valid and never as passed."
 		echo
 		echo "## Summary"
 		echo
-		echo "| Script | Cases | Valid | Invalid (ref. fails) | Skipped/TODO | fallback pass | via rgit | strict pass |"
+		echo "| Script | Cases | Valid | Invalid (ref. fails) | Skipped/TODO | fallback pass | via ferabido | strict pass |"
 		echo "|---|---:|---:|---:|---:|---:|---:|---:|"
 		local script tc=0 tv=0 ti=0 ts=0 tf=0 tr=0 tsp=0 fbrun=0 strun=0
 		local rows=() details=()
@@ -733,7 +744,7 @@ write_status() {
 		done < <(all_scripts)
 		echo "| **Total** | $tc | $tv | $ti | $ts | $tf/$tv | $tr | $tsp/$tv |"
 		echo
-		echo "## Calls routed to rgit (fallback)"
+		echo "## Calls routed to ferabido (fallback)"
 		echo
 		echo "Lines of \`implemented.txt\` that matched at least one call, with the number of"
 		echo "cases in which they matched."
@@ -772,7 +783,7 @@ write_status() {
 			echo
 			echo "<details><summary>$script</summary>"
 			echo
-			echo "| # | Test | reference | fallback | strict | forwarded | rgit |"
+			echo "| # | Test | reference | fallback | strict | forwarded | ferabido |"
 			echo "|---:|---|---|---|---|---|---|"
 			combine "$script" | awk -F'\t' '{
 				d = $7; gsub(/\|/, "\\|", d); gsub(/</, "\\&lt;", d)
@@ -811,7 +822,7 @@ update_baseline() {
 	local tmp mode script
 	tmp=$(mktemp)
 	{
-		echo "# Cases that pass against rgit, generated by ./run --update-baseline."
+		echo "# Cases that pass against ferabido, generated by ./run --update-baseline."
 		echo "# A case listed here that no longer passes is a regression (./run --check)."
 		echo "# <mode> <script> <case numbers>"
 		for mode in fallback strict
@@ -850,13 +861,13 @@ check_baseline() {
 		do
 			st=$(printf '%s\n' "$c" | awk -F'\t' -v n="$n" -v c="$col" '$1 == n { print $c }')
 			# t1517 generates two cases per command from the strict list of
-			# commands, so every new rgit command shifts the numbers. A known
+			# commands, so every new ferabido command shifts the numbers. A known
 			# breakage (todo) landing on a formerly passing number is that
 			# shift, not a regression (#42). The same holds for a known
-			# breakage rgit passes (fixed): it was never a passing case
+			# breakage ferabido passes (fixed): it was never a passing case
 			# under that number before (e.g. `submodule --help-all`, which
-			# fails in git and passes since rgit implements submodule).
-			# t0450 numbers its cases by rgit's --list-cmds=builtins in the
+			# fails in git and passes since ferabido implements submodule).
+			# t0450 numbers its cases by ferabido's --list-cmds=builtins in the
 			# same way: a new builtin moves known breakages (todo/fixed) and
 			# skipped helpers (skip) onto formerly passing numbers.
 			if { test "$script" = t1517-outside-repo.sh &&
@@ -903,12 +914,12 @@ fi
 
 if test -z "$MODE"
 then
-	if test -n "$RGIT_BIN" || command -v rgit >/dev/null 2>&1
+	if test -n "$FERABIDO_BIN" || command -v ferabido >/dev/null 2>&1
 	then
 		MODE=fallback
 	else
 		MODE=none
-		note "no rgit binary found (--rgit or \$RGIT), running the reference pass only"
+		note "no ferabido binary found (--ferabido or \$FERABIDO), running the reference pass only"
 	fi
 fi
 case "$MODE" in
@@ -919,9 +930,9 @@ both) PASSES=(fallback strict) ;;
 esac
 if test ${#PASSES[@]} -gt 0
 then
-	test -n "$RGIT_BIN" || RGIT_BIN=$(command -v rgit) || die "no rgit binary"
-	RGIT_BIN=$(cd "$(dirname "$RGIT_BIN")" && pwd)/$(basename "$RGIT_BIN")
-	test -x "$RGIT_BIN" || die "$RGIT_BIN is not executable"
+	test -n "$FERABIDO_BIN" || FERABIDO_BIN=$(command -v ferabido) || die "no ferabido binary"
+	FERABIDO_BIN=$(cd "$(dirname "$FERABIDO_BIN")" && pwd)/$(basename "$FERABIDO_BIN")
+	test -x "$FERABIDO_BIN" || die "$FERABIDO_BIN is not executable"
 	IMPLEMENTED=$(cd "$(dirname "$IMPLEMENTED")" && pwd)/$(basename "$IMPLEMENTED")
 fi
 
@@ -929,7 +940,7 @@ fi
 SEL=()
 if test ${#SCRIPTS[@]} -eq 0
 then
-	mapfile -t SEL < <(all_scripts)
+	while IFS= read -r s; do SEL+=("$s"); done < <(all_scripts)  # no mapfile: bash 3.2 on macOS
 else
 	for s in "${SCRIPTS[@]}"
 	do
@@ -955,7 +966,7 @@ do
 	make_httpd_wrapper "$RES/httpd-$p" "$RES/install-$p"
 done
 test -f "$RES/install-strict/.stubbed" &&
-	note "strict: rgit does not answer --exec-path yet, using a shim (rgit #73)"
+	note "strict: ferabido does not answer --exec-path yet, using a shim (ferabido #73)"
 
 for p in reference "${PASSES[@]}"
 do

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4073-diff-stat-name-width.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4073-diff-stat-name-width.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4073-diff-stat-name-width.sh). GPL-2.0, see LICENSE.
 
 test_description='git-diff check diffstat filepaths length when containing UTF-8 chars'

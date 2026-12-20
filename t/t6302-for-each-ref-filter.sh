@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6302-for-each-ref-filter.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6302-for-each-ref-filter.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6302-for-each-ref-filter.sh). GPL-2.0, see LICENSE.
 
 test_description='test for-each-refs usage of ref-filter APIs'

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t2200-add-update.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t2200-add-update.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t2200-add-update.sh). GPL-2.0, see LICENSE.
 
 test_description='git add -u

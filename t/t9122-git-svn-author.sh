@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9122-git-svn-author.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9122-git-svn-author.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9122-git-svn-author.sh). GPL-2.0, see LICENSE.
 
 test_description='git svn authorship'

@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-chunk/corrupt-chunk-file.pl
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-chunk/corrupt-chunk-file.pl
 # (https://github.com/git/git/blob/v2.56.1/t/lib-chunk/corrupt-chunk-file.pl). GPL-2.0, see LICENSE.
 
 my ($chunk, $seek, $bytes) = @ARGV;

@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-bitmap.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-bitmap.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-bitmap.sh). GPL-2.0, see LICENSE.
 # Helpers for scripts testing bitmap functionality; see t5310 for
 # example usage.

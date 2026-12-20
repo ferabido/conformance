@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/test-lib-github-workflow-markup.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/test-lib-github-workflow-markup.sh
 # (https://github.com/git/git/blob/v2.56.1/t/test-lib-github-workflow-markup.sh). GPL-2.0, see LICENSE.
 # Library of functions to mark up test scripts' output suitable for
 # pretty-printing it in GitHub workflows.

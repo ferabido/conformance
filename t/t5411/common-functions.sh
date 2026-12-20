@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/common-functions.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/common-functions.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/common-functions.sh). GPL-2.0, see LICENSE.
 # Create commits in <repo> and assign each commit's oid to shell variables
 # given in the arguments (A, B, and C). E.g.:

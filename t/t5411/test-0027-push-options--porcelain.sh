@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0027-push-options--porcelain.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0027-push-options--porcelain.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/test-0027-push-options--porcelain.sh). GPL-2.0, see LICENSE.
 test_expect_success "setup proc-receive hook and disable push-options ($PROTOCOL/porcelain)" '
 	git -C "$upstream" config receive.advertisePushOptions false &&

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t7519/fsmonitor-env
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t7519/fsmonitor-env
 # (https://github.com/git/git/blob/v2.56.1/t/t7519/fsmonitor-env). GPL-2.0, see LICENSE.
 #
 # An test hook script to integrate with git to test fsmonitor.

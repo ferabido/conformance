@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9350-fast-export.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9350-fast-export.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9350-fast-export.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2007 Johannes E. Schindelin

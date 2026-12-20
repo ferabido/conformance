@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-diff-data.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-diff-data.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-diff-data.sh). GPL-2.0, see LICENSE.
 COPYING_test_data () {
 	cat <<\EOF

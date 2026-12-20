@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5815-submodule-protos.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5815-submodule-protos.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5815-submodule-protos.sh). GPL-2.0, see LICENSE.
 
 test_description='test protocol filtering with submodules'

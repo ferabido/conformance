@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6017-rev-list-stdin.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6017-rev-list-stdin.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6017-rev-list-stdin.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2009, Junio C Hamano

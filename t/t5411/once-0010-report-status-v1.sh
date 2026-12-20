@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/once-0010-report-status-v1.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/once-0010-report-status-v1.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/once-0010-report-status-v1.sh). GPL-2.0, see LICENSE.
 test_expect_success "setup receive.procReceiveRefs" '
 	git -C "$upstream" config --add receive.procReceiveRefs refs/for

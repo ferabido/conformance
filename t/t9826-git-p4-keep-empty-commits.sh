@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9826-git-p4-keep-empty-commits.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9826-git-p4-keep-empty-commits.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9826-git-p4-keep-empty-commits.sh). GPL-2.0, see LICENSE.
 
 test_description='Clone repositories and keep empty commits'

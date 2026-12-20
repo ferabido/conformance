@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4074-diff-shifted-matched-group.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4074-diff-shifted-matched-group.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4074-diff-shifted-matched-group.sh). GPL-2.0, see LICENSE.
 
 test_description='shifted diff groups re-diffing during histogram diff'

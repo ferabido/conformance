@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Ported C unit tests (unit/, rgit issue #8) against rgit main. Cargo.lock is
-# not committed, so every run resolves the current rgit main.
+# Ported C unit tests (unit/, ferabido issue #8) against ferabido main. Cargo.lock is
+# not committed, so every run resolves the current ferabido main.
 name: unit
 
 on:
@@ -26,19 +26,19 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
-      - name: Check out rgit main
+      - name: Check out ferabido main
         uses: actions/checkout@v4
         with:
-          repository: BaamStudios/rgit
+          repository: ferabido/ferabido
           ref: main
-          path: rgit-main
-      - name: The test crate is not in rgit's dependency graph
+          path: ferabido-main
+      - name: The test crate is not in ferabido's dependency graph
         run: |
-          # The GPL test crate must never reach the rgit binary (ADR 0001).
-          cargo tree --locked --manifest-path ../rgit-main/Cargo.toml \
-            --workspace -e all --prefix none >../rgit-tree.txt
-          test -s ../rgit-tree.txt
-          if grep -q '^rgit-unit-conformance ' ../rgit-tree.txt; then
-            echo "rgit-unit-conformance is in rgit's dependency graph" >&2
+          # The GPL test crate must never reach the ferabido binary (ADR 0001).
+          cargo tree --locked --manifest-path ../ferabido-main/Cargo.toml \
+            --workspace -e all --prefix none >../ferabido-tree.txt
+          test -s ../ferabido-tree.txt
+          if grep -q '^ferabido-unit-conformance ' ../ferabido-tree.txt; then
+            echo "ferabido-unit-conformance is in ferabido's dependency graph" >&2
             exit 1
           fi

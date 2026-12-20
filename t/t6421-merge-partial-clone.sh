@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6421-merge-partial-clone.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6421-merge-partial-clone.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6421-merge-partial-clone.sh). GPL-2.0, see LICENSE.
 
 test_description="limiting blob downloads when merging with partial clones"

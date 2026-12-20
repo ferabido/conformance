@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/test-lib-functions.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/test-lib-functions.sh
 # (https://github.com/git/git/blob/v2.56.1/t/test-lib-functions.sh). GPL-2.0, see LICENSE.
 # Library of functions shared by all tests scripts, included by
 # test-lib.sh.

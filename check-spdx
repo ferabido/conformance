@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# License guard (rgit #241): this repository is GPL-2.0-only.
+# License guard (ferabido #241): this repository is GPL-2.0-only.
 #
 #   - Every file under t/ is either imported from git (the header written by
 #     `import` in its first three lines, or listed in t/BINARY-FILES) and keeps
-#     upstream's notice, or is rgit's own and needs the GPL-2.0-only SPDX line.
+#     upstream's notice, or is ferabido's own and needs the GPL-2.0-only SPDX line.
 #   - Outside t/, every script or source file (shebang, or .sh .py .pl .rs
 #     .toml .yml .yaml) carries `# SPDX-License-Identifier: GPL-2.0-only`
 #     (`// ...` in Rust) in its first three lines. Data and documentation
 #     (.md .txt .tsv, LICENSE, ...) need no header.
 #   - No tracked file declares an MIT SPDX identifier: MIT material belongs in
-#     rgit, GPL material only here.
+#     ferabido, GPL material only here.
 #
 # usage: ./check-spdx [<repository>]    (default: this checkout)
 set -euo pipefail
@@ -19,7 +19,7 @@ cd "${1:-$(dirname "${BASH_SOURCE[0]}")}"
 cd "$(git rev-parse --show-toplevel)"
 
 spdx='SPDX-License-Identifier: GPL-2.0-only'
-imported='^# rgit-conformance: .* from git v[0-9]'
+imported='^# ferabido-conformance: .* from git v[0-9]'
 fail=0
 err() { echo "error: $1" >&2; fail=1; }
 
@@ -68,13 +68,13 @@ if matches=$(git grep -l -I -E "$mit" -- .)
 then
 	while IFS= read -r f
 	do
-		err "$f: MIT SPDX identifier; rgit-conformance is GPL-2.0-only"
+		err "$f: MIT SPDX identifier; ferabido-conformance is GPL-2.0-only"
 	done <<<"$matches"
 fi
 
 if test $fail -ne 0
 then
-	echo "SPDX check failed (rgit #241)." >&2
+	echo "SPDX check failed (ferabido #241)." >&2
 	exit 1
 fi
 echo "SPDX check passed."

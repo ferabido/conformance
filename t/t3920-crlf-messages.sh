@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3920-crlf-messages.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3920-crlf-messages.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3920-crlf-messages.sh). GPL-2.0, see LICENSE.
 
 test_description='Test ref-filter and pretty APIs for commit and tag messages using CRLF'

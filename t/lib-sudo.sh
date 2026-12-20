@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-sudo.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-sudo.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-sudo.sh). GPL-2.0, see LICENSE.
 # Helpers for running git commands under sudo.
 

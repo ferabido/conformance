@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5566-push-group.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5566-push-group.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5566-push-group.sh). GPL-2.0, see LICENSE.
 
 test_description='push to remote group'

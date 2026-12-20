@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0032-report-with-options.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0032-report-with-options.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/test-0032-report-with-options.sh). GPL-2.0, see LICENSE.
 test_expect_success "setup proc-receive hook (option without matching ok, $PROTOCOL)" '
 	test_hook -C "$upstream" --clobber proc-receive <<-EOF

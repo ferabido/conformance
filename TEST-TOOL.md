@@ -1,26 +1,26 @@
-# test-tool in rgit runs
+# test-tool in ferabido runs
 
 Upstream scripts call `test-tool`, git's C test helper. In the reference pass
-the scripts use the reference build's `test-tool` as they are. In the rgit pass
+the scripts use the reference build's `test-tool` as they are. In the ferabido pass
 some subcommands would only test the reference build's own library code, so
-they get substitutes that ask rgit for the answer (rgit issue #6, ADR 0001).
+they get substitutes that ask ferabido for the answer (ferabido issue #6, ADR 0001).
 
 Substitutes are written from **observed behaviour only**: the usage text of the
 reference `test-tool <cmd> -h`, its output for the inputs the scripts use, and
 the scripts themselves. git's `t/helper/*.c` is implementation code and is never
-read (rgit `CLEANROOM.md`).
+read (ferabido `CLEANROOM.md`).
 
 ## Classes
 
-| Class | Meaning | In the rgit pass |
+| Class | Meaning | In the ferabido pass |
 |---|---|---|
 | A | Neutral utility (`chmtime`, `genrandom`, `path-utils file-size`, ...) | reference binary |
-| B | Reads or writes repository or wire data (`dump-untracked-cache`, `read-midx`, `pkt-line pack`, ...). git's own reader must accept what rgit wrote, so this is a compatibility check in itself | reference binary, on purpose |
-| C | Calls the library code that the script is testing (`date`, `parse-options`, `ref-store`, `config`, ...). From the reference build it says nothing about rgit | substitute in `test-tool/sub/`, otherwise reference binary and reported as forwarded |
+| B | Reads or writes repository or wire data (`dump-untracked-cache`, `read-midx`, `pkt-line pack`, ...). git's own reader must accept what ferabido wrote, so this is a compatibility check in itself | reference binary, on purpose |
+| C | Calls the library code that the script is testing (`date`, `parse-options`, `ref-store`, `config`, ...). From the reference build it says nothing about ferabido | substitute in `test-tool/sub/`, otherwise reference binary and reported as forwarded |
 
 `test-tool/classes.tsv` holds the class and owner issue per subcommand. A key
 can name an action (`path-utils file-size`, `ref-store for-each-reflog-ent`);
-the most specific key wins. Deviations from the lists in rgit issue #6:
+the most specific key wins. Deviations from the lists in ferabido issue #6:
 
 - `path-utils` is split: `file-size`, `readlink`, `real_path`,
   `absolute_path` and `normalize_path_copy` only compute expected values in the
@@ -29,14 +29,14 @@ the most specific key wins. Deviations from the lists in rgit issue #6:
 - `pkt-line pack`, `pack-raw-stdin` and `unpack` encode requests for and decode
   answers from the git under test (class B, a wire compatibility check). The
   sideband actions remain class C (#60).
-- `scrap-cache-tree` and `pack-deltas` write data that rgit then reads (class B).
+- `scrap-cache-tree` and `pack-deltas` write data that ferabido then reads (class B).
 
-## How the rgit pass uses it
+## How the ferabido pass uses it
 
 ```
-<rgit install dir>/
-  git        -> rgit (or the fallback wrapper of #5)
-  test-tool  -> rgit-conformance/test-tool/test-tool
+<ferabido install dir>/
+  git        -> ferabido (or the fallback wrapper of #5)
+  test-tool  -> ferabido-conformance/test-tool/test-tool
 ```
 
 With `GIT_TEST_INSTALLED`, `test-lib.sh` puts the install directory in front of
@@ -48,42 +48,42 @@ substitute exists and otherwise execs the reference binary (the next
 | Variable | Effect |
 |---|---|
 | `REF_TEST_TOOL` | reference `test-tool`; default: next one on `PATH` |
-| `RGIT` | git the substitutes call; default `git` on `PATH`, i.e. the git under test |
-| `RGIT_TEST_TOOL_STRICT=1` | a substitute fails (exit 127) instead of forwarding an action it does not implement |
-| `RGIT_TEST_TOOL_FORWARD_LOG` | file that receives `<subcommand> <action>` for every forwarded call |
-| `RGIT_TEST_TOOL_DISABLE` | space separated substitutes to switch off |
-| `RGIT_TEST_TOOL` | the `rgit-test-tool` binary; default: `rgit-test-tool` next to `$RGIT`, then on `PATH` |
+| `FERABIDO` | git the substitutes call; default `git` on `PATH`, i.e. the git under test |
+| `FERABIDO_TEST_TOOL_STRICT=1` | a substitute fails (exit 127) instead of forwarding an action it does not implement |
+| `FERABIDO_TEST_TOOL_FORWARD_LOG` | file that receives `<subcommand> <action>` for every forwarded call |
+| `FERABIDO_TEST_TOOL_DISABLE` | space separated substitutes to switch off |
+| `FERABIDO_TEST_TOOL` | the `ferabido-test-tool` binary; default: `ferabido-test-tool` next to `$FERABIDO`, then on `PATH` |
 
 ## Substitutes
 
 | Subcommand | Actions done | Through | Forwarded | Checked by |
 |---|---|---|---|---|
-| `date` | `parse`, `approxidate`, `timestamp`; `show:<format>`, `relative`, `human`, `is64bit`, `time_t-is64bit`, `getnanos` | `GIT_AUTHOR_DATE=<d> git var GIT_AUTHOR_IDENT`; `git rev-parse --since=<d>` in a scratch repository; the formatting actions and `getnanos` through `rgit-test-tool date` (rgit #192) | the `rgit-test-tool` actions when no `rgit-test-tool` is found | `test-tool/check-date.sh`, `test-tool/check-rgit-test-tool.sh` |
-| `ref-store` | `create-symref`, `delete-refs`, `rename-ref`, `for-each-ref`, `resolve-ref`, `verify-ref`, `for-each-reflog`, `for-each-reflog-ent`, `for-each-reflog-ent-reverse`, `reflog-exists`, `create-reflog`, `delete-reflog`, `update-ref`, `delete-ref` on the stores `main`, `worktree:main`, `worktree:<id>` | `rgit-test-tool ref-store` (rgit #192 on rgit-refs #29 and its reflogs #30), via `sub/ref-store` | the other functions; everything when no `rgit-test-tool` is found | `test-tool/check-rgit-test-tool.sh` |
-| `pkt-line` | `unpack-sideband` (`--[no-]reader-use-sideband`, `--[no-]chomp-newline`), `send-split-sideband`, `receive-sideband` | `rgit-test-tool pkt-line` (rgit #310, on rgit-protocol's side-band code), via `sub/pkt-line` | `pack`, `pack-raw-stdin`, `unpack` (class B on purpose); everything when no `rgit-test-tool` is found | rgit `crates/rgit-test-tool/tests/pkt_line.rs` |
-| `serve-v2` | `--stateless-rpc`, `--advertise-capabilities` | `GIT_PROTOCOL=version=2 git upload-pack [--stateless-rpc] [--advertise-refs] <git dir>` (rgit #68), via `sub/serve-v2`; rgit in strict mode, the reference git in fallback mode (`upload-pack` is not in `implemented.txt`: t5701 compares `agent=` with `git version`) | other options | `t5701-git-serve.sh`, `t5703-upload-pack-ref-in-want.sh` in strict mode |
-| `bundle-uri` | `parse-key-values`, `parse-config` | `rgit-test-tool bundle-uri` (rgit #172, on rgit-bundle's bundle lists), via `sub/bundle-uri` | `ls-remote` (asks the server; rgit's server side of `bundle-uri` is a follow-up); everything when no `rgit-test-tool` is found | `t5750-bundle-uri-parse.sh` |
-| `sha1`, `sha256`, `sha1-is-sha1dc`, `parse-options`, `parse-options-flags`, `parse-subcommand`, `config`, `wildmatch`, `progress` | all | `rgit-test-tool <subcommand>` (rgit `crates/rgit-test-tool`, rgit #192), via `sub/rgit-test-tool.sh` | everything when no `rgit-test-tool` is found | `test-tool/check-rgit-test-tool.sh` |
-| `bloom` | `get_murmur3`, `get_murmur3_seven_highbit`, `generate_filter`, `get_filter_for_commit` | `rgit-test-tool bloom` (rgit #22, on rgit-commitgraph's filter code), via `sub/rgit-test-tool.sh` | everything when no `rgit-test-tool` is found | `t0095-bloom.sh` |
-| `trace2` | all verbs (`001return` ... `400ancestry`) | `rgit-test-tool trace2` on rgit-trace (rgit #695), via `sub/rgit-test-tool.sh` | everything when no `rgit-test-tool` is found | rgit `crates/rgit-test-tool/tests/trace2.rs` |
+| `date` | `parse`, `approxidate`, `timestamp`; `show:<format>`, `relative`, `human`, `is64bit`, `time_t-is64bit`, `getnanos` | `GIT_AUTHOR_DATE=<d> git var GIT_AUTHOR_IDENT`; `git rev-parse --since=<d>` in a scratch repository; the formatting actions and `getnanos` through `ferabido-test-tool date` (ferabido #192) | the `ferabido-test-tool` actions when no `ferabido-test-tool` is found | `test-tool/check-date.sh`, `test-tool/check-ferabido-test-tool.sh` |
+| `ref-store` | `create-symref`, `delete-refs`, `rename-ref`, `for-each-ref`, `resolve-ref`, `verify-ref`, `for-each-reflog`, `for-each-reflog-ent`, `for-each-reflog-ent-reverse`, `reflog-exists`, `create-reflog`, `delete-reflog`, `update-ref`, `delete-ref` on the stores `main`, `worktree:main`, `worktree:<id>` | `ferabido-test-tool ref-store` (ferabido #192 on ferabido-refs #29 and its reflogs #30), via `sub/ref-store` | the other functions; everything when no `ferabido-test-tool` is found | `test-tool/check-ferabido-test-tool.sh` |
+| `pkt-line` | `unpack-sideband` (`--[no-]reader-use-sideband`, `--[no-]chomp-newline`), `send-split-sideband`, `receive-sideband` | `ferabido-test-tool pkt-line` (ferabido #310, on ferabido-protocol's side-band code), via `sub/pkt-line` | `pack`, `pack-raw-stdin`, `unpack` (class B on purpose); everything when no `ferabido-test-tool` is found | ferabido `crates/ferabido-test-tool/tests/pkt_line.rs` |
+| `serve-v2` | `--stateless-rpc`, `--advertise-capabilities` | `GIT_PROTOCOL=version=2 git upload-pack [--stateless-rpc] [--advertise-refs] <git dir>` (ferabido #68), via `sub/serve-v2`; ferabido in strict mode, the reference git in fallback mode (`upload-pack` is not in `implemented.txt`: t5701 compares `agent=` with `git version`) | other options | `t5701-git-serve.sh`, `t5703-upload-pack-ref-in-want.sh` in strict mode |
+| `bundle-uri` | `parse-key-values`, `parse-config` | `ferabido-test-tool bundle-uri` (ferabido #172, on ferabido-bundle's bundle lists), via `sub/bundle-uri` | `ls-remote` (asks the server; ferabido's server side of `bundle-uri` is a follow-up); everything when no `ferabido-test-tool` is found | `t5750-bundle-uri-parse.sh` |
+| `sha1`, `sha256`, `sha1-is-sha1dc`, `parse-options`, `parse-options-flags`, `parse-subcommand`, `config`, `wildmatch`, `progress` | all | `ferabido-test-tool <subcommand>` (ferabido `crates/ferabido-test-tool`, ferabido #192), via `sub/ferabido-test-tool.sh` | everything when no `ferabido-test-tool` is found | `test-tool/check-ferabido-test-tool.sh` |
+| `bloom` | `get_murmur3`, `get_murmur3_seven_highbit`, `generate_filter`, `get_filter_for_commit` | `ferabido-test-tool bloom` (ferabido #22, on ferabido-commitgraph's filter code), via `sub/ferabido-test-tool.sh` | everything when no `ferabido-test-tool` is found | `t0095-bloom.sh` |
+| `trace2` | all verbs (`001return` ... `400ancestry`) | `ferabido-test-tool trace2` on ferabido-trace (ferabido #695), via `sub/ferabido-test-tool.sh` | everything when no `ferabido-test-tool` is found | ferabido `crates/ferabido-test-tool/tests/trace2.rs` |
 
 `t0210`-`t0213` put `$GIT_BUILD_DIR/t/helper` in front of `PATH` themselves
 (for nested `test-tool` calls). So that they reach this dispatcher, `run` sets
-`GIT_BUILD_DIR` in the rgit passes to an overlay of the reference build
+`GIT_BUILD_DIR` in the ferabido passes to an overlay of the reference build
 (`results/<variant>/build-overlay/`) whose `t/helper/test-tool` is this
-dispatcher, with `REF_TEST_TOOL` pointing at the real one (rgit #706). Strict
+dispatcher, with `REF_TEST_TOOL` pointing at the real one (ferabido #706). Strict
 pass on 2026-11-27: t0210 13/14, t0211 12/17, t0212 11/11, t0213 1/5; the rest
-needs rgit work (clone with `url.*.insteadOf` on a URL with a password, git
+needs ferabido work (clone with `url.*.insteadOf` on a URL with a password, git
 aliases as `git_alias` child processes, `remote-http` / `http-fetch`
 def_params). In the fallback pass `git version` goes to the reference, so `run`
-switches the substitute off there (`RGIT_TEST_TOOL_DISABLE=trace2`).
+switches the substitute off there (`FERABIDO_TEST_TOOL_DISABLE=trace2`).
 
 `check-date.sh REF_TEST_TOOL GIT` runs every `parse`, `approxidate` and
 `timestamp` case of `t0006-date.sh` (with its `TZ` and `GIT_TEST_DATE_NOW`
 offsets) plus the multi-date call of `t1300-config.sh` through the reference
 `test-tool` and through the substitute, and compares stdout, stderr and exit
-code. With the reference git v2.56.1 as `GIT`: 146/146 equal. With rgit as `GIT`
-it becomes the acceptance check for rgit's date parser (#74). `t0006-date.sh`
+code. With the reference git v2.56.1 as `GIT`: 146/146 equal. With ferabido as `GIT`
+it becomes the acceptance check for ferabido's date parser (#74). `t0006-date.sh`
 and `t1300-config.sh` pass unchanged with the dispatcher installed.
 
 The substitute only uses commands that are in M1 anyway: `var` (#122 for the
@@ -91,23 +91,23 @@ command, #74 for the parser), `rev-parse --since` (#32) and repository
 discovery with `--git-dir` (#26).
 
 `sub/sha1`, `sub/parse-options`, ... are symbolic links to
-`sub/rgit-test-tool.sh`, which execs `rgit-test-tool <subcommand> "$@"`.
-`rgit-test-tool` is rgit's MIT helper binary built from rgit's crates
-(`cargo build -p rgit-test-tool`); its behaviour comes only from the
+`sub/ferabido-test-tool.sh`, which execs `ferabido-test-tool <subcommand> "$@"`.
+`ferabido-test-tool` is ferabido's MIT helper binary built from ferabido's crates
+(`cargo build -p ferabido-test-tool`); its behaviour comes only from the
 reference binary's `-h` output and its answers, and its own tests compare it
 with the reference `test-tool` call by call.
 
-`check-rgit-test-tool.sh REF_BUILD RGIT_TEST_TOOL [SCRIPT...]` runs
+`check-ferabido-test-tool.sh REF_BUILD FERABIDO_TEST_TOOL [SCRIPT...]` runs
 `t0006-date.sh`, `t0013-sha1dc.sh`, `t0040-parse-options.sh`,
 `t1305-config-include.sh`, `t1308-config-set.sh`, `t1309-early-config.sh`,
 `t3070-wildmatch.sh`, `t1405-main-ref-store.sh` and
 `t0600-reffiles-backend.sh` from the reference build with the reference git
-but the dispatcher as `test-tool`, with `RGIT_TEST_TOOL_STRICT=1`. All nine
+but the dispatcher as `test-tool`, with `FERABIDO_TEST_TOOL_STRICT=1`. All nine
 pass as with the reference test-tool (t1309 keeps its two known breakages).
 
-`sub/ref-store` sends the functions listed above to `rgit-test-tool
+`sub/ref-store` sends the functions listed above to `ferabido-test-tool
 ref-store` and forwards the rest, so scripts that use `ref-store` only as a
-fixture tool (t1400, t1430, t3800) keep working with functions rgit-test-tool
+fixture tool (t1400, t1430, t3800) keep working with functions ferabido-test-tool
 does not have.
 
 ## Plan for the class C subcommands of M1
@@ -117,10 +117,10 @@ helper function can run many times: t0006 has 6 `date` call sites and about 150
 `date` invocations.
 
 Where no public git command gives the same answer, the substitute needs an
-entry point in rgit. Proposal: a small binary `rgit-test-tool` in the rgit
-repository (MIT, built from rgit's crates, behaviour defined only by the
-reference `test-tool`'s observed output), installed next to `rgit`;
-`test-tool/sub/<name>` then execs `rgit-test-tool <name> "$@"` and keeps
+entry point in ferabido. Proposal: a small binary `ferabido-test-tool` in the ferabido
+repository (MIT, built from ferabido's crates, behaviour defined only by the
+reference `test-tool`'s observed output), installed next to `ferabido`;
+`test-tool/sub/<name>` then execs `ferabido-test-tool <name> "$@"` and keeps
 forwarding unimplemented actions. Every substitute gets a differential check
 like `check-date.sh` that replays the scripts' invocations against both
 binaries.
@@ -128,8 +128,8 @@ binaries.
 1. **`parse-options`, `parse-subcommand`, `parse-options-flags`** (90 call
    sites, all in `t0040-parse-options.sh`, owner #73). No public equivalent:
    the helper defines its own option table (see `test-tool parse-options -h`)
-   and prints the parsed values. Needs `rgit-test-tool parse-options*` on top
-   of rgit's option parser, with the option table and the usage text taken
+   and prints the parsed values. Needs `ferabido-test-tool parse-options*` on top
+   of ferabido's option parser, with the option table and the usage text taken
    from `-h` and the value dump format taken from t0040's expected output.
    Differential check: every t0040 invocation, stdout, stderr, exit code.
 2. **`ref-store`** (about 95 call sites in M1, owners #29, reflog actions #30).
@@ -137,19 +137,19 @@ binaries.
    - `t1430-bad-ref-name.sh`, `t1400-update-ref.sh`, `t3800-mktag.sh` use it
      as a fixture tool: create refs and symrefs with invalid names that `git
      update-ref` refuses, delete them again, and dump reflog entries. With the
-     files backend the reference binary works on repositories rgit created and
-     reads what rgit wrote, so it can stay (role B) as long as rgit writes
+     files backend the reference binary works on repositories ferabido created and
+     reads what ferabido wrote, so it can stay (role B) as long as ferabido writes
      standard files-backend data.
    - `t1405-main-ref-store.sh` and `t0600-reffiles-backend.sh` test the ref
      store API itself (`resolve-ref`, `verify-ref`, `rename-ref`,
-     `for-each-ref`, worktree stores). Needs `rgit-test-tool ref-store <store>
-     <action>` on top of rgit-refs. Output formats come from the reference
+     `for-each-ref`, worktree stores). Needs `ferabido-test-tool ref-store <store>
+     <action>` on top of ferabido-refs. Output formats come from the reference
      binary's answers on the same repositories.
    - Under `GIT_TEST_DEFAULT_REF_FORMAT=reftable` (#31) the fixture role also
-     needs the rgit helper unless rgit's reftable output is byte-compatible.
+     needs the ferabido helper unless ferabido's reftable output is byte-compatible.
 3. **`delta`** (9 call sites, `t5303-pack-corruption-resilience.sh`, owner #17).
    Only `-p <base> <delta> <out>` (apply) is used; no git command applies a
-   raw delta, so `rgit-test-tool delta -p` on rgit-pack's delta decoder. The
+   raw delta, so `ferabido-test-tool delta -p` on ferabido-pack's delta decoder. The
    scripts check exit codes; the failure message is `fatal: delta operation
    failed (returned NULL)` with exit 128 (observed).
 4. **`config`** (28 call sites in `t1305`, `t1308`, `t1309`, owner #28). The
@@ -157,29 +157,29 @@ binaries.
    `configset_get_value[_multi]`, `iterate`, `read_early_config`) have their
    own exit codes (1 missing key, 2 unreadable file, 128 fatal) and output
    formats, which `git config` does not reproduce. Needs
-   `rgit-test-tool config` on top of rgit-config.
+   `ferabido-test-tool config` on top of ferabido-config.
 5. **`date show:<format>`, `relative`, `human`** (owner #74). Could be built
    from public commands (`git hash-object -t commit -w` plus
    `git log --date=<format> --format=%ad`), but that ties t0006 to `log`
    formatting that M1 does not have (#78 only covers the default and
-   `--oneline` formats). Proposal: `rgit-test-tool date`.
+   `--oneline` formats). Proposal: `ferabido-test-tool date`.
 6. **`sha1`, `sha1-is-sha1dc`** (t0013, owner #11; `sha256` for #12).
    `sha1` hashes stdin and prints the hex id; on the SHAttered PDF it fails
    with `fatal: SHA-1 appears to be part of a collision attack: <hex>`, exit
    128 (observed). `git hash-object` hashes with an object header, so it is
-   not a replacement. Needs `rgit-test-tool sha1|sha256|sha1-is-sha1dc`.
+   not a replacement. Needs `ferabido-test-tool sha1|sha256|sha1-is-sha1dc`.
 7. **`subprocess`** (1 call site, `t1501-work-tree.sh`, owner #26). Sets up the
    repository (with `--setup-work-tree` also the work tree) and then runs `git
    <args>` as a child process; t1501 checks that a relative `GIT_WORK_TREE`
-   still works in the child. Needs `rgit-test-tool subprocess` using rgit's
+   still works in the child. Needs `ferabido-test-tool subprocess` using ferabido's
    setup code.
 8. **`serve-v2`** (2 call sites in `t5702-protocol-v2.sh`, 29 in
    `t5701-git-serve.sh`, more in `t5703-upload-pack-ref-in-want.sh`). Done:
    `sub/serve-v2` runs `git upload-pack` of the git under test with
-   `GIT_PROTOCOL=version=2` (rgit #68).
+   `GIT_PROTOCOL=version=2` (ferabido #68).
 9. **`sigchain`** (`t0005-signals.sh`, owner #98) tests git's signal handler
-   chain, a C library detail without an rgit equivalent. Proposal: exclude
-   these cases for rgit (open question for a maintainer).
+   chain, a C library detail without a ferabido equivalent. Proposal: exclude
+   these cases for ferabido (open question for a maintainer).
 
 ## Maintenance
 
@@ -201,7 +201,7 @@ binary (`test-tool` without arguments); the scanner ignores words after
 
 ## Inventory
 
-Scripts scanned: the upstream scripts named in open rgit M1/M2 issues
+Scripts scanned: the upstream scripts named in open ferabido M1/M2 issues
 (`test-tool/scripts.tsv`) plus the imported scripts in `t/`. Counts are
 call sites in the script text (a helper function called in a loop counts
 once), including calls through the wrapper functions of
@@ -263,10 +263,10 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `json-writer` | 16 | 1 | - | - | C |  | JSON writer used by trace2 |
 | `lazy-init-name-hash` | 1 | 1 | - | - | C |  | index name-hash initialisation (t3008) |
 | `mergesort` | 1 | 1 | - | - | C |  | internal list sort (t0071) |
-| `mktemp` | 2 | 1 | - | - | C |  | git's mktemp wrapper and its error messages (t0070); library internals, likely excluded for rgit |
+| `mktemp` | 2 | 1 | - | - | C |  | git's mktemp wrapper and its error messages (t0070); library internals, likely excluded for ferabido |
 | `name-hash` | 1 | 1 | - | - | C |  | pack name hashes, versions 1 and 2 (t5310) |
 | `online-cpus` | 4 | 2 | - | - | A |  | expected value: number of CPUs that hook.jobs=-1 resolves to (t1800) |
-| `pack-deltas` | 1 | 1 | - | M2 | B |  | writes a crafted pack (fixture) that rgit must read |
+| `pack-deltas` | 1 | 1 | - | M2 | B |  | writes a crafted pack (fixture) that ferabido must read |
 | `pack-mtimes` | 28 | 2 | - | - | B |  | reads .mtimes |
 | `parse-options` | 61 | 1 | - | M1 | C | #73 | option parser (t0040) |
 | `parse-options-flags` | 7 | 1 | - | M1 | C | #73 | option parser flags (t0040) |
@@ -331,12 +331,12 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `run-command run-command-abort` | 1 | 1 | - | - | C |  | child process handling |
 | `run-command run-command-no-jobs` | 1 | 1 | - | - | C |  | child process handling |
 | `run-command run-command-stdin` | 1 | 1 | - | - | C |  | child process handling |
-| `scrap-cache-tree` | 4 | 1 | - | M2 | B |  | rewrites the index without cache-tree; rgit must read the result |
+| `scrap-cache-tree` | 4 | 1 | - | M2 | B |  | rewrites the index without cache-tree; ferabido must read the result |
 | `serve-v2` | 45 | 3 | - | M1, M2 | C | #68 | protocol v2 server (t5701, t5702, t5703); substitute runs `git upload-pack` of the git under test |
 | `sha1` | 1 | 1 | - | M1 | C | #11 | collision-detecting SHA-1 (t0013) |
 | `sha1-is-sha1dc` | 1 | 1 | - | M1 | C | #11 | prerequisite: SHA-1 is collision detecting |
 | `sha1/sha256 (via $algo)` | 0 | 0 | lib-loose.sh, lib-pack.sh | - | A |  | hash of stdin, used by lib-loose.sh/lib-pack.sh to craft objects |
-| `sigchain` | 3 | 2 | - | M1 | C | #98 | signal handler chain (t0005); library internals, likely excluded for rgit |
+| `sigchain` | 3 | 2 | - | M1 | C | #98 | signal handler chain (t0005); library internals, likely excluded for ferabido |
 | `simple-ipc send` | 5 | 1 | - | - | C |  | IPC used by fsmonitor |
 | `simple-ipc is-active` | 3 | 1 | - | - | C |  | IPC used by fsmonitor |
 | `simple-ipc stop-daemon` | 2 | 1 | - | - | C |  | IPC used by fsmonitor |
@@ -356,7 +356,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `submodule-config` | 8 | 1 | - | - | C |  | .gitmodules parsing |
 | `submodule-nested-repo-config` | 2 | 1 | - | - | C |  | .gitmodules parsing of a nested repository (t7411) |
 | `subprocess` | 1 | 1 | - | M1 | C | #26 | repository setup before running a command (t1501) |
-| `synthesize` | 1 | 1 | - | - | B |  | writes a synthetic >4GB pack (fixture) that rgit must index and clone (t5608) |
+| `synthesize` | 1 | 1 | - | - | B |  | writes a synthetic >4GB pack (fixture) that ferabido must index and clone (t5608) |
 | `trace2 001return` | 13 | 3 | - | - | C | #695 | trace2 API (t0210, t0211, t0212, t0213) |
 | `trace2 004child` | 5 | 3 | - | - | C | #695 | trace2 API (t0210, t0211, t0212, t0213) |
 | `trace2 003error` | 4 | 3 | - | - | C | #695 | trace2 API (t0210, t0211, t0212, t0213) |

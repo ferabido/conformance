@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9700/test.pl
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9700/test.pl
 # (https://github.com/git/git/blob/v2.56.1/t/t9700/test.pl). GPL-2.0, see LICENSE.
 use lib (split(/:/, $ENV{GITPERLLIB}));
 

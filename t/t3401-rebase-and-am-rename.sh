@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3401-rebase-and-am-rename.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3401-rebase-and-am-rename.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3401-rebase-and-am-rename.sh). GPL-2.0, see LICENSE.
 
 test_description='git rebase + directory rename tests'

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5545-push-options.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5545-push-options.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5545-push-options.sh). GPL-2.0, see LICENSE.
 
 test_description='pushing to a repository using push options'

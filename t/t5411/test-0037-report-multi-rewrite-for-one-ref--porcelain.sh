@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0037-report-multi-rewrite-for-one-ref--porcelain.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0037-report-multi-rewrite-for-one-ref--porcelain.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/test-0037-report-multi-rewrite-for-one-ref--porcelain.sh). GPL-2.0, see LICENSE.
 test_expect_success "setup proc-receive hook (multiple rewrites for one ref, no refname for the 1st rewrite, $PROTOCOL/porcelain)" '
 	test_hook -C "$upstream" --clobber proc-receive <<-EOF

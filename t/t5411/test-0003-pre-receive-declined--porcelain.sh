@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0003-pre-receive-declined--porcelain.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0003-pre-receive-declined--porcelain.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/test-0003-pre-receive-declined--porcelain.sh). GPL-2.0, see LICENSE.
 test_expect_success "setup pre-receive hook ($PROTOCOL/porcelain)" '
 	mv "$upstream/hooks/pre-receive" "$upstream/hooks/pre-receive.ok" &&

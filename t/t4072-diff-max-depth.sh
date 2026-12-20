@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4072-diff-max-depth.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4072-diff-max-depth.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4072-diff-max-depth.sh). GPL-2.0, see LICENSE.
 
 test_description='check that diff --max-depth will limit recursion'

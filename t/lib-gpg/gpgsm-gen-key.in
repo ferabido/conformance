@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-gpg/gpgsm-gen-key.in
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-gpg/gpgsm-gen-key.in
 # (https://github.com/git/git/blob/v2.56.1/t/lib-gpg/gpgsm-gen-key.in). GPL-2.0, see LICENSE.
 Key-Type: RSA
 Key-Length: 2048

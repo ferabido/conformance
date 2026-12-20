@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5567-one-time-script.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5567-one-time-script.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5567-one-time-script.sh). GPL-2.0, see LICENSE.
 
 test_description='apply-one-time-script CGI helper is safe under concurrent requests'

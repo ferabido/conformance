@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9831-git-p4-triggers.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9831-git-p4-triggers.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9831-git-p4-triggers.sh). GPL-2.0, see LICENSE.
 
 test_description='git p4 with server triggers'

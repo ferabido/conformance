@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-git-svn.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-git-svn.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-git-svn.sh). GPL-2.0, see LICENSE.
 . ./test-lib.sh
 

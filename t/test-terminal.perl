@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# rgit-conformance: copied unchanged from git v2.56.1, path t/test-terminal.perl
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/test-terminal.perl
 # (https://github.com/git/git/blob/v2.56.1/t/test-terminal.perl). GPL-2.0, see LICENSE.
 require v5.26;
 use strict;

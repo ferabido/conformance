@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4059-diff-submodule-not-initialized.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4059-diff-submodule-not-initialized.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4059-diff-submodule-not-initialized.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2016 Jacob Keller, based on t4041 by Jens Lehmann

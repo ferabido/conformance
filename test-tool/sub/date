@@ -1,11 +1,11 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# rgit-backed substitute for `test-tool date` (used by t0006-date.sh, t1300).
+# ferabido-backed substitute for `test-tool date` (used by t0006-date.sh, t1300).
 #
 # Written from observed behaviour only: the usage text of the reference
 # `test-tool date` and how the test scripts call it. The answer comes from the
-# git under test (`git` on PATH, override with $RGIT):
+# git under test (`git` on PATH, override with $FERABIDO):
 #
 #   parse <date>...        GIT_AUTHOR_DATE=<date> git var GIT_AUTHOR_IDENT
 #                          -> "<date> -> YYYY-MM-DD HH:MM:SS +zzzz" or "bad"
@@ -14,23 +14,23 @@
 #   timestamp <date>...    same parser -> "<date> -> <seconds>"
 #
 #   relative, human, show:<format>, is64bit, time_t-is64bit, getnanos
-#                          rgit-test-tool date ... (rgit #192), found like in
-#                          sub/rgit-test-tool.sh
+#                          ferabido-test-tool date ... (ferabido #192), found like in
+#                          sub/ferabido-test-tool.sh
 #
 # The actions above go to the reference binary (or fail under
-# RGIT_TEST_TOOL_STRICT=1) when no rgit-test-tool is found.
+# FERABIDO_TEST_TOOL_STRICT=1) when no ferabido-test-tool is found.
 
-RGIT=${RGIT:-git}
+FERABIDO=${FERABIDO:-git}
 
 forward () {
-	if test "$RGIT_TEST_TOOL_STRICT" = 1
+	if test "$FERABIDO_TEST_TOOL_STRICT" = 1
 	then
-		echo "test-tool (rgit): date $1 has no rgit substitute" >&2
+		echo "test-tool (ferabido): date $1 has no ferabido substitute" >&2
 		exit 127
 	fi
-	if test -n "$RGIT_TEST_TOOL_FORWARD_LOG"
+	if test -n "$FERABIDO_TEST_TOOL_FORWARD_LOG"
 	then
-		echo "date ${1%%:*}" >>"$RGIT_TEST_TOOL_FORWARD_LOG"
+		echo "date ${1%%:*}" >>"$FERABIDO_TEST_TOOL_FORWARD_LOG"
 	fi
 	exec "${REF_TEST_TOOL:?REF_TEST_TOOL not set}" date "$@"
 }
@@ -66,7 +66,7 @@ format_time () {
 scratch=
 make_scratch () {
 	test -n "$scratch" && return
-	scratch=$(mktemp -d "${TMPDIR:-/tmp}/rgit-test-tool.XXXXXX") || exit 128
+	scratch=$(mktemp -d "${TMPDIR:-/tmp}/ferabido-test-tool.XXXXXX") || exit 128
 	trap 'rm -rf "$scratch"' EXIT
 	mkdir -p "$scratch/objects" "$scratch/refs/heads" &&
 	printf 'ref: refs/heads/main\n' >"$scratch/HEAD" || exit 128
@@ -80,7 +80,7 @@ run_git () {
 			GIT_CONFIG_PARAMETERS GIT_CONFIG_COUNT GIT_CONFIG
 		cd "$scratch" &&
 		GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
-			"$RGIT" --git-dir="$scratch" "$@"
+			"$FERABIDO" --git-dir="$scratch" "$@"
 	)
 }
 
@@ -138,7 +138,7 @@ approxidate|timestamp)
 		for d in "$@"
 		do
 			IFS= read -r line || {
-				echo "test-tool (rgit): rev-parse gave too few lines" >&2
+				echo "test-tool (ferabido): rev-parse gave too few lines" >&2
 				exit 128
 			}
 			n=${line#--max-age=}
@@ -152,19 +152,19 @@ approxidate|timestamp)
 	}
 	;;
 relative|human|show:*|is64bit|time_t-is64bit|getnanos)
-	tool=$RGIT_TEST_TOOL
+	tool=$FERABIDO_TEST_TOOL
 	if test -z "$tool"
 	then
-		case $RGIT in
-		*/*) test -x "${RGIT%/*}/rgit-test-tool" && tool=${RGIT%/*}/rgit-test-tool ;;
+		case $FERABIDO in
+		*/*) test -x "${FERABIDO%/*}/ferabido-test-tool" && tool=${FERABIDO%/*}/ferabido-test-tool ;;
 		esac
 	fi
-	test -n "$tool" || tool=$(command -v rgit-test-tool)
+	test -n "$tool" || tool=$(command -v ferabido-test-tool)
 	if test -n "$tool" && test -x "$tool"
 	then
-		if test -n "${RGIT_CONFORMANCE_TAP:-}"
+		if test -n "${FERABIDO_CONFORMANCE_TAP:-}"
 		then
-			printf '# rgit-routed: test-tool %s\n' "date ${action%%:*}" >>"$RGIT_CONFORMANCE_TAP"
+			printf '# ferabido-routed: test-tool %s\n' "date ${action%%:*}" >>"$FERABIDO_CONFORMANCE_TAP"
 		fi
 		exec "$tool" date "$@"
 	fi

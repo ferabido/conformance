@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4218-log-graph-indentation.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4218-log-graph-indentation.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4218-log-graph-indentation.sh). GPL-2.0, see LICENSE.
 
 test_description='git log --graph visual root indentations'

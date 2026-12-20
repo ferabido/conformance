@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t2005-checkout-index-symlinks.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t2005-checkout-index-symlinks.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t2005-checkout-index-symlinks.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2007 Johannes Sixt

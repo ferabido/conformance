@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6099-merge-base-side-exhaustion.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6099-merge-base-side-exhaustion.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6099-merge-base-side-exhaustion.sh). GPL-2.0, see LICENSE.
 
 test_description='merge-base with ancestor among merge-base candidates

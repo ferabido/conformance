@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9159-git-svn-no-parent-mergeinfo.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9159-git-svn-no-parent-mergeinfo.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9159-git-svn-no-parent-mergeinfo.sh). GPL-2.0, see LICENSE.
 test_description='git svn handling of root commits in merge ranges'
 . ./lib-git-svn.sh

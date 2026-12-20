@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9805-git-p4-skip-submit-edit.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9805-git-p4-skip-submit-edit.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9805-git-p4-skip-submit-edit.sh). GPL-2.0, see LICENSE.
 
 test_description='git p4 skipSubmitEdit config variables'

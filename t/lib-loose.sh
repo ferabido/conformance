@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-loose.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-loose.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-loose.sh). GPL-2.0, see LICENSE.
 # Support routines for hand-crafting loose objects.
 

@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0000-standard-git-push.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0000-standard-git-push.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/test-0000-standard-git-push.sh). GPL-2.0, see LICENSE.
 # Refs of upstream : main(A)  
 # Refs of workbench: main(A)  tags/v123

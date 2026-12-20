@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0040-process-all-refs.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0040-process-all-refs.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/test-0040-process-all-refs.sh). GPL-2.0, see LICENSE.
 test_expect_success "config receive.procReceiveRefs = refs ($PROTOCOL)" '
 	git -C "$upstream" config --unset-all receive.procReceiveRefs &&

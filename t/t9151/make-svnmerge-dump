@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9151/make-svnmerge-dump
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9151/make-svnmerge-dump
 # (https://github.com/git/git/blob/v2.56.1/t/t9151/make-svnmerge-dump). GPL-2.0, see LICENSE.
 #
 # this script sets up a Subversion repository for Makefile in the

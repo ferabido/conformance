@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Network fixtures (rgit issue #87): the scripts that need a web server
+# Network fixtures (ferabido issue #87): the scripts that need a web server
 # (lib-httpd.sh, Apache + git http-backend), git daemon (lib-git-daemon.sh)
 # or the fake ssh (test-fake-ssh of the reference build) must run, not skip,
 # against the reference git. GIT_TEST_HTTPD=true and GIT_TEST_GIT_DAEMON=true
@@ -33,7 +33,7 @@ jobs:
         id: cache
         uses: actions/cache@v4
         with:
-          path: ~/.cache/rgit-conformance/git-${{ steps.pin.outputs.version }}-norust
+          path: ~/.cache/ferabido-conformance/git-${{ steps.pin.outputs.version }}-norust
           key: ${{ steps.pin.outputs.cache-key }}
 
       - name: Install Apache

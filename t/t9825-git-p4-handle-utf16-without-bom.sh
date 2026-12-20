@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9825-git-p4-handle-utf16-without-bom.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9825-git-p4-handle-utf16-without-bom.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9825-git-p4-handle-utf16-without-bom.sh). GPL-2.0, see LICENSE.
 
 test_description='git p4 handling of UTF-16 files without BOM'

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t7111-reset-table.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t7111-reset-table.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t7111-reset-table.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2010 Christian Couder

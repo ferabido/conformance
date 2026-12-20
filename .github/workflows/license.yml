@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# License guard (rgit #241): GPL-2.0-only SPDX headers on rgit's own files,
+# License guard (ferabido #241): GPL-2.0-only SPDX headers on ferabido's own files,
 # upstream files recognised by their import header, no MIT identifiers.
 name: license
 

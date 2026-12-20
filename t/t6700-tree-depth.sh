@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6700-tree-depth.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6700-tree-depth.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6700-tree-depth.sh). GPL-2.0, see LICENSE.
 
 test_description='handling of deep trees in various commands'

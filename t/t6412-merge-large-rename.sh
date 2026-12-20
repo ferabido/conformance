@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6412-merge-large-rename.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6412-merge-large-rename.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6412-merge-large-rename.sh). GPL-2.0, see LICENSE.
 
 test_description='merging with large rename matrix'

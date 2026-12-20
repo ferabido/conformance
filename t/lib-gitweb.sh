@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-gitweb.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-gitweb.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-gitweb.sh). GPL-2.0, see LICENSE.
 # Initialization and helpers for Gitweb tests, which source this
 # shell library instead of test-lib.sh.

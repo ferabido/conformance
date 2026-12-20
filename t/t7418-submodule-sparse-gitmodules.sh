@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t7418-submodule-sparse-gitmodules.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t7418-submodule-sparse-gitmodules.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t7418-submodule-sparse-gitmodules.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (C) 2018  Antonio Ospite <ao2@ao2.it>

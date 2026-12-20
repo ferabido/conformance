@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5329-pack-objects-cruft.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5329-pack-objects-cruft.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5329-pack-objects-cruft.sh). GPL-2.0, see LICENSE.
 
 test_description='cruft pack related pack-objects tests'

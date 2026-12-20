@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //
-// rgit-conformance: ported from git v2.56.1, path t/unit-tests/u-oidmap.c
+// ferabido-conformance: ported from git v2.56.1, path t/unit-tests/u-oidmap.c
 // (https://github.com/git/git/blob/v2.56.1/t/unit-tests/u-oidmap.c).
 // GPL-2.0, see LICENSE.
 //
-// Same cases and expected values as upstream. rgit keys its maps by
-// `rgit_hash::ObjectId` in std's `HashMap` instead of a custom oidmap, so the
+// Same cases and expected values as upstream. ferabido keys its maps by
+// `ferabido_hash::ObjectId` in std's `HashMap` instead of a custom oidmap, so the
 // cases check that `ObjectId`'s `Hash`/`Eq` make it a working map key:
 // `oidmap_put` is `insert` (returns the replaced entry), `oidmap_get` is
 // `get`, `oidmap_remove` is `remove`, iteration and size as upstream.
@@ -22,7 +22,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use common::{hash_kinds, parse_any_oid};
-use rgit_hash::{HashKind, ObjectId};
+use ferabido_hash::{HashKind, ObjectId};
 
 const KEY_VAL: [(&str, &str); 3] = [("11", "one"), ("22", "two"), ("33", "three")];
 

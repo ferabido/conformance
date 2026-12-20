@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9158-git-svn-mergeinfo.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9158-git-svn-mergeinfo.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9158-git-svn-mergeinfo.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2010 Steven Walter

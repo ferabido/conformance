@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4209-log-pickaxe.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4209-log-pickaxe.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4209-log-pickaxe.sh). GPL-2.0, see LICENSE.
 
 test_description='log --grep/--author/--regexp-ignore-case/-S/-G'

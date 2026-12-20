@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5584-http-429-retry.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5584-http-429-retry.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5584-http-429-retry.sh). GPL-2.0, see LICENSE.
 
 test_description='test HTTP 429 Too Many Requests retry logic'

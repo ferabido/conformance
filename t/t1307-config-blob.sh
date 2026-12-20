@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t1307-config-blob.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t1307-config-blob.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t1307-config-blob.sh). GPL-2.0, see LICENSE.
 
 test_description='support for reading config from a blob'

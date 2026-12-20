@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9135-git-svn-moved-branch-empty-file.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9135-git-svn-moved-branch-empty-file.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9135-git-svn-moved-branch-empty-file.sh). GPL-2.0, see LICENSE.
 
 test_description='test moved svn branch with missing empty files'

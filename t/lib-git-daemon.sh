@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-git-daemon.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-git-daemon.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-git-daemon.sh). GPL-2.0, see LICENSE.
 # Shell library to run git-daemon in tests.  Ends the test early if
 # GIT_TEST_GIT_DAEMON is not set.

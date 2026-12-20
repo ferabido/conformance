@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6415-merge-dir-to-symlink.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6415-merge-dir-to-symlink.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6415-merge-dir-to-symlink.sh). GPL-2.0, see LICENSE.
 
 test_description='merging when a directory was replaced with a symlink'

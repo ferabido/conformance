@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-subtest.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-subtest.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-subtest.sh). GPL-2.0, see LICENSE.
 write_sub_test_lib_test () {
 	name="$1" # stdin is the body of the test code

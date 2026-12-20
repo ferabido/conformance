@@ -9,7 +9,7 @@
 #   test-tool/check-date.sh REF_TEST_TOOL GIT [T_DIR]
 #
 # GIT is the git the substitute talks to. With the reference git it checks the
-# substitute itself; with rgit it checks rgit's date parser.
+# substitute itself; with ferabido it checks ferabido's date parser.
 # T_DIR holds t0006-date.sh (default: t/ of this repository, then $UPSTREAM_T).
 set -u
 ref=$1
@@ -65,8 +65,8 @@ do
 	TZ=$tz GIT_TEST_DATE_NOW=$now "$ref" date "$action" "$d" \
 		>"$work/r.out" 2>"$work/r.err"
 	r=$?
-	TZ=$tz GIT_TEST_DATE_NOW=$now REF_TEST_TOOL=$ref RGIT=$git \
-		RGIT_TEST_TOOL_STRICT=1 "$work/bin/test-tool" date "$action" "$d" \
+	TZ=$tz GIT_TEST_DATE_NOW=$now REF_TEST_TOOL=$ref FERABIDO=$git \
+		FERABIDO_TEST_TOOL_STRICT=1 "$work/bin/test-tool" date "$action" "$d" \
 		>"$work/s.out" 2>"$work/s.err"
 	s=$?
 	if test $r != $s || ! cmp -s "$work/r.out" "$work/s.out" ||
@@ -81,7 +81,7 @@ done <"$cases"
 
 # Several dates in one call, as t1300 does.
 TZ=UTC GIT_TEST_DATE_NOW=$now0 "$ref" date timestamp never now '3.days.ago' >"$work/r.out" 2>&1
-TZ=UTC GIT_TEST_DATE_NOW=$now0 REF_TEST_TOOL=$ref RGIT=$git "$work/bin/test-tool" date timestamp \
+TZ=UTC GIT_TEST_DATE_NOW=$now0 REF_TEST_TOOL=$ref FERABIDO=$git "$work/bin/test-tool" date timestamp \
 	never now '3.days.ago' >"$work/s.out" 2>&1
 total=$((total + 1))
 if ! cmp -s "$work/r.out" "$work/s.out"

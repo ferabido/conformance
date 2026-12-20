@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/show-ref-exists-tests.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/show-ref-exists-tests.sh
 # (https://github.com/git/git/blob/v2.56.1/t/show-ref-exists-tests.sh). GPL-2.0, see LICENSE.
 git_show_ref_exists=${git_show_ref_exists:-git show-ref --exists}
 

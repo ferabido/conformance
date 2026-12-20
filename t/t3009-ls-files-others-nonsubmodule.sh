@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3009-ls-files-others-nonsubmodule.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3009-ls-files-others-nonsubmodule.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3009-ls-files-others-nonsubmodule.sh). GPL-2.0, see LICENSE.
 
 test_description='test git ls-files --others with non-submodule repositories

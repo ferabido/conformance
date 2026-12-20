@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6408-merge-up-to-date.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6408-merge-up-to-date.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6408-merge-up-to-date.sh). GPL-2.0, see LICENSE.
 
 test_description='merge fast-forward and up to date'

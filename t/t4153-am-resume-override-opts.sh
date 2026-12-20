@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4153-am-resume-override-opts.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4153-am-resume-override-opts.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4153-am-resume-override-opts.sh). GPL-2.0, see LICENSE.
 
 test_description='git-am command-line options override saved options'

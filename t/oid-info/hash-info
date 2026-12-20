@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/oid-info/hash-info
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/oid-info/hash-info
 # (https://github.com/git/git/blob/v2.56.1/t/oid-info/hash-info). GPL-2.0, see LICENSE.
 rawsz sha1:20
 rawsz sha256:32

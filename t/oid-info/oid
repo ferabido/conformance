@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/oid-info/oid
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/oid-info/oid
 # (https://github.com/git/git/blob/v2.56.1/t/oid-info/oid). GPL-2.0, see LICENSE.
 # These are some common invalid and partial object IDs used in tests.
 001	sha1:0000000000000000000000000000000000000001

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3432-rebase-fast-forward.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3432-rebase-fast-forward.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3432-rebase-fast-forward.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2019 Denton Liu

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t2021-checkout-overwrite.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t2021-checkout-overwrite.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t2021-checkout-overwrite.sh). GPL-2.0, see LICENSE.
 
 test_description='checkout must not overwrite an untracked objects'

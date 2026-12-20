@@ -14,9 +14,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 mkdir -p "$tmp/ref"
-cat >"$tmp/rgit" <<'EOS'
+cat >"$tmp/ferabido" <<'EOS'
 #!/bin/sh
-echo "rgit[$0] $*"
+echo "ferabido[$0] $*"
 EOS
 for p in git git-upload-pack scalar git-svn; do
 	cat >"$tmp/ref/$p" <<'EOS'
@@ -24,17 +24,17 @@ for p in git git-upload-pack scalar git-svn; do
 echo "ref[${0##*/}] $* GIT_EXEC_PATH=$GIT_EXEC_PATH"
 EOS
 done
-chmod +x "$tmp/rgit" "$tmp"/ref/*
+chmod +x "$tmp/ferabido" "$tmp"/ref/*
 
 # Extract the two install functions from ./run and build both wrappers.
-export RGIT_BIN=$tmp/rgit REF_BUILD=$tmp/ref IMPLEMENTED=$ROOT/implemented.txt ROOT
+export FERABIDO_BIN=$tmp/ferabido REF_BUILD=$tmp/ref IMPLEMENTED=$ROOT/implemented.txt ROOT
 DASHED="git-upload-pack" LEGACY="git-svn" ON_WINDOWS=
 die() { echo "$*" >&2; exit 1; }
 link_prog() { ln -s "$1" "$2"; }
 eval "$(sed -n '/^make_fallback_native_install() {/,/^}/p; /^make_fallback_install() {/,/^}/p' "$ROOT/run")"
-RGIT_FALLBACK_NATIVE= make_fallback_install "$tmp/bash"
+FERABIDO_FALLBACK_NATIVE= make_fallback_install "$tmp/bash"
 make_fallback_native_install "$tmp/native"
-sed -i "s|^RGIT=.*|RGIT=$tmp/rgit|" "$tmp/native/.fallback-git.conf"
+sed -i "s|^FERABIDO=.*|FERABIDO=$tmp/ferabido|" "$tmp/native/.fallback-git.conf"
 
 calls="$tmp/calls"
 {
@@ -77,7 +77,7 @@ do
 	for w in bash native
 	do
 		: >"$tmp/tap-$w"
-		env -u GIT_EXEC_PATH RGIT_CONFORMANCE_TAP="$tmp/tap-$w" "$tmp/$w/$name" "${c[@]:1}" >"$tmp/out-$w" 2>&1 || true
+		env -u GIT_EXEC_PATH FERABIDO_CONFORMANCE_TAP="$tmp/tap-$w" "$tmp/$w/$name" "${c[@]:1}" >"$tmp/out-$w" 2>&1 || true
 		sed -i "s|$tmp/$w/|INST/|g; s|$tmp/native/|INST/|g" "$tmp/out-$w"
 		cat "$tmp/tap-$w" >>"$tmp/out-$w"
 	done
@@ -87,7 +87,7 @@ do
 		diff "$tmp/out-bash" "$tmp/out-native" >&2 || true
 		fail=1
 	fi
-	grep -q "^rgit" "$tmp/out-bash" && routed=$((${routed:-0} + 1))
+	grep -q "^ferabido" "$tmp/out-bash" && routed=$((${routed:-0} + 1))
 done <"$calls"
-echo "fallback wrapper self-test: $n calls compared, ${routed:-0} routed to rgit"
+echo "fallback wrapper self-test: $n calls compared, ${routed:-0} routed to ferabido"
 exit $fail

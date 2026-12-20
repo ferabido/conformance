@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t8004-blame-with-conflicts.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t8004-blame-with-conflicts.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t8004-blame-with-conflicts.sh). GPL-2.0, see LICENSE.
 
 # Based on a test case submitted by Björn Steinbrink.

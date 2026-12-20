@@ -1,12 +1,12 @@
-# Calls that fallback mode sends to rgit; everything else goes to the
-# reference git (rgit-conformance #4).
+# Calls that fallback mode sends to ferabido; everything else goes to the
+# reference git (ferabido-conformance #4).
 #
 # One entry per line: <subcommand> [<token>...]
 #   <subcommand>  a subcommand ("init"), a dashed program name without "git-"
 #                 ("upload-pack"), or an option-only call ("--version",
 #                 "--exec-path"). Global options before it (-C, -c, ...) are
 #                 skipped and not matched.
-#   no tokens     every call of the subcommand goes to rgit.
+#   no tokens     every call of the subcommand goes to ferabido.
 #   tokens        the arguments after the subcommand must match the tokens in
 #                 order, all of them and nothing more. A token is a bash extglob
 #                 for exactly one argument ("--git-dir", "@(-q|--quiet)",
@@ -16,121 +16,121 @@
 # Tokens cannot contain whitespace or "#".
 --version
 # `version` is not listed: test-lib reads `version --build-options` for
-# prerequisites (RUST), which rgit answers differently by design.
-# rgit-config (rgit #99): everything but --blob, which needs the object
-# database (rgit #14, #32).
+# prerequisites (RUST), which ferabido answers differently by design.
+# ferabido-config (ferabido #99): everything but --blob, which needs the object
+# database (ferabido #14, #32).
 config !(--blob|--blob=*)...
-# rgit-repo (rgit #26, #33) and revisions (rgit #32): everything except the
-# options rgit does not implement yet.
+# ferabido-repo (ferabido #26, #33) and revisions (ferabido #32): everything except the
+# options ferabido does not implement yet.
 # Read-only symbolic-ref: one ref name, no -d, no target.
 symbolic-ref !(-*)
 symbolic-ref @(-q|--quiet|--short|--recurse|--no-recurse)... !(-*)
-# rgit-ident (rgit #122): git var.
+# ferabido-ident (ferabido #122): git var.
 var
-# rgit #15: plumbing on rgit-object/rgit-odb. cat-file without the options
-# hash-object: line endings, ident and working-tree-encoding (rgit #111); filter drivers do not run (rgit #112).
+# ferabido #15: plumbing on ferabido-object/ferabido-odb. cat-file without the options
+# hash-object: line endings, ident and working-tree-encoding (ferabido #111); filter drivers do not run (ferabido #112).
 hash-object
 mktag
 mktree
-# rgit #141: fast-import and fast-export (every call).
+# ferabido #141: fast-import and fast-export (every call).
 fast-export
 fast-import
 multi-pack-index
-# rgit-repo init (rgit #27): every call.
+# ferabido-repo init (ferabido #27): every call.
 init
-# rgit-revwalk (rgit #78, #46): rev-list and log with the walk, ordering,
+# ferabido-revwalk (ferabido #78, #46): rev-list and log with the walk, ordering,
 # limiting, boundary, sides, ref sets, --stdin, --objects and built-in
 # without --grep/--author/--committer (no match colouring yet).
-# rgit ls-tree (rgit #88): every call.
+# ferabido ls-tree (ferabido #88): every call.
 ls-tree
-# rgit ls-files and update-index (rgit #39): every call.
+# ferabido ls-files and update-index (ferabido #39): every call.
 ls-files
 update-index
-# rgit-config (rgit #28, #99), including --blob (rgit #252).
+# ferabido-config (ferabido #28, #99), including --blob (ferabido #252).
 config
-# rgit-refs (rgit #29, #102, #103): update-ref without --batch-updates,
+# ferabido-refs (ferabido #29, #102, #103): update-ref without --batch-updates,
 update-ref !(--batch-updates|-0)...
 show-ref
 pack-refs
-# rgit commit (rgit #45, #128): -m/-F/editor, -a, paths with -o/-i,
+# ferabido commit (ferabido #45, #128): -m/-F/editor, -a, paths with -o/-i,
 # --amend, --author, --date, cleanup and status options, -t/commit.template,
 # -s, --trailer, -C/-c, --fixup, --squash, -v, --dry-run and the status
-# rgit add (rgit #41): everything except the interactive modes (rgit #109),
-# --renormalize (rgit #111) and --no-all/--ignore-removal; --refresh is
-# rgit #119.
+# ferabido add (ferabido #41): everything except the interactive modes (ferabido #109),
+# --renormalize (ferabido #111) and --no-all/--ignore-removal; --refresh is
+# ferabido #119.
 add @(-p|--patch|-U|-U?*|--unified|--unified=*|--inter-hunk-context|--inter-hunk-context=*|-i|--interactive|-e|--edit|--auto-advance|-n|--dry-run|-v|--verbose|-f|--force|-u|--update|-A|--all|-N|--intent-to-add|--ignore-errors|--no-ignore-errors|--ignore-missing|--sparse|--refresh|--chmod=*|--no-chmod|--pathspec-from-file|--pathspec-from-file=*|--pathspec-file-nul|--warn-embedded-repo|--no-warn-embedded-repo|--|!(-*))...
-# rgit mv (rgit #41): files and directories; no submodules (rgit #114).
+# ferabido mv (ferabido #41): files and directories; no submodules (ferabido #114).
 mv
-# rgit switch and branch checkout (rgit #42), checkout of paths with
+# ferabido switch and branch checkout (ferabido #42), checkout of paths with
 # --overlay/--no-overlay, --ours/--theirs and --pathspec-from-file
-# rgit clean (rgit #110): every call.
+# ferabido clean (ferabido #110): every call.
 clean
-# rgit status --ignored (rgit #323): porcelain and short format calls that
+# ferabido status --ignored (ferabido #323): porcelain and short format calls that
 # ask for ignored files.
 status @(--porcelain|--porcelain=v1|--porcelain=v2|-s|--short|-u|-uall|-unormal|-uno|--untracked-files=*|-z)... @(--ignored|--ignored=*)
 status @(--porcelain|--porcelain=v1|--porcelain=v2|-s|--short|-u|-uall|-unormal|-uno|--untracked-files=*|-z)... @(--ignored|--ignored=*) @(--porcelain|--porcelain=v1|--porcelain=v2|-s|--short|-u|-uall|-unormal|-uno|--untracked-files=*|-z|--|!(-*))...
-# rgit check-ignore (rgit #37): every call.
+# ferabido check-ignore (ferabido #37): every call.
 check-ignore
-# rgit remote (rgit #168): every subcommand.
+# ferabido remote (ferabido #168): every subcommand.
 remote
-# rgit hook (rgit #76): `hook run` and `hook list`.
+# ferabido hook (ferabido #76): `hook run` and `hook list`.
 hook
-# rgit #75: colour of branch listings and diffs.
+# ferabido #75: colour of branch listings and diffs.
 diff @(--color|--color=@(always|never|auto)|--no-color)
-# rgit #53: diff algorithms (--patience, --histogram, --minimal, --anchored,
+# ferabido #53: diff algorithms (--patience, --histogram, --minimal, --anchored,
 # --diff-algorithm) for two files; not yet per-driver diff.<driver>.algorithm
 # from attributes.
 diff --no-index @(--patience|--histogram|--minimal|--diff-algorithm=*|--anchored=*)... !(-*) !(-*)
-# -p/--patch (rgit #109).
+# -p/--patch (ferabido #109).
 restore @(-p|--patch) ...
-# rgit-attr (rgit #38): git check-attr.
+# ferabido-attr (ferabido #38): git check-attr.
 check-attr
-# rgit stripspace and interpret-trailers (rgit #129): every call.
+# ferabido stripspace and interpret-trailers (ferabido #129): every call.
 stripspace
 interpret-trailers
-# rgit merge-file (rgit #56, algorithms #53): every call.
+# ferabido merge-file (ferabido #56, algorithms #53): every call.
 merge-file
-# rgit merge-tree (rgit #152): every call.
+# ferabido merge-tree (ferabido #152): every call.
 merge-tree
-# rgit rerere (rgit #156): every call.
+# ferabido rerere (ferabido #156): every call.
 rerere
-# rgit fmt-merge-msg (rgit #397): every call.
+# ferabido fmt-merge-msg (ferabido #397): every call.
 fmt-merge-msg
-# rgit merge (rgit #57) on the merge engine (rgit #55), with all strategies,
-# -X options and merge attributes (rgit #153). Not yet: signatures (-S,
-# --verify-signatures; rgit #51). Without arguments it
+# ferabido merge (ferabido #57) on the merge engine (ferabido #55), with all strategies,
+# -X options and merge attributes (ferabido #153). Not yet: signatures (-S,
+# --verify-signatures; ferabido #51). Without arguments it
 # stays with the reference git.
 merge !(-S*|--gpg-sign|--gpg-sign=*|--verify-signatures)...
-# rgit help (rgit #179, #413): every call with arguments (also -c and the
-# completion variants, from the variable list rgit builds from the
+# ferabido help (ferabido #179, #413): every call with arguments (also -c and the
+# completion variants, from the variable list ferabido builds from the
 # documentation). `git help` without arguments stays with the reference git.
 help *...
-# rgit apply (rgit #149, #150): every call.
+# ferabido apply (ferabido #149, #150): every call.
 apply
-# signing and verifying signatures (-s, -u, -v; rgit #51) and
-# rgit describe and name-rev (rgit #131): every call.
+# signing and verifying signatures (-s, -u, -v; ferabido #51) and
+# ferabido describe and name-rev (ferabido #131): every call.
 describe
 name-rev
-# rgit reflog (rgit #101, #325): every subcommand but show, which is log -g (rgit #47).
+# ferabido reflog (ferabido #101, #325): every subcommand but show, which is log -g (ferabido #47).
 reflog @(expire|delete|drop|write|exists|list) ...
-# subtree and the whitespace -X options (rgit #153).
+# subtree and the whitespace -X options (ferabido #153).
 cherry-pick !(-S*|--gpg-sign|--gpg-sign=*|--strategy=@(octopus|resolve)|octopus|resolve)...
 revert !(-S*|--gpg-sign|--gpg-sign=*|--strategy=@(octopus|resolve)|octopus|resolve)...
-# rgit #136), --update-refs, --ignore-whitespace, --trailer, -S (rgit #51),
+# ferabido #136), --update-refs, --ignore-whitespace, --trailer, -S (ferabido #51),
 # --show-current-patch and the strategies resolve,
-# octopus and subtree and the whitespace -X options (rgit #153). Without
+# octopus and subtree and the whitespace -X options (ferabido #153). Without
 # arguments it stays with the reference git: a line without tokens would
 # route the unsupported options as well.
-# rgit blame and annotate (rgit #133): every call.
+# ferabido blame and annotate (ferabido #133): every call.
 blame
 annotate
-# rgit stash (rgit #113): every call; -p/--patch is rgit #109 (cases excluded).
+# ferabido stash (ferabido #113): every call; -p/--patch is ferabido #109 (cases excluded).
 stash
-# rgit pull (rgit #167): fetch and merge or rebase run as children of rgit.
-# strategies and -X options rgit merge lacks (rgit #153). --autostash goes to
-# rgit only together with --rebase (the second and third line). Without
+# ferabido pull (ferabido #167): fetch and merge or rebase run as children of ferabido.
+# strategies and -X options ferabido merge lacks (ferabido #153). --autostash goes to
+# ferabido only together with --rebase (the second and third line). Without
 # arguments it stays with the reference git.
-# rgit #145: rename, copy and break detection, pickaxe and --diff-filter
+# ferabido #145: rename, copy and break detection, pickaxe and --diff-filter
 # in the diff family when one of those options is given.
 diff-index @(-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*) @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*|-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--|!(-*))...
 diff-index @(-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*)
@@ -147,7 +147,7 @@ diff @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|
 diff-tree @(-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*) @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*|-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--|!(-*))...
 diff-tree @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*)... @(-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*) @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*|-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--|!(-*))...
 diff-tree !(-*) !(-*) @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*)... @(-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*) @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*|-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--|!(-*))...
-# rgit #146, #54: whitespace options, --check, word diff, moved lines,
+# ferabido #146, #54: whitespace options, --check, word diff, moved lines,
 # --dirstat, stat widths, --compact-summary, --relative, -O, --rotate-to,
 # --skip-to, --output, --max-depth, -W, --line-prefix, --output-indicator-*,
 # -a in calls that use one of them (diff also with --no-index).
@@ -167,48 +167,48 @@ diff-tree @(-w|-b|--ignore-all-space|--ignore-space-change|--ignore-space-at-eol
 diff-tree @(-w|-b|--ignore-all-space|--ignore-space-change|--ignore-space-at-eol|--ignore-cr-at-eol|--ignore-blank-lines|-I?*|--ignore-matching-lines=*|--check|--ws-error-highlight=*|--word-diff|--word-diff=*|--word-diff-regex=*|--color-words|--color-words=*|--color-moved|--color-moved=*|--no-color-moved|--color-moved-ws=*|--no-color-moved-ws|--dirstat|--dirstat=*|-X|-X?*|--cumulative|--dirstat-by-file|--dirstat-by-file=*|--compact-summary|--relative|--relative=*|--no-relative|-O?*|--output=*|--rotate-to=*|--skip-to=*|--max-depth=*|-W|--function-context|--no-function-context|--line-prefix=*|--output-indicator-new=*|--output-indicator-old=*|--output-indicator-context=*|-a|--text|--stat=*|--stat-width=*|--stat-name-width=*|--stat-graph-width=*|--stat-count=*|--ita-invisible-in-index|--ita-visible-in-index) @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*|-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--|!(-*)|--shortstat|--patch-with-stat|--patch-with-raw|-U?*|--unified=*|--inter-hunk-context=*|--color|--color=@(always|never|auto)|--no-color|--src-prefix=*|--dst-prefix=*|--no-prefix|--default-prefix|--exit-code|--quiet|-w|-b|--ignore-all-space|--ignore-space-change|--ignore-space-at-eol|--ignore-cr-at-eol|--ignore-blank-lines|-I?*|--ignore-matching-lines=*|--check|--ws-error-highlight=*|--word-diff|--word-diff=*|--word-diff-regex=*|--color-words|--color-words=*|--color-moved|--color-moved=*|--no-color-moved|--color-moved-ws=*|--no-color-moved-ws|--dirstat|--dirstat=*|-X|-X?*|--cumulative|--dirstat-by-file|--dirstat-by-file=*|--compact-summary|--relative|--relative=*|--no-relative|-O?*|--output=*|--rotate-to=*|--skip-to=*|--max-depth=*|-W|--function-context|--no-function-context|--line-prefix=*|--output-indicator-new=*|--output-indicator-old=*|--output-indicator-context=*|-a|--text|--stat=*|--stat-width=*|--stat-name-width=*|--stat-graph-width=*|--stat-count=*|--ita-invisible-in-index|--ita-visible-in-index)...
 diff-tree @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*|-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--|!(-*)|--shortstat|--patch-with-stat|--patch-with-raw|-U?*|--unified=*|--inter-hunk-context=*|--color|--color=@(always|never|auto)|--no-color|--src-prefix=*|--dst-prefix=*|--no-prefix|--default-prefix|--exit-code|--quiet)... @(-w|-b|--ignore-all-space|--ignore-space-change|--ignore-space-at-eol|--ignore-cr-at-eol|--ignore-blank-lines|-I?*|--ignore-matching-lines=*|--check|--ws-error-highlight=*|--word-diff|--word-diff=*|--word-diff-regex=*|--color-words|--color-words=*|--color-moved|--color-moved=*|--no-color-moved|--color-moved-ws=*|--no-color-moved-ws|--dirstat|--dirstat=*|-X|-X?*|--cumulative|--dirstat-by-file|--dirstat-by-file=*|--compact-summary|--relative|--relative=*|--no-relative|-O?*|--output=*|--rotate-to=*|--skip-to=*|--max-depth=*|-W|--function-context|--no-function-context|--line-prefix=*|--output-indicator-new=*|--output-indicator-old=*|--output-indicator-context=*|-a|--text|--stat=*|--stat-width=*|--stat-name-width=*|--stat-graph-width=*|--stat-count=*|--ita-invisible-in-index|--ita-visible-in-index)
 diff-tree @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*|-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--|!(-*)|--shortstat|--patch-with-stat|--patch-with-raw|-U?*|--unified=*|--inter-hunk-context=*|--color|--color=@(always|never|auto)|--no-color|--src-prefix=*|--dst-prefix=*|--no-prefix|--default-prefix|--exit-code|--quiet)... @(-w|-b|--ignore-all-space|--ignore-space-change|--ignore-space-at-eol|--ignore-cr-at-eol|--ignore-blank-lines|-I?*|--ignore-matching-lines=*|--check|--ws-error-highlight=*|--word-diff|--word-diff=*|--word-diff-regex=*|--color-words|--color-words=*|--color-moved|--color-moved=*|--no-color-moved|--color-moved-ws=*|--no-color-moved-ws|--dirstat|--dirstat=*|-X|-X?*|--cumulative|--dirstat-by-file|--dirstat-by-file=*|--compact-summary|--relative|--relative=*|--no-relative|-O?*|--output=*|--rotate-to=*|--skip-to=*|--max-depth=*|-W|--function-context|--no-function-context|--line-prefix=*|--output-indicator-new=*|--output-indicator-old=*|--output-indicator-context=*|-a|--text|--stat=*|--stat-width=*|--stat-name-width=*|--stat-graph-width=*|--stat-count=*|--ita-invisible-in-index|--ita-visible-in-index) @(-p|-u|-z|-r|-R|--cached|--raw|--name-status|--name-only|--stat|--numstat|--summary|--no-abbrev|--abbrev|--full-index|-l|-l?*|-M|-M?*|-C|-C?*|-B|-B?*|--find-copies-harder|--find-renames|--find-renames=*|--find-copies|--find-copies=*|--break-rewrites|--break-rewrites=*|--no-renames|--rename-empty|--no-rename-empty|-D|--irreversible-delete|-S?*|-G?*|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--|!(-*)|--shortstat|--patch-with-stat|--patch-with-raw|-U?*|--unified=*|--inter-hunk-context=*|--color|--color=@(always|never|auto)|--no-color|--src-prefix=*|--dst-prefix=*|--no-prefix|--default-prefix|--exit-code|--quiet|-w|-b|--ignore-all-space|--ignore-space-change|--ignore-space-at-eol|--ignore-cr-at-eol|--ignore-blank-lines|-I?*|--ignore-matching-lines=*|--check|--ws-error-highlight=*|--word-diff|--word-diff=*|--word-diff-regex=*|--color-words|--color-words=*|--color-moved|--color-moved=*|--no-color-moved|--color-moved-ws=*|--no-color-moved-ws|--dirstat|--dirstat=*|-X|-X?*|--cumulative|--dirstat-by-file|--dirstat-by-file=*|--compact-summary|--relative|--relative=*|--no-relative|-O?*|--output=*|--rotate-to=*|--skip-to=*|--max-depth=*|-W|--function-context|--no-function-context|--line-prefix=*|--output-indicator-new=*|--output-indicator-old=*|--output-indicator-context=*|-a|--text|--stat=*|--stat-width=*|--stat-name-width=*|--stat-graph-width=*|--stat-count=*|--ita-invisible-in-index|--ita-visible-in-index)...
-# rgit #145: staged renames in status.
+# ferabido #145: staged renames in status.
 status @(--no-renames|--renames|-M|-M?*|--find-renames|--find-renames=*)...
-# rgit #169: git credential and the credential-store / credential-cache helpers.
+# ferabido #169: git credential and the credential-store / credential-cache helpers.
 credential
 credential-store
 credential-cache
 credential-cache--daemon
-# rgit #135: format-patch (--notes: rgit #138; --range-diff: rgit #140).
+# ferabido #135: format-patch (--notes: ferabido #138; --range-diff: ferabido #140).
 format-patch
-# rgit #140: range-diff (notes in the compared patches: rgit #138).
+# ferabido #140: range-diff (notes in the compared patches: ferabido #138).
 range-diff
-# rgit #138: git notes (all subcommands).
+# ferabido #138: git notes (all subcommands).
 notes
-# (rgit #109).
+# (ferabido #109).
 reset @(-p|--patch) ...
 checkout @(-p|--patch) ...
-# rgit #104: linked worktrees.
+# ferabido #104: linked worktrees.
 worktree
-# rgit #43: sparse-checkout; the sparse index (`--sparse-index`,
-# index.sparse) is rgit #119.
+# ferabido #43: sparse-checkout; the sparse index (`--sparse-index`,
+# index.sparse) is ferabido #119.
 sparse-checkout
 
-# rgit #136: am, mailinfo, mailsplit.
+# ferabido #136: am, mailinfo, mailsplit.
 am
 mailinfo
 mailsplit
-# rgit patch-id and cherry (rgit #137): every call.
+# ferabido patch-id and cherry (ferabido #137): every call.
 patch-id
 cherry
 # rev-list --bisect, --bisect-vars, --bisect-all and rev-parse --bisect
-# (rgit #132).
-# rgit rebase (rgit #154): the merge back end, interactive rebase, --exec,
-# rgit bisect (rgit #132). Pathspecs are not supported yet ("pathspecs are
+# (ferabido #132).
+# ferabido rebase (ferabido #154): the merge back end, interactive rebase, --exec,
+# ferabido bisect (ferabido #132). Pathspecs are not supported yet ("pathspecs are
 # not supported yet"): start and visualize/view with "--" stay with the
 # reference git. The paths a reference start records stop the following
-# rgit good/bad calls, so those cases are excluded (exclude.txt).
+# ferabido good/bad calls, so those cases are excluded (exclude.txt).
 bisect !(start|visualize|view) ...
 bisect start
 bisect start ...
 bisect @(visualize|view)
 bisect @(visualize|view) ...
-# rgit #114: submodules in status and the diff commands (--submodule,
+# ferabido #114: submodules in status and the diff commands (--submodule,
 # --ignore-submodules).
 status @(--porcelain|--porcelain=v1|--porcelain=v2|--porcelain=1|--porcelain=2|-s|--short|-uno)...
 diff @(--submodule|--submodule=*|--ignore-submodules|--ignore-submodules=*)
@@ -218,14 +218,14 @@ diff @(-p|-u|--cached|--staged|--raw|--stat|--numstat|--name-only|--name-status|
 diff-index @(-p|-u|--cached|--raw|--stat|--numstat|--name-only|--name-status|--|!(-*))... @(--submodule|--submodule=*|--ignore-submodules|--ignore-submodules=*) @(-p|-u|--cached|--raw|--stat|--numstat|--name-only|--name-status|--submodule|--submodule=*|--ignore-submodules|--ignore-submodules=*|--|!(-*))...
 diff-files @(-p|-u|--raw|--stat|--numstat|--name-only|--name-status|--|!(-*))... @(--submodule|--submodule=*|--ignore-submodules|--ignore-submodules=*) @(-p|-u|--raw|--stat|--numstat|--name-only|--name-status|--submodule|--submodule=*|--ignore-submodules|--ignore-submodules=*|--|!(-*))...
 diff-tree @(-p|-u|-r|--no-commit-id|--raw|--stat|--|!(-*))... @(--submodule|--submodule=*) @(-p|-u|-r|--no-commit-id|--raw|--stat|--submodule|--submodule=*|--|!(-*))...
-# rgit ls-remote (rgit #61) except --sort (rgit #314) and smart HTTP
-# (rgit #335). clone and fetch (rgit #61) when
-# the repository is a git://, file:// or ssh:// URL (smart HTTP: rgit
-# #335) and every other argument is an option rgit implements or (for
+# ferabido ls-remote (ferabido #61) except --sort (ferabido #314) and smart HTTP
+# (ferabido #335). clone and fetch (ferabido #61) when
+# the repository is a git://, file:// or ssh:// URL (smart HTTP: ferabido
+# #335) and every other argument is an option ferabido implements or (for
 # fetch) a refspec; other calls stay with the reference git until
-# fetch/clone cover git's options (rgit #334, #94).
+# fetch/clone cover git's options (ferabido #334, #94).
 ls-remote !(--sort|--sort=*|http://*|https://*)...
-# rgit #171: the built-in remote helpers of ext:: and fd:: URLs.
+# ferabido #171: the built-in remote helpers of ext:: and fd:: URLs.
 remote-ext
 remote-fd
 clone @(git|file|ssh)://*
@@ -237,24 +237,24 @@ fetch @(git|file|ssh)://* @(-v|--verbose|-q|--quiet|-f|--force|-t|--tags|-n|--no
 fetch @(-v|--verbose|-q|--quiet|-f|--force|-t|--tags|-n|--no-tags|-p|--prune|--dry-run|-k|--keep|-u|--update-head-ok|--progress|--no-progress|--upload-pack=*|-4|-6|--ipv4|--ipv6)... @(git|file|ssh)://*
 fetch @(-v|--verbose|-q|--quiet|-f|--force|-t|--tags|-n|--no-tags|-p|--prune|--dry-run|-k|--keep|-u|--update-head-ok|--progress|--no-progress|--upload-pack=*|-4|-6|--ipv4|--ipv6)... @(git|file|ssh)://* @(-v|--verbose|-q|--quiet|-f|--force|-t|--tags|-n|--no-tags|-p|--prune|--dry-run|-k|--keep|-u|--update-head-ok|--progress|--no-progress|--upload-pack=*|-4|-6|--ipv4|--ipv6|!(-*))...
 index-pack
-# rgit #410: log/show limited by their diff (merges, show), log -t/-a/--color-moved.
+# ferabido #410: log/show limited by their diff (merges, show), log -t/-a/--color-moved.
 log @(-S?*|-G?*|-S|-G|-t|-a|--text|--color-moved|--color-moved=*|--merge|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--find-object=*|--full-diff|--full-history|--dense|--sparse|--simplify-merges|--show-pulls|--remove-empty|--simplify-by-decoration|--exclude-first-parent-only|--|--follow|--no-follow|--merge|--graph|--no-graph|--graph-indent|--no-graph-indent|--max-count-oldest=+([0-9])|-p|-u|--patch|-s|--no-patch|--raw|--stat|--name-only|--name-status|--numstat|--shortstat|--summary|--patch-with-stat|--patch-with-raw|--root|--diff-merges=@(off|none|first-parent|1|separate|m|on|combined|c|dense-combined|cc|remerge|r)|--no-diff-merges|-m|-c|--cc|--dd|--remerge-diff|--combined-all-paths|--all|--cherry-pick|--cherry-mark|--cherry|--branches|--branches=*|--tags|--tags=*|--remotes|--remotes=*|--glob=*|--exclude=*|--not|--stdin|--end-of-options|--no-walk|--no-walk=@(sorted|unsorted)|--do-walk|--topo-order|--date-order|--author-date-order|--reverse|--first-parent|--parents|--children|--boundary|--left-right|--left-only|--right-only|--ancestry-path|--ancestry-path=*|--merges|--no-merges|--min-parents=*|--max-parents=*|--no-min-parents|--no-max-parents|--since=*|--after=*|--until=*|--before=*|-i|--regexp-ignore-case|-E|--extended-regexp|-F|--fixed-strings|--basic-regexp|--all-match|--invert-grep|--abbrev-commit|--no-abbrev-commit|--abbrev|--abbrev=+([0-9])|--no-abbrev|--oneline|-n|-n+([0-9])|-+([0-9])|--max-count|--max-count=+([0-9])|--skip|--skip=+([0-9])|--pretty|--pretty=!(*%G*|email|mboxrd)|--format=!(*%G*|email|mboxrd)|--encoding=*|--date=*|--no-decorate|--decorate|--decorate=@(short|full|auto|no)|--decorate-refs=*|--decorate-refs-exclude=*|--clear-decorations|-z|--no-notes|--notes|--notes=*|--show-notes|--show-notes=*|--standard-notes|--no-standard-notes|--color|--color=@(always|never|auto)|--no-color|--mailmap|--no-mailmap|--use-mailmap|--no-use-mailmap|!(-*|*@{*))...
 show @(-S?*|-G?*|-S|-G|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--find-object=*|--merge|--graph|--no-graph|--graph-indent|--no-graph-indent|--max-count-oldest=+([0-9])|-p|-u|--patch|-s|--no-patch|--raw|--stat|--name-only|--name-status|--numstat|--shortstat|--summary|--patch-with-stat|--patch-with-raw|--root|--diff-merges=@(off|none|first-parent|1|separate|m|on|combined|c|dense-combined|cc|remerge|r)|--no-diff-merges|-m|-c|--cc|--dd|--remerge-diff|--combined-all-paths|--all|--cherry-pick|--cherry-mark|--cherry|--branches|--branches=*|--tags|--tags=*|--remotes|--remotes=*|--glob=*|--exclude=*|--not|--stdin|--end-of-options|--no-walk|--no-walk=@(sorted|unsorted)|--do-walk|--topo-order|--date-order|--author-date-order|--reverse|--first-parent|--parents|--children|--boundary|--left-right|--left-only|--right-only|--ancestry-path|--ancestry-path=*|--merges|--no-merges|--min-parents=*|--max-parents=*|--no-min-parents|--no-max-parents|--since=*|--after=*|--until=*|--before=*|-i|--regexp-ignore-case|-E|--extended-regexp|-F|--fixed-strings|--basic-regexp|--all-match|--invert-grep|--abbrev-commit|--no-abbrev-commit|--abbrev|--abbrev=+([0-9])|--no-abbrev|--oneline|-n|-n+([0-9])|-+([0-9])|--max-count|--max-count=+([0-9])|--skip|--skip=+([0-9])|--pretty|--pretty=!(*%G*|email|mboxrd)|--format=!(*%G*|email|mboxrd)|--encoding=*|--date=*|--no-decorate|--decorate|--decorate=@(short|full|auto|no)|--decorate-refs=*|--decorate-refs-exclude=*|--clear-decorations|-z|--no-notes|--notes|--notes=*|--show-notes|--show-notes=*|--standard-notes|--no-standard-notes|--color|--color=@(always|never|auto)|--no-color|--mailmap|--no-mailmap|--use-mailmap|--no-use-mailmap|!(-*|*@{*))...
-# rgit #91: pack inspection.
+# ferabido #91: pack inspection.
 verify-pack
 show-index
 count-objects
-# rgit #90: unpack-objects (big-object streaming #89 not yet).
+# ferabido #90: unpack-objects (big-object streaming #89 not yet).
 unpack-objects
-# rgit #20, #92: housekeeping.
+# ferabido #20, #92: housekeeping.
 prune
 prune-packed
-# rgit #71: update-server-info (Gitea runs it after every repository creation).
+# ferabido #71: update-server-info (Gitea runs it after every repository creation).
 update-server-info
 repack
 gc
 rev-parse !(--git-path|--resolve-git-dir|--path-format=*|--show-superproject-working-tree|--shared-index-path|--prefix|--exclude-hidden=*|--output-object-format=*)...
-# rgit #93, #94: clone with alternates or shallow options, shallow fetches.
+# ferabido #93, #94: clone with alternates or shallow options, shallow fetches.
 clone @(-s|--shared|--reference=*|--reference-if-able=*|--dissociate|--depth=*|--shallow-since=*|--shallow-exclude=*|--reject-shallow|--no-reject-shallow) ...
 clone @(--reference|--reference-if-able|--depth|--shallow-since|--shallow-exclude) ...
 clone @(-q|--quiet|-l|--local|--no-local|--bare|--mirror|-n|--no-checkout|--single-branch|--no-single-branch|--no-tags)... @(-s|--shared|--reference=*|--reference-if-able=*|--dissociate|--depth=*|--shallow-since=*|--shallow-exclude=*|--reject-shallow|--no-reject-shallow) ...
@@ -263,139 +263,139 @@ fetch @(--depth=*|--deepen=*|--unshallow|--update-shallow|--shallow-since=*|--sh
 fetch @(--depth|--deepen|--shallow-since|--shallow-exclude) ...
 fetch @(-q|--quiet|-v|--verbose|-p|--prune|-n|--no-tags|-t|--tags|--dry-run|--progress|--no-progress|-f|--force|-u|--update-head-ok)... @(--depth=*|--deepen=*|--unshallow|--update-shallow|--shallow-since=*|--shallow-exclude=*) ...
 fetch @(-q|--quiet|-v|--verbose|-p|--prune|-n|--no-tags|-t|--tags|--dry-run|--progress|--no-progress|-f|--force|-u|--update-head-ok)... @(--depth|--deepen|--shallow-since|--shallow-exclude) ...
-# rgit fetch, clone, push, ls-remote (rgit #164, #166, #165, #314, #328,
+# ferabido fetch, clone, push, ls-remote (ferabido #164, #166, #165, #314, #328,
 # #334, #318). Without arguments fetch and push stay with the reference
-# git. fetch --bundle-uri stays with the reference git (rgit fetch reads
+# git. fetch --bundle-uri stays with the reference git (ferabido fetch reads
 # fetch.bundleURI only). clone --recurse-submodules and the other submodule
 # options stay with the reference git: routed, t5606 2, t5617 6/8, t7416 6,
 # t7417 3, t7424 4 and t7450 8/47/48 fail in fallback mode (checked
-# 2026-11-26 for rgit #745).
+# 2026-11-26 for ferabido #745).
 ls-remote
 fetch !(--bundle-uri|--bundle-uri=*)...
 clone !(--recurse-submodules|--recurse-submodules=*|--recursive|--recursive=*|--shallow-submodules|--also-filter-submodules)...
-# rgit bundle create|verify|list-heads|unbundle (rgit #172): every call.
+# ferabido bundle create|verify|list-heads|unbundle (ferabido #172): every call.
 bundle
-# rgit write-tree and commit-tree (rgit #123, #319): every call.
+# ferabido write-tree and commit-tree (ferabido #123, #319): every call.
 write-tree
 commit-tree
-# rgit read-tree (rgit #107, #319, #327): all but three-way merges (rgit
+# ferabido read-tree (ferabido #107, #319, #327): all but three-way merges (ferabido
 # #158) and --prefix with several trees.
 read-tree !(-*)...
 read-tree @(--recurse-submodules|--recurse-submodules=*|--no-recurse-submodules|--super-prefix=*|-m|--reset|-u|-i|-n|--dry-run|-v|--trivial|--aggressive|--index-output=*|-q|--quiet|--exclude-per-directory=*|--no-sparse-checkout|--prefix=*)... !(-*)
 read-tree @(--recurse-submodules|--recurse-submodules=*|--no-recurse-submodules|--super-prefix=*|-m|--reset|-u|-i|-n|--dry-run|-v|--trivial|--aggressive|--index-output=*|-q|--quiet|--exclude-per-directory=*|--no-sparse-checkout)... !(-*) !(-*)
 read-tree @(--empty|--index-output=*|-q|--quiet|--no-sparse-checkout)...
-# rgit checkout-index (rgit #107, #327).
+# ferabido checkout-index (ferabido #107, #327).
 checkout-index
-# rgit merge-base (rgit #50, #326).
+# ferabido merge-base (ferabido #50, #326).
 merge-base
-# rgit column (rgit #399).
+# ferabido column (ferabido #399).
 column
-# rgit fsck (rgit #95): objects, connectivity, refs, reflogs, indexes.
+# ferabido fsck (ferabido #95): objects, connectivity, refs, reflogs, indexes.
 fsck
-# rgit #19: pack-objects with delta search, thin packs and <base-name>
+# ferabido #19: pack-objects with delta search, thin packs and <base-name>
 # output, --include-tag, --reflog, --indexed-objects, --local,
 # --incremental, --unpacked, --honor-pack-keep, --keep-pack, --max-pack-size
-# (rgit #19), --cruft and --cruft-expiration (rgit #96), --write-bitmap-index
-# (rgit #23), --stdin-packs (rgit #580), --filter and --shallow (rgit #24,
-# #94), --missing (rgit #640), --exclude-promisor-objects[-best-effort]
-# and the filters tree:<depth> and sparse:oid=<blob> (rgit #639),
-# --unpack-unreachable (rgit #772), --pack-loose-unreachable (rgit #655),
-# except the options rgit does not implement yet (--path-walk: rgit #558).
+# (ferabido #19), --cruft and --cruft-expiration (ferabido #96), --write-bitmap-index
+# (ferabido #23), --stdin-packs (ferabido #580), --filter and --shallow (ferabido #24,
+# #94), --missing (ferabido #640), --exclude-promisor-objects[-best-effort]
+# and the filters tree:<depth> and sparse:oid=<blob> (ferabido #639),
+# --unpack-unreachable (ferabido #772), --pack-loose-unreachable (ferabido #655),
+# except the options ferabido does not implement yet (--path-walk: ferabido #558).
 pack-objects !(--unpacked=*|--keep-unreachable|--delta-islands|--uri-protocol=*|--path-walk|--name-hash-version=*)...
-# --exclude-promisor-objects together with --stdin-packs (rgit #743).
+# --exclude-promisor-objects together with --stdin-packs (ferabido #743).
 pack-objects @(--stdin-packs|--stdin-packs=*|--exclude-promisor-objects|--stdout|-q|--quiet|--progress|--no-progress|!(-*))...
-# push and send-pack, with push certificates (rgit #165). Not the
-# remote-helper modes --stateless-rpc / --helper-status (rgit #171).
-# --recurse-submodules (rgit #121).
+# push and send-pack, with push certificates (ferabido #165). Not the
+# remote-helper modes --stateless-rpc / --helper-status (ferabido #171).
+# --recurse-submodules (ferabido #121).
 push *...
 send-pack !(--stateless-rpc|--helper-status)...
-# rgit #69, #175: receive-pack with its policies, hooks and proc-receive.
+# ferabido #69, #175: receive-pack with its policies, hooks and proc-receive.
 receive-pack
-# rgit #581: fetch-pack (with --filter, rgit #24), not the remote-helper
+# ferabido #581: fetch-pack (with --filter, ferabido #24), not the remote-helper
 # mode --stateless-rpc.
 fetch-pack !(--stateless-rpc)...
-# rgit does not implement yet (--filter: rgit #24; --textconv in batch
-# mode: rgit #147). --textconv of single objects (rgit #147).
+# ferabido does not implement yet (--filter: ferabido #24; --textconv in batch
+# mode: ferabido #147). --textconv of single objects (ferabido #147).
 cat-file --textconv !(-*)
 cat-file !(--filter|--filter=*|--no-filter|--textconv)...
-# rgit #115: git submodule, every subcommand, and submodule--helper
+# ferabido #115: git submodule, every subcommand, and submodule--helper
 # get-default-remote.
 submodule
 submodule--helper get-default-remote ...
-# rgit #121: submodule--helper create-branch (branch --recurse-submodules).
+# ferabido #121: submodule--helper create-branch (branch --recurse-submodules).
 submodule--helper create-branch ...
-# format options, --cherry-pick/--cherry-mark/--cherry (rgit #137) and the
-# sources and output options of rgit #394 (--reflog, --exclude-hidden,
+# format options, --cherry-pick/--cherry-mark/--cherry (ferabido #137) and the
+# sources and output options of ferabido #394 (--reflog, --exclude-hidden,
 # --disk-usage, -z, ...); no %-formats; log
-# rgit shortlog and check-mailmap (rgit #127): every call.
+# ferabido shortlog and check-mailmap (ferabido #127): every call.
 shortlog
 check-mailmap
-# formats with %(describe) (rgit #131) and %(is-base).
+# formats with %(describe) (ferabido #131) and %(is-base).
 for-each-ref !(*%\(?(\*)@(describe|is-base)*)...
-# formats, --pathspec-from-file, -S (rgit #51). Not yet: -p, --interactive.
+# formats, --pathspec-from-file, -S (ferabido #51). Not yet: -p, --interactive.
 commit @(-S|-S?*|--gpg-sign|--gpg-sign=*|-p|--patch|-U|-U?*|--unified|--unified=*|--inter-hunk-context|--inter-hunk-context=*|--interactive|-q|--quiet|-m|-m?*|--message|--message=*|-F|-F?*|--file|--file=*|--author|--author=*|--date|--date=*|--reset-author|-e|--edit|--no-edit|--cleanup|--cleanup=*|--status|--no-status|-a|--all|-i|--include|-o|--only|-n|--no-verify|--verify|--amend|--no-post-rewrite|--post-rewrite|-u|-u@(no|normal|all)|--untracked-files|--untracked-files=*|--allow-empty|--allow-empty-message|-v|--verbose|--no-verbose|-c|-c?*|--reedit-message|--reedit-message=*|-C|-C?*|--reuse-message|--reuse-message=*|--fixup|--fixup=*|--squash|--squash=*|--trailer|--trailer=*|-s|--signoff|--no-signoff|-t|-t?*|--template|--template=*|--dry-run|--short|--porcelain|--long|-z|--null|--branch|--no-branch|--ahead-behind|--no-ahead-behind|--no-gpg-sign|--pathspec-from-file|--pathspec-from-file=*|--pathspec-file-nul|-+([qaeinovsz])?([mFcCt])|--|-|!(-*))...
-# (rgit #108), -m/--merge and --conflict for paths and branches (rgit #402).
+# (ferabido #108), -m/--merge and --conflict for paths and branches (ferabido #402).
 # Not yet: -p/--patch
-# rgit restore (rgit #108), -m/--merge and --conflict (rgit #402). Not yet:
+# ferabido restore (ferabido #108), -m/--merge and --conflict (ferabido #402). Not yet:
 restore !(-p|--patch)...
-# rgit merge (rgit #57) on the merge engine (rgit #55), signing and
-# --verify-signatures (rgit #51), rerere (rgit #156). Not yet: --autostash, the
+# ferabido merge (ferabido #57) on the merge engine (ferabido #55), signing and
+# --verify-signatures (ferabido #51), rerere (ferabido #156). Not yet: --autostash, the
 merge !(--autostash|-s@(octopus|resolve|subtree)|--strategy=@(octopus|resolve|subtree)|octopus|resolve|subtree|-X@(ignore-*|renormalize|no-renormalize|subtree*)|--strategy-option=@(ignore-*|renormalize|no-renormalize|subtree*)|ignore-*|renormalize|no-renormalize|subtree=*)...
-# rgit tag (rgit #130): creating, deleting and listing tags, signing and
-# verifying (-s, -u, -v; rgit #51). Not yet: --column, and
-# --format with %(describe) or %(is-base) (rgit #102).
+# ferabido tag (ferabido #130): creating, deleting and listing tags, signing and
+# verifying (-s, -u, -v; ferabido #51). Not yet: --column, and
+# --format with %(describe) or %(is-base) (ferabido #102).
 tag !(--column|--column=*|--format|--format=*%\(?(\*)@(describe|is-base)*)...
-# rgit cherry-pick and revert on the sequencer (rgit #58), -S (rgit #51),
-# rerere (rgit #156). Not yet: the strategies resolve, octopus and
+# ferabido cherry-pick and revert on the sequencer (ferabido #58), -S (ferabido #51),
+# rerere (ferabido #156). Not yet: the strategies resolve, octopus and
 cherry-pick !(--strategy=@(octopus|subtree)|octopus|subtree|-X@(ignore-*|renormalize|no-renormalize|subtree*)|--strategy-option=@(ignore-*|renormalize|no-renormalize|subtree*)|ignore-*|renormalize|no-renormalize|subtree=*)...
 revert !(--strategy=@(octopus|subtree)|octopus|subtree|-X@(ignore-*|renormalize|no-renormalize|subtree*)|--strategy-option=@(ignore-*|renormalize|no-renormalize|subtree*)|ignore-*|renormalize|no-renormalize|subtree=*)...
-# rgit switch and checkout, also with --recurse-submodules (rgit #121).
+# ferabido switch and checkout, also with --recurse-submodules (ferabido #121).
 switch *...
 checkout !(-p|--patch|-2|-3|--ours|--theirs|--no-overlay|--pathspec-from-file|--pathspec-from-file|--pathspec-from-file=*|--pathspec-file-nul)...
 checkout !(-p|--patch)...
-# rgit signing (rgit #51): verify-commit, verify-tag.
+# ferabido signing (ferabido #51): verify-commit, verify-tag.
 verify-commit
 verify-tag
-# show-ref, pack-refs, git refs (migrate: rgit #31), and for-each-ref:
-# every call except formats with %(signature) (rgit #51).
+# show-ref, pack-refs, git refs (migrate: ferabido #31), and for-each-ref:
+# every call except formats with %(signature) (ferabido #51).
 refs list !(*%\(?(\*)signature*)...
 refs @(exists|optimize|create|update|delete|rename|verify|migrate) ...
 refs @(exists|optimize|create|update|delete|rename|verify|migrate)
 for-each-ref !(*%\(?(\*)signature*)...
-# rgit branch (rgit #330, #401, #507): every call except --forked,
+# ferabido branch (ferabido #330, #401, #507): every call except --forked,
 # --delete-merged/--dry-run; a call without
 # arguments cannot be matched without routing every call. The names t5510
-# creates in reftable repositories stay forwarded (reftable: rgit #31).
+# creates in reftable repositories stay forwarded (reftable: ferabido #31).
 branch !(--forked|--forked=*|--delete-merged|--delete-merged=*|--dry-run|branch1|bRanch1|foo|foo/bar|Foo|Foo/bar)...
-# --format with %(signature) (rgit #51).
+# --format with %(signature) (ferabido #51).
 tag !(-*([!-])[suv]*|--sign|--local-user|--local-user=*|--verify|--format|--format=*%\(?(\*)signature*)...
-# --rebase=merges and --rebase=interactive (rgit #155). Not yet:
-# --autostash with a merge (rgit #57), --all (rgit
+# --rebase=merges and --rebase=interactive (ferabido #155). Not yet:
+# --autostash with a merge (ferabido #57), --all (ferabido
 pull !(-v|--verbose|--all|-S*|--gpg-sign|--gpg-sign=*|--verify-signatures|--autostash)...
 pull @(-r|--rebase|--rebase=@(true|yes|on|1)) !(-v|--verbose|--all|-S*|--gpg-sign|--gpg-sign=*|--verify-signatures|-s@(octopus|resolve)|--strategy=@(octopus|resolve)|octopus|resolve|--no-rebase|--rebase=@(false|no|off|0))...
 pull !(-v|--verbose|--all|-S*|--gpg-sign|--gpg-sign=*|--verify-signatures|-s@(octopus|resolve)|--strategy=@(octopus|resolve)|octopus|resolve|--no-rebase|--rebase=@(false|no|off|0)|-r|--rebase|--rebase=@(true|yes|on|1))... @(-r|--rebase|--rebase=@(true|yes|on|1)) !(-v|--verbose|--all|-S*|--gpg-sign|--gpg-sign=*|--verify-signatures|-s@(octopus|resolve)|--strategy=@(octopus|resolve)|octopus|resolve|--no-rebase|--rebase=@(false|no|off|0))...
-# rgit grep (rgit #134): every call.
+# ferabido grep (ferabido #134): every call.
 grep
-# --autosquash, --edit-todo, --rebase-merges (rgit #155), the apply back end
-# (--apply, -C, --whitespace) and --trailer (rgit #154), the strategies of
-# rgit #153. --show-current-patch stays with the reference git: t3400 31/33
+# --autosquash, --edit-todo, --rebase-merges (ferabido #155), the apply back end
+# (--apply, -C, --whitespace) and --trailer (ferabido #154), the strategies of
+# ferabido #153. --show-current-patch stays with the reference git: t3400 31/33
 # and t3404 23 check the `git show` child in GIT_TRACE.
 rebase !(-p|--preserve-merges|--show-current-patch)...
-# rgit #133: log -L <range>:<file> with the walk, format and diff options it supports.
-# rgit #579: -L with --output, -R, word diff and colours (moved lines).
+# ferabido #133: log -L <range>:<file> with the walk, format and diff options it supports.
+# ferabido #579: -L with --output, -R, word diff and colours (moved lines).
 log @(-L|-L?*) @(-L|-L?*|-M|-s|--no-patch|-p|-u|--patch|--raw|--name-only|--name-status|--summary|--stat|--numstat|--shortstat|--dirstat|--full-diff|--follow|--oneline|--graph|--parents|--first-parent|--format=*|--pretty=*|--before=*|-w|-b|--ignore-all-space|--ignore-space-change|--no-prefix|--src-prefix=*|--dst-prefix=*|--full-index|--abbrev=+([0-9])|--output-indicator-@(new|old|context)=*|--output=*|-R|--word-diff|--word-diff=*|--word-diff-regex=*|--color-words|--color-words=*|--color|--color=*|--no-color|--color-moved|--color-moved=*|--color-moved-ws=*|-S|-G|-S?*|-G?*|--find-object=*|--diff-filter=*|-+([0-9])|--|!(-*))...
 log @(-L|-L?*)
 log @(-M|-s|--no-patch|-p|-u|--patch|--raw|--name-only|--name-status|--summary|--stat|--numstat|--shortstat|--dirstat|--full-diff|--follow|--oneline|--graph|--parents|--first-parent|--format=*|--pretty=*|--before=*|-w|-b|--ignore-all-space|--ignore-space-change|--no-prefix|--src-prefix=*|--dst-prefix=*|--full-index|--abbrev=+([0-9])|--output-indicator-@(new|old|context)=*|--output=*|-R|--word-diff|--word-diff=*|--word-diff-regex=*|--color-words|--color-words=*|--color|--color=*|--no-color|--color-moved|--color-moved=*|--color-moved-ws=*|-S|-G|-S?*|-G?*|--find-object=*|--diff-filter=*|-+([0-9])|--|!(-*))... @(-L|-L?*) @(-L|-L?*|-M|-s|--no-patch|-p|-u|--patch|--raw|--name-only|--name-status|--summary|--stat|--numstat|--shortstat|--dirstat|--full-diff|--follow|--oneline|--graph|--parents|--first-parent|--format=*|--pretty=*|--before=*|-w|-b|--ignore-all-space|--ignore-space-change|--no-prefix|--src-prefix=*|--dst-prefix=*|--full-index|--abbrev=+([0-9])|--output-indicator-@(new|old|context)=*|--output=*|-R|--word-diff|--word-diff=*|--word-diff-regex=*|--color-words|--color-words=*|--color|--color=*|--no-color|--color-moved|--color-moved=*|--color-moved-ws=*|-S|-G|-S?*|-G?*|--find-object=*|--diff-filter=*|-+([0-9])|--|!(-*))...
 log @(-M|-s|--no-patch|-p|-u|--patch|--raw|--name-only|--name-status|--summary|--stat|--numstat|--shortstat|--dirstat|--full-diff|--follow|--oneline|--graph|--parents|--first-parent|--format=*|--pretty=*|--before=*|-w|-b|--ignore-all-space|--ignore-space-change|--no-prefix|--src-prefix=*|--dst-prefix=*|--full-index|--abbrev=+([0-9])|--output-indicator-@(new|old|context)=*|--output=*|-R|--word-diff|--word-diff=*|--word-diff-regex=*|--color-words|--color-words=*|--color|--color=*|--no-color|--color-moved|--color-moved=*|--color-moved-ws=*|-S|-G|-S?*|-G?*|--find-object=*|--diff-filter=*|-+([0-9])|--|!(-*))... @(-L|-L?*)
-# rgit #47: log -g / --walk-reflogs (reflog selectors as tips) and reflog show with log options.
+# ferabido #47: log -g / --walk-reflogs (reflog selectors as tips) and reflog show with log options.
 log @(-g|--walk-reflogs) @(--full-diff|--full-history|--dense|--sparse|--simplify-merges|--show-pulls|--remove-empty|--simplify-by-decoration|--exclude-first-parent-only|--|--follow|--no-follow|--graph|--no-graph|--graph-indent|--no-graph-indent|--max-count-oldest=+([0-9])|-p|-u|--patch|-s|--no-patch|--raw|--stat|--name-only|--name-status|--numstat|--shortstat|--summary|--patch-with-stat|--patch-with-raw|--root|--diff-merges=@(off|none|first-parent|1)|--no-diff-merges|--all|--cherry-pick|--cherry-mark|--cherry|--branches|--branches=*|--tags|--tags=*|--remotes|--remotes=*|--glob=*|--exclude=*|--not|--stdin|--end-of-options|--no-walk|--no-walk=@(sorted|unsorted)|--do-walk|--topo-order|--date-order|--author-date-order|--reverse|--first-parent|--parents|--children|--boundary|--left-right|--left-only|--right-only|--ancestry-path|--ancestry-path=*|--merges|--no-merges|--min-parents=*|--max-parents=*|--no-min-parents|--no-max-parents|--since=*|--after=*|--until=*|--before=*|-i|--regexp-ignore-case|-E|--extended-regexp|-F|--fixed-strings|--basic-regexp|--all-match|--invert-grep|--abbrev-commit|--no-abbrev-commit|--abbrev|--abbrev=+([0-9])|--no-abbrev|--oneline|-n|-n+([0-9])|-+([0-9])|--max-count|--max-count=+([0-9])|--skip|--skip=+([0-9])|--pretty|--pretty=!(*%G*)|--format=!(*%G*)|--encoding=*|--date=*|--no-decorate|--decorate|--decorate=@(short|full|auto|no)|--decorate-refs=*|--decorate-refs-exclude=*|--clear-decorations|-z|--no-notes|--notes|--notes=*|--show-notes|--show-notes=*|--standard-notes|--no-standard-notes|--color|--color=@(always|never|auto)|--no-color|--mailmap|--no-mailmap|--use-mailmap|--no-use-mailmap|-g|--walk-reflogs|!(-*))...
 log @(-g|--walk-reflogs)
 reflog show ...
 reflog @(-*|HEAD|*@{*})...
 log @(-S?*|-G?*|-S|-G|--merge|--pickaxe-all|--pickaxe-regex|--diff-filter=*|--find-object=*|--full-diff|--full-history|--dense|--sparse|--simplify-merges|--show-pulls|--remove-empty|--simplify-by-decoration|--exclude-first-parent-only|--|--follow|--no-follow|--graph|--no-graph|--graph-indent|--no-graph-indent|--max-count-oldest=+([0-9])|-p|-u|--patch|-s|--no-patch|--raw|--stat|--name-only|--name-status|--numstat|--shortstat|--summary|--patch-with-stat|--patch-with-raw|--root|--diff-merges=@(off|none|first-parent|1)|--no-diff-merges|--all|--cherry-pick|--cherry-mark|--cherry|--branches|--branches=*|--tags|--tags=*|--remotes|--remotes=*|--glob=*|--exclude=*|--not|--stdin|--end-of-options|--no-walk|--no-walk=@(sorted|unsorted)|--do-walk|--topo-order|--date-order|--author-date-order|--reverse|--first-parent|--parents|--children|--boundary|--left-right|--left-only|--right-only|--ancestry-path|--ancestry-path=*|--merges|--no-merges|--min-parents=*|--max-parents=*|--no-min-parents|--no-max-parents|--since=*|--after=*|--until=*|--before=*|-i|--regexp-ignore-case|-E|--extended-regexp|-F|--fixed-strings|--basic-regexp|--all-match|--invert-grep|--abbrev-commit|--no-abbrev-commit|--abbrev|--abbrev=+([0-9])|--no-abbrev|--oneline|-n|-n+([0-9])|-+([0-9])|--max-count|--max-count=+([0-9])|--skip|--skip=+([0-9])|--pretty|--pretty=!(*%G*)|--format=!(*%G*)|--encoding=*|--date=*|--no-decorate|--decorate|--decorate=@(short|full|auto|no)|--decorate-refs=*|--decorate-refs-exclude=*|--clear-decorations|-z|--no-notes|--notes|--notes=*|--show-notes|--show-notes=*|--standard-notes|--no-standard-notes|--color|--color=@(always|never|auto)|--no-color|--mailmap|--no-mailmap|--use-mailmap|--no-use-mailmap|!(-*|*@{*))...
 show @(--merge|--graph|--no-graph|--graph-indent|--no-graph-indent|--max-count-oldest=+([0-9])|-p|-u|--patch|-s|--no-patch|--raw|--stat|--name-only|--name-status|--numstat|--shortstat|--summary|--patch-with-stat|--patch-with-raw|--root|--diff-merges=@(off|none|first-parent|1)|--no-diff-merges|--all|--cherry-pick|--cherry-mark|--cherry|--branches|--branches=*|--tags|--tags=*|--remotes|--remotes=*|--glob=*|--exclude=*|--not|--stdin|--end-of-options|--no-walk|--no-walk=@(sorted|unsorted)|--do-walk|--topo-order|--date-order|--author-date-order|--reverse|--first-parent|--parents|--children|--boundary|--left-right|--left-only|--right-only|--ancestry-path|--ancestry-path=*|--merges|--no-merges|--min-parents=*|--max-parents=*|--no-min-parents|--no-max-parents|--since=*|--after=*|--until=*|--before=*|-i|--regexp-ignore-case|-E|--extended-regexp|-F|--fixed-strings|--basic-regexp|--all-match|--invert-grep|--abbrev-commit|--no-abbrev-commit|--abbrev|--abbrev=+([0-9])|--no-abbrev|--oneline|-n|-n+([0-9])|-+([0-9])|--max-count|--max-count=+([0-9])|--skip|--skip=+([0-9])|--pretty|--pretty=!(*%G*)|--format=!(*%G*)|--encoding=*|--date=*|--no-decorate|--decorate|--decorate=@(short|full|auto|no)|--decorate-refs=*|--decorate-refs-exclude=*|--clear-decorations|-z|--no-notes|--notes|--notes=*|--show-notes|--show-notes=*|--standard-notes|--no-standard-notes|--color|--color=@(always|never|auto)|--no-color|--mailmap|--no-mailmap|--use-mailmap|--no-use-mailmap|!(-*|*@{*))...
-# rev-list --use-bitmap-index and --test-bitmap: reachability bitmaps (rgit #23);
-# --verify-objects (rgit #670).
+# rev-list --use-bitmap-index and --test-bitmap: reachability bitmaps (ferabido #23);
+# --verify-objects (ferabido #670).
 rev-list @(--use-bitmap-index|--test-bitmap|--full-history|--dense|--sparse|--simplify-merges|--show-pulls|--remove-empty|--simplify-by-decoration|--exclude-first-parent-only|--|--all|-z|--reflog|--single-worktree|--ignore-missing|--indexed-objects|--alternate-refs|--unpacked|--disk-usage|--disk-usage=*|--maximal-only|--exclude-hidden=*|--cherry-pick|--cherry-mark|--cherry|--branches|--branches=*|--tags|--tags=*|--remotes|--remotes=*|--glob=*|--exclude=*|--not|--stdin|--end-of-options|--no-walk|--no-walk=@(sorted|unsorted)|--do-walk|--topo-order|--date-order|--author-date-order|--reverse|--first-parent|--parents|--children|--boundary|--left-right|--left-only|--right-only|--ancestry-path|--ancestry-path=*|--merges|--no-merges|--min-parents=*|--max-parents=*|--no-min-parents|--no-max-parents|--since=*|--after=*|--until=*|--before=*|--author=*|--committer=*|--grep=*|-i|--regexp-ignore-case|-E|--extended-regexp|-F|--fixed-strings|--basic-regexp|--all-match|--invert-grep|--abbrev-commit|--no-abbrev-commit|--abbrev|--abbrev=+([0-9])|--no-abbrev|--oneline|-n|-n+([0-9])|-+([0-9])|--max-count|--max-count=+([0-9])|--skip|--skip=+([0-9])|--max-age=*|--min-age=*|--timestamp|--header|--quiet|--count|--objects|--filter=*|--no-filter|--filter-print-omitted|--filter-provided-objects|--missing=*|--missing-only|--exclude-promisor-objects|--verify-objects|--objects-edge|--objects-edge-aggressive|--in-commit-order|--object-names|--no-object-names|--pretty|--pretty=!(*%G*)|--format=!(*%G*)|--encoding=*|--date=*|--no-commit-header|--commit-header|--color|--color=@(always|never|auto)|--no-color|!(-*|*@{*))...
 rev-list @(--full-history|--dense|--sparse|--simplify-merges|--show-pulls|--remove-empty|--simplify-by-decoration|--exclude-first-parent-only|--|--full-history|--dense|--sparse|--simplify-merges|--show-pulls|--remove-empty|--simplify-by-decoration|--exclude-first-parent-only|--|--bisect|--bisect-vars|--bisect-all|--all|-z|--reflog|--single-worktree|--ignore-missing|--indexed-objects|--alternate-refs|--unpacked|--disk-usage|--disk-usage=*|--maximal-only|--exclude-hidden=*|--branches|--branches=*|--tags|--tags=*|--remotes|--remotes=*|--glob=*|--exclude=*|--not|--stdin|--end-of-options|--no-walk|--no-walk=@(sorted|unsorted)|--do-walk|--topo-order|--date-order|--author-date-order|--reverse|--first-parent|--parents|--children|--boundary|--left-right|--left-only|--right-only|--ancestry-path|--ancestry-path=*|--merges|--no-merges|--min-parents=*|--max-parents=*|--no-min-parents|--no-max-parents|--since=*|--after=*|--until=*|--before=*|--author=*|--committer=*|--grep=*|-i|--regexp-ignore-case|-E|--extended-regexp|-F|--fixed-strings|--basic-regexp|--all-match|--invert-grep|--abbrev-commit|--no-abbrev-commit|--abbrev|--abbrev=+([0-9])|--no-abbrev|--oneline|-n|-n+([0-9])|-+([0-9])|--max-count|--max-count=+([0-9])|--skip|--skip=+([0-9])|--max-age=*|--min-age=*|--timestamp|--header|--quiet|--count|--objects|--objects-edge|--objects-edge-aggressive|--in-commit-order|--object-names|--no-object-names|--pretty|--pretty=!(*%G*)|--format=!(*%G*)|--encoding=*|--date=*|--no-commit-header|--commit-header|--color|--color=@(always|never|auto)|--no-color|!(-*|*@{*))...
 rev-list @(--all|--cherry-pick|--cherry-mark|--cherry|--branches|--branches=*|--tags|--tags=*|--remotes|--remotes=*|--glob=*|--exclude=*|--not|--stdin|--end-of-options|--no-walk|--no-walk=@(sorted|unsorted)|--do-walk|--topo-order|--date-order|--author-date-order|--reverse|--first-parent|--parents|--children|--boundary|--left-right|--left-only|--right-only|--ancestry-path|--ancestry-path=*|--merges|--no-merges|--min-parents=*|--max-parents=*|--no-min-parents|--no-max-parents|--since=*|--after=*|--until=*|--before=*|--author=*|--committer=*|--grep=*|-i|--regexp-ignore-case|-E|--extended-regexp|-F|--fixed-strings|--basic-regexp|--all-match|--invert-grep|--abbrev-commit|--no-abbrev-commit|--abbrev|--abbrev=+([0-9])|--no-abbrev|--oneline|-n|-n+([0-9])|-+([0-9])|--max-count|--max-count=+([0-9])|--skip|--skip=+([0-9])|--max-age=*|--min-age=*|--timestamp|--header|--quiet|--count|--objects|--objects-edge|--objects-edge-aggressive|--in-commit-order|--object-names|--no-object-names|--pretty|--pretty=!(*describe*)|--format=!(*describe*)|--date=*|--no-commit-header|--commit-header|--color|--color=@(always|never|auto)|--no-color|!(-*|*@{*))...
@@ -404,14 +404,14 @@ pull !(-v|--verbose|--all|-s@(octopus|resolve|subtree)|--strategy=@(octopus|reso
 pull @(-r|--rebase|--rebase=@(true|yes|on|1)) !(-v|--verbose|--all|-s@(octopus|resolve|subtree)|--strategy=@(octopus|resolve|subtree)|octopus|resolve|subtree|-X@(ignore-*|renormalize|no-renormalize|subtree*)|--strategy-option=@(ignore-*|renormalize|no-renormalize|subtree*)|ignore-*|renormalize|no-renormalize|subtree=*|--no-rebase|--rebase=@(false|no|off|0))...
 pull !(-v|--verbose|--all|-s@(octopus|resolve|subtree)|--strategy=@(octopus|resolve|subtree)|octopus|resolve|subtree|-X@(ignore-*|renormalize|no-renormalize|subtree*)|--strategy-option=@(ignore-*|renormalize|no-renormalize|subtree*)|ignore-*|renormalize|no-renormalize|subtree=*|--no-rebase|--rebase=@(false|no|off|0)|-r|--rebase|--rebase=@(true|yes|on|1))... @(-r|--rebase|--rebase=@(true|yes|on|1)) !(-v|--verbose|--all|-s@(octopus|resolve|subtree)|--strategy=@(octopus|resolve|subtree)|octopus|resolve|subtree|-X@(ignore-*|renormalize|no-renormalize|subtree*)|--strategy-option=@(ignore-*|renormalize|no-renormalize|subtree*)|ignore-*|renormalize|no-renormalize|subtree=*|--no-rebase|--rebase=@(false|no|off|0))...
 rev-list @(--bisect|--bisect-vars|--bisect-all|--all|--branches|--branches=*|--tags|--tags=*|--remotes|--remotes=*|--glob=*|--exclude=*|--not|--stdin|--end-of-options|--no-walk|--no-walk=@(sorted|unsorted)|--do-walk|--topo-order|--date-order|--author-date-order|--reverse|--first-parent|--parents|--children|--boundary|--left-right|--left-only|--right-only|--ancestry-path|--ancestry-path=*|--merges|--no-merges|--min-parents=*|--max-parents=*|--no-min-parents|--no-max-parents|--since=*|--after=*|--until=*|--before=*|--author=*|--committer=*|--grep=*|-i|--regexp-ignore-case|-E|--extended-regexp|-F|--fixed-strings|--basic-regexp|--all-match|--invert-grep|--abbrev-commit|--no-abbrev-commit|--abbrev|--abbrev=+([0-9])|--no-abbrev|--oneline|-n|-n+([0-9])|-+([0-9])|--max-count|--max-count=+([0-9])|--skip|--skip=+([0-9])|--max-age=*|--min-age=*|--timestamp|--header|--quiet|--count|--objects|--objects-edge|--objects-edge-aggressive|--in-commit-order|--object-names|--no-object-names|--pretty|--pretty=!(*describe*)|--format=!(*describe*)|--date=*|--no-commit-header|--commit-header|--color|--color=@(always|never|auto)|--no-color|!(-*|*@{*))...
-# rgit #341: rm.
+# ferabido #341: rm.
 rm
-# rgit #324: status completely.
+# ferabido #324: status completely.
 status
-# rgit #327, #158: three-way read-tree (also with more than one base).
+# ferabido #327, #158: three-way read-tree (also with more than one base).
 read-tree @(--recurse-submodules|--recurse-submodules=*|--no-recurse-submodules|--super-prefix=*|-m|-u|-i|-n|--dry-run|-v|--trivial|--aggressive|--index-output=*|-q|--quiet|--exclude-per-directory=*|--no-sparse-checkout)... !(-*) !(-*) !(-*)...
-# The plain diff front ends in every form rgit has (rgit #312, #126), with
-# -c/--cc (rgit #148) and --binary patches (rgit #147), when called with
+# The plain diff front ends in every form ferabido has (ferabido #312, #126), with
+# -c/--cc (ferabido #148) and --binary patches (ferabido #147), when called with
 # arguments. A bare `git diff` stays with the reference git: the combined
 # diff of a conflicted work tree with submodules differs (t4027 19, 20).
 diff-files *...
@@ -421,24 +421,24 @@ diff !(--base|--ours|--theirs|-0|-1|-2|-3)...
 whatchanged
 commit-graph
 replace
-# rgit #139: archive, upload-archive and get-tar-commit-id.
+# ferabido #139: archive, upload-archive and get-tar-commit-id.
 archive
 upload-archive
 upload-archive--writer
 get-tar-commit-id
-# rgit #97: maintenance (all subcommands and schedulers) and for-each-repo.
+# ferabido #97: maintenance (all subcommands and schedulers) and for-each-repo.
 maintenance
 for-each-repo
-# rgit #70: http-backend (the CGI; its services run as rgit upload-pack /
-# receive-pack, or the reference programs where rgit hands them over).
+# ferabido #70: http-backend (the CGI; its services run as ferabido upload-pack /
+# receive-pack, or the reference programs where ferabido hands them over).
 http-backend
-# rgit #820: dumb HTTP (http-fetch, http-push over WebDAV, the http:: /
+# ferabido #820: dumb HTTP (http-fetch, http-push over WebDAV, the http:: /
 # https:: remote helpers with stateless-connect, get, fetch and push).
 http-fetch
 http-push
 remote-http
 remote-https
-# rgit #158: legacy merge plumbing and the strategy programs.
+# ferabido #158: legacy merge plumbing and the strategy programs.
 merge-index
 merge-one-file
 unpack-file
@@ -447,49 +447,49 @@ merge-resolve
 merge-octopus
 merge-subtree
 merge-recursive
-# rgit #184: bugreport and diagnose.
+# ferabido #184: bugreport and diagnose.
 bugreport
 diagnose
-# rgit #143: newer inspection plumbing.
+# ferabido #143: newer inspection plumbing.
 url-parse
 repo
 last-modified
 diff-pairs
 format-rev
-# rgit #142, #744: replay, every call (renames carried from one replayed
+# ferabido #142, #744: replay, every call (renames carried from one replayed
 # commit to the next, t6429).
 replay
-# rgit #157: mergetool and difftool.
+# ferabido #157: mergetool and difftool.
 difftool
 difftool--helper
-# rgit #176: git daemon (one `daemon --serve` process per connection, which
-# runs rgit's own upload-pack, protocol v0, v1 and v2: rgit #68, #174) and
+# ferabido #176: git daemon (one `daemon --serve` process per connection, which
+# runs ferabido's own upload-pack, protocol v0, v1 and v2: ferabido #68, #174) and
 # git shell, every call.
 daemon
 shell
-# upload-pack (rgit #68, #174): only the call `upload-pack .`, whose output
+# upload-pack (ferabido #68, #174): only the call `upload-pack .`, whose output
 # t9850 compares with what `git shell` runs. Every other form stays with the
-# reference git for now: t5702 case 60 needs `packfile-uris` (rgit #629), and
+# reference git for now: t5702 case 60 needs `packfile-uris` (ferabido #629), and
 # t5701 compares the advertised `agent=` with `git version`, which fallback
 # mode answers with the reference git.
 upload-pack .
-# rgit #142: git history (reword, split, fixup, drop).
+# ferabido #142: git history (reword, split, fixup, drop).
 history
-# rgit #715: the mail workflow (send-email, request-pull, imap-send).
+# ferabido #715: the mail workflow (send-email, request-pull, imap-send).
 send-email
 request-pull
 imap-send
-# rgit #716: subtree (add, merge, pull, push, split): every call.
+# ferabido #716: subtree (add, merge, pull, push, split): every call.
 subtree
-# rgit #816: filter-branch: every call.
+# ferabido #816: filter-branch: every call.
 filter-branch
-# rgit #640: git backfill (blobless partial clones), every call.
+# ferabido #640: git backfill (blobless partial clones), every call.
 backfill
-# rgit #752: show-branch (every form) and the deprecated pack-redundant.
+# ferabido #752: show-branch (every form) and the deprecated pack-redundant.
 show-branch
 pack-redundant
-# rgit fsmonitor--daemon (rgit #118): the built-in file system monitor.
+# ferabido fsmonitor--daemon (ferabido #118): the built-in file system monitor.
 fsmonitor--daemon
-# rgit #824: scalar, the separate program (routed by its name, which needs
+# ferabido #824: scalar, the separate program (routed by its name, which needs
 # a `scalar` in the install directory, see run).
 scalar

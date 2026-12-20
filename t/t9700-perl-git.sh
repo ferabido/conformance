@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9700-perl-git.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9700-perl-git.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9700-perl-git.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2008 Lea Wiemann

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6020-bundle-misc.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6020-bundle-misc.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6020-bundle-misc.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2021 Jiang Xin

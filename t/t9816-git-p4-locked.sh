@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9816-git-p4-locked.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9816-git-p4-locked.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9816-git-p4-locked.sh). GPL-2.0, see LICENSE.
 
 test_description='git p4 locked file behavior'

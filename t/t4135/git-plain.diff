@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4135/git-plain.diff
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4135/git-plain.diff
 # (https://github.com/git/git/blob/v2.56.1/t/t4135/git-plain.diff). GPL-2.0, see LICENSE.
 diff --git a/postimage.txt b/postimage.txt
 new file mode 100644

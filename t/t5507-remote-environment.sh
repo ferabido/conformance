@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5507-remote-environment.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5507-remote-environment.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5507-remote-environment.sh). GPL-2.0, see LICENSE.
 
 test_description='check environment showed to remote side of transports'

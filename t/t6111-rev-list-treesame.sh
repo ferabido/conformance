@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6111-rev-list-treesame.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6111-rev-list-treesame.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6111-rev-list-treesame.sh). GPL-2.0, see LICENSE.
 #
 #        ,---E--.   *H----------.             * marks !TREESAME parent paths

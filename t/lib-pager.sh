@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-pager.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-pager.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-pager.sh). GPL-2.0, see LICENSE.
 # Helpers for tests of git's choice of pager.
 

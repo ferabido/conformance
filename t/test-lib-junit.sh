@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/test-lib-junit.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/test-lib-junit.sh
 # (https://github.com/git/git/blob/v2.56.1/t/test-lib-junit.sh). GPL-2.0, see LICENSE.
 # Library of functions to format test scripts' output in JUnit XML
 # format, to support Git's test suite result to be presented in an

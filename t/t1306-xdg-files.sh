@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t1306-xdg-files.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t1306-xdg-files.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t1306-xdg-files.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2012 Valentin Duperray, Lucien Kong, Franck Jonas,

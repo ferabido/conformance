@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5607-clone-bundle.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5607-clone-bundle.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5607-clone-bundle.sh). GPL-2.0, see LICENSE.
 
 test_description='some bundle related tests'

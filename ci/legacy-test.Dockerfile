@@ -3,18 +3,18 @@
 # Test image for the legacy-command scripts (git-svn t91xx, cvs t92xx/t94xx/
 # t96xx, gitweb t95xx, perl t9700, git-p4 t98xx, completion t990x) and the
 # locale/perl prerequisites of other scripts. Based on the Arch image the
-# lib-httpd.sh scripts run in (Apache); with BASE=rgit-httpd-test the first
+# lib-httpd.sh scripts run in (Apache); with BASE=ferabido-httpd-test the first
 # step is a no-op. The Ubuntu CI runners install the same tools with
 # ci/install-legacy-tools.sh; keep the two in step.
 #
-#   docker build -f ci/legacy-test.Dockerfile -t rgit-legacy-test .
+#   docker build -f ci/legacy-test.Dockerfile -t ferabido-legacy-test .
 #   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" \
 #       -v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro \
 #       --tmpfs "/run/user/$(id -u):uid=$(id -u),gid=$(id -g),mode=700" \
-#       rgit-legacy-test ./run --mode both --rgit ... t9100 ...
+#       ferabido-legacy-test ./run --mode both --ferabido ... t9100 ...
 #
-# Mount the conformance checkout, the rgit binary and the reference build
-# (~/.cache/rgit-conformance) at identical paths; run as a non-root user
+# Mount the conformance checkout, the ferabido binary and the reference build
+# (~/.cache/ferabido-conformance) at identical paths; run as a non-root user
 # (Apache and the cvs scripts refuse root). Also mount /etc/passwd and
 # /etc/group read-only so the uid has a name (cvs, t1304 `id -u -n`), and
 # give the uid a /run/user directory: without it gpg-agent puts its socket

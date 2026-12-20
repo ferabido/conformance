@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5535-fetch-push-symref.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5535-fetch-push-symref.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5535-fetch-push-symref.sh). GPL-2.0, see LICENSE.
 
 test_description='avoiding conflicting update through symref aliasing'

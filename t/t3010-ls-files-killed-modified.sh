@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3010-ls-files-killed-modified.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3010-ls-files-killed-modified.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3010-ls-files-killed-modified.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2005 Junio C Hamano

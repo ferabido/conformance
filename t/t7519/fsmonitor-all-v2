@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t7519/fsmonitor-all-v2
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t7519/fsmonitor-all-v2
 # (https://github.com/git/git/blob/v2.56.1/t/t7519/fsmonitor-all-v2). GPL-2.0, see LICENSE.
 
 use strict;
