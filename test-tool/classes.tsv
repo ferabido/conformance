@@ -3,7 +3,7 @@
 # scanned scripts. The most specific key wins ("ref-store main" before
 # "ref-store"). A = neutral utility, B = reads/writes repository or wire data
 # and stays on the reference binary on purpose, C = exercises code under test
-# and needs an rgit-backed helper. Owner = rgit issue that implements the C helper.
+# and needs a ferabido-backed helper. Owner = ferabido issue that implements the C helper.
 #
 # Class A: neutral utilities
 chmtime	A		file mtimes
@@ -29,20 +29,20 @@ online-cpus	A		expected value: number of CPUs that hook.jobs=-1 resolves to (t18
 pcre2-config	A		prerequisite probe of the PCRE2 library (t7812)
 regex	A		prerequisite probe of the platform regex/locale (t4210, t7810, t7812); `--bug` in t0070 checks the reference build's regex compat
 example-tap	A		prints sample TAP output for the test-lib unit-test output check (t0080)
-# Class B: data readers/writers, git's own reader checks what rgit wrote
+# Class B: data readers/writers, git's own reader checks what ferabido wrote
 dump-cache-tree	B		reads the index cache-tree extension
 dump-split-index	B		reads split index
 dump-untracked-cache	B		reads the untracked-cache extension
 dump-fsmonitor	B		reads the fsmonitor extension
-scrap-cache-tree	B		rewrites the index without cache-tree; rgit must read the result
+scrap-cache-tree	B		rewrites the index without cache-tree; ferabido must read the result
 read-midx	B		reads multi-pack-index
 read-graph	B		reads commit-graph
 dump-reftable	B		reads reftable files
 pack-mtimes	B		reads .mtimes
 find-pack	B		finds the pack that holds an object
 bitmap	B		reads bitmaps
-pack-deltas	B		writes a crafted pack (fixture) that rgit must read
-synthesize	B		writes a synthetic >4GB pack (fixture) that rgit must index and clone (t5608)
+pack-deltas	B		writes a crafted pack (fixture) that ferabido must read
+synthesize	B		writes a synthetic >4GB pack (fixture) that ferabido must index and clone (t5608)
 pkt-line pack	B		encodes request input; the git under test decodes it
 pkt-line pack-raw-stdin	B		encodes request input; the git under test decodes it
 pkt-line unpack	B		decodes the output of the git under test
@@ -71,10 +71,10 @@ parse-pathspec-file	C	#106	--pathspec-from-file parsing (t0067)
 reach	C	#50	reachability queries (t6600)
 advise	C	#178	advice output (t0018)
 serve-v2	C	#68	protocol v2 server (t5701, t5702, t5703); substitute runs `git upload-pack` of the git under test
-sigchain	C	#98	signal handler chain (t0005); library internals, likely excluded for rgit
+sigchain	C	#98	signal handler chain (t0005); library internals, likely excluded for ferabido
 pkt-line	C	#60	sideband actions (send-split-sideband, receive-sideband, unpack-sideband)
 cache-entry	C		cache entry allocation limits of the index API (t1600)
-mktemp	C		git's mktemp wrapper and its error messages (t0070); library internals, likely excluded for rgit
+mktemp	C		git's mktemp wrapper and its error messages (t0070); library internals, likely excluded for ferabido
 revision-walking	C		revision walk API: run-twice (t0062), line-log-peek (t4211)
 submodule	C		submodule API
 submodule check-name	C		submodule name validation (t7450)
@@ -102,9 +102,9 @@ path-utils relative_path	C		path functions (t0060)
 path-utils strip_path_suffix	C		path functions (t0060)
 lazy-init-name-hash	C		index name-hash initialisation (t3008)
 mergesort	C		internal list sort (t0071)
-# Not used by M1/M2 scripts yet; class fixed in advance (rgit issue #6)
+# Not used by M1/M2 scripts yet; class fixed in advance (ferabido issue #6)
 read-cache	B		reads the index
-write-cache	B		writes an index for rgit to read
+write-cache	B		writes an index for ferabido to read
 trace2	C	#695	trace2 API (t0210, t0211, t0212, t0213)
 progress	C		progress display
 json-writer	C		JSON writer used by trace2

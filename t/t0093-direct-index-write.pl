@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t0093-direct-index-write.pl
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t0093-direct-index-write.pl
 # (https://github.com/git/git/blob/v2.56.1/t/t0093-direct-index-write.pl). GPL-2.0, see LICENSE.
 #
 # Build a v2 index file from entries listed on stdin.

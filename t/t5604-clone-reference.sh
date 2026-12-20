@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5604-clone-reference.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5604-clone-reference.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5604-clone-reference.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (C) 2006 Martin Waitz <tali@admingilde.org>

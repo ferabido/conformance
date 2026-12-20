@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5405-send-pack-rewind.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5405-send-pack-rewind.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5405-send-pack-rewind.sh). GPL-2.0, see LICENSE.
 
 test_description='forced push to replace commit we do not have'

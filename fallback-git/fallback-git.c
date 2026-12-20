@@ -1,19 +1,19 @@
 /* SPDX-License-Identifier: GPL-2.0-only
  *
- * Native fallback-mode `git` wrapper for ./run on Windows (rgit #684).
+ * Native fallback-mode `git` wrapper for ./run on Windows (ferabido #684).
  *
  * It does exactly what the bash wrapper that run writes on Linux does (see
  * make_fallback_install in ./run): find the subcommand of the call, look it up
- * in implemented.txt, run rgit when a line matches and the reference program
- * otherwise, and log the decision to $RGIT_CONFORMANCE_TAP. The bash script
+ * in implemented.txt, run ferabido when a line matches and the reference program
+ * otherwise, and log the decision to $FERABIDO_CONFORMANCE_TAP. The bash script
  * cannot be used on Windows: test-lib wants a native git.exe, and native
- * programs (rgit) cannot start a script as `git`.
+ * programs (ferabido) cannot start a script as `git`.
  *
  * Installed as git.exe and, as hard links, under the other program names
  * (git-upload-pack.exe, scalar.exe, ...); the name it was started by is the
  * program name. Settings come from `.fallback-git.conf` next to the program:
  *
- *   RGIT=<rgit binary>   REF=<reference build directory>
+ *   FERABIDO=<ferabido binary>   REF=<reference build directory>
  *   IMPLEMENTED=<implemented.txt>   SH=<POSIX shell for scripts in REF>
  *
  * Build:  gcc -O2 -o git.exe fallback-git.c -lshell32     (MSYS2 mingw64)
@@ -532,7 +532,7 @@ static char *native_path(const char *p)
 
 static void append_tap(const char *line)
 {
-	wchar_t *env = _wgetenv(L"RGIT_CONFORMANCE_TAP"), *w;
+	wchar_t *env = _wgetenv(L"FERABIDO_CONFORMANCE_TAP"), *w;
 	char *u, *np;
 	HANDLE h;
 	DWORD done;
@@ -618,7 +618,7 @@ int main(void)
 	const wchar_t *cmdline = GetCommandLineW(), *rest;
 	wchar_t **wargv;
 	int ac, i;
-	char *exe, *dir, *name, *conf, *sub, *matched, *ref, *rgit, *impl, *target, **av;
+	char *exe, *dir, *name, *conf, *sub, *matched, *ref, *ferabido, *impl, *target, **av;
 	size_t len;
 	DWORD n = GetModuleFileNameW(NULL, wexe, 32768);
 
@@ -644,10 +644,10 @@ int main(void)
 			die("cannot read .fallback-git.conf next to the program");
 		conf = c;
 	}
-	rgit = (char *)conf_get(conf, "RGIT");
+	ferabido = (char *)conf_get(conf, "FERABIDO");
 	ref = (char *)conf_get(conf, "REF");
 	impl = (char *)conf_get(conf, "IMPLEMENTED");
-	if (!rgit || !ref || !impl)
+	if (!ferabido || !ref || !impl)
 		die("incomplete .fallback-git.conf");
 
 	wargv = CommandLineToArgvW(cmdline, &ac);
@@ -663,13 +663,13 @@ int main(void)
 	matched = find_match(impl, sub);
 	if (matched) {
 		char *l = xmalloc(strlen(matched) + 32);
-		sprintf(l, "# rgit-routed: %s\n", matched);
+		sprintf(l, "# ferabido-routed: %s\n", matched);
 		append_tap(l);
-		return run_program(rgit, exe, NULL, rest);
+		return run_program(ferabido, exe, NULL, rest);
 	}
 	{
 		char *l = xmalloc(strlen(sub) + 32);
-		sprintf(l, "# rgit-forwarded: %s\n", sub);
+		sprintf(l, "# ferabido-forwarded: %s\n", sub);
 		append_tap(l);
 	}
 	{
@@ -694,7 +694,7 @@ int main(void)
 
 static void append_tap(const char *line)
 {
-	const char *p = getenv("RGIT_CONFORMANCE_TAP");
+	const char *p = getenv("FERABIDO_CONFORMANCE_TAP");
 	int fd;
 
 	if (!p || !*p)
@@ -709,7 +709,7 @@ static void append_tap(const char *line)
 
 int main(int argc, char **argv)
 {
-	char *name, *conf, *sub, *matched, *ref, *rgit, *impl, *self, *dir, *target;
+	char *name, *conf, *sub, *matched, *ref, *ferabido, *impl, *self, *dir, *target;
 	char exe[4096];
 	ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
 	size_t len;
@@ -728,10 +728,10 @@ int main(int argc, char **argv)
 	c = read_file(conf, &len);
 	if (!c)
 		die("cannot read .fallback-git.conf next to the program");
-	rgit = (char *)conf_get(c, "RGIT");
+	ferabido = (char *)conf_get(c, "FERABIDO");
 	ref = (char *)conf_get(c, "REF");
 	impl = (char *)conf_get(c, "IMPLEMENTED");
-	if (!rgit || !ref || !impl)
+	if (!ferabido || !ref || !impl)
 		die("incomplete .fallback-git.conf");
 	(void)self;
 
@@ -739,15 +739,15 @@ int main(int argc, char **argv)
 	matched = find_match(impl, sub);
 	if (matched) {
 		char *l = xmalloc(strlen(matched) + 32);
-		sprintf(l, "# rgit-routed: %s\n", matched);
+		sprintf(l, "# ferabido-routed: %s\n", matched);
 		append_tap(l);
 		argv[0] = name;
-		execv(rgit, argv);
-		die("cannot run rgit");
+		execv(ferabido, argv);
+		die("cannot run ferabido");
 	}
 	{
 		char *l = xmalloc(strlen(sub) + 32);
-		sprintf(l, "# rgit-forwarded: %s\n", sub);
+		sprintf(l, "# ferabido-forwarded: %s\n", sub);
 		append_tap(l);
 	}
 	if (!getenv("GIT_EXEC_PATH") || !*getenv("GIT_EXEC_PATH"))

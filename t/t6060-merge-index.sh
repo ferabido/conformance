@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6060-merge-index.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6060-merge-index.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6060-merge-index.sh). GPL-2.0, see LICENSE.
 
 test_description='basic git merge-index / git-merge-one-file tests'

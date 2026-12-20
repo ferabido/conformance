@@ -9,13 +9,13 @@
 #
 #   ci/install-legacy-tools.sh [DOWNLOAD_DIR]
 #
-# DOWNLOAD_DIR (default ~/.cache/rgit-legacy-tools) keeps the downloaded
+# DOWNLOAD_DIR (default ~/.cache/ferabido-legacy-tools) keeps the downloaded
 # binaries (Perforce p4/p4d, git-lfs, cvsps if needed); the workflows cache
 # it with actions/cache, keyed on this file. Runs apt-get through sudo
 # unless it runs as root. Installs the downloaded programs to /usr/local/bin.
 set -eu
 
-DL=${1:-${HOME}/.cache/rgit-legacy-tools}
+DL=${1:-${HOME}/.cache/ferabido-legacy-tools}
 SUDO=
 test "$(id -u)" = 0 || SUDO=sudo
 

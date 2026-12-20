@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t7607-merge-state.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t7607-merge-state.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t7607-merge-state.sh). GPL-2.0, see LICENSE.
 
 test_description="Test that merge state is as expected after failed merge"

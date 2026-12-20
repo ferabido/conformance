@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/pack-refs-tests.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/pack-refs-tests.sh
 # (https://github.com/git/git/blob/v2.56.1/t/pack-refs-tests.sh). GPL-2.0, see LICENSE.
 pack_refs=${pack_refs:-pack-refs}
 

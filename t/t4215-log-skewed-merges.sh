@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4215-log-skewed-merges.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4215-log-skewed-merges.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4215-log-skewed-merges.sh). GPL-2.0, see LICENSE.
 
 test_description='git log --graph of skewed merges'

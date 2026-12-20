@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-httpd.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-httpd.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-httpd.sh). GPL-2.0, see LICENSE.
 # Shell library to run an HTTP server for use in tests.
 # Ends the test early if httpd tests should not be run,

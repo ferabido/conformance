@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Rust ports of git's C unit tests (git/t/unit-tests/), run against rgit's
-# crates. GPL-2.0 like the tests they are derived from; never part of rgit.
+# Rust ports of git's C unit tests (git/t/unit-tests/), run against ferabido's
+# crates. GPL-2.0 like the tests they are derived from; never part of ferabido.
 [package]
-name = "rgit-unit-conformance"
-description = "Ports of git's t/unit-tests run against rgit's crates"
+name = "ferabido-unit-conformance"
+description = "Ports of git's t/unit-tests run against ferabido's crates"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-2.0-only"
@@ -17,13 +17,13 @@ rust-version = "1.85"
 [dependencies]
 
 [dev-dependencies]
-# rgit main, unpinned on purpose: these tests track rgit's main branch.
-rgit-hash = { git = "https://github.com/BaamStudios/rgit", branch = "main" }
-rgit-odb = { git = "https://github.com/BaamStudios/rgit", branch = "main" }
-rgit-pathspec = { git = "https://github.com/BaamStudios/rgit", branch = "main" }
-rgit-config = { git = "https://github.com/BaamStudios/rgit", branch = "main" }
+# ferabido main, unpinned on purpose: these tests track ferabido's main branch.
+ferabido-hash = { git = "https://github.com/ferabido/ferabido", branch = "main" }
+ferabido-odb = { git = "https://github.com/ferabido/ferabido", branch = "main" }
+ferabido-pathspec = { git = "https://github.com/ferabido/ferabido", branch = "main" }
+ferabido-config = { git = "https://github.com/ferabido/ferabido", branch = "main" }
 tempfile = "3"
-rgit-remote = { git = "https://github.com/BaamStudios/rgit", branch = "main" }
-rgit-trailer = { git = "https://github.com/BaamStudios/rgit", branch = "main" }
-rgit-revwalk = { git = "https://github.com/BaamStudios/rgit", branch = "main" }
-rgit-messages = { git = "https://github.com/BaamStudios/rgit", branch = "main" }
+ferabido-remote = { git = "https://github.com/ferabido/ferabido", branch = "main" }
+ferabido-trailer = { git = "https://github.com/ferabido/ferabido", branch = "main" }
+ferabido-revwalk = { git = "https://github.com/ferabido/ferabido", branch = "main" }
+ferabido-messages = { git = "https://github.com/ferabido/ferabido", branch = "main" }

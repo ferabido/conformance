@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3503-cherry-pick-root.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3503-cherry-pick-root.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3503-cherry-pick-root.sh). GPL-2.0, see LICENSE.
 
 test_description='test cherry-picking (and reverting) a root commit'

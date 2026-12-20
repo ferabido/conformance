@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //
-// rgit-conformance: ported from git v2.56.1, path t/unit-tests/u-prio-queue.c
+// ferabido-conformance: ported from git v2.56.1, path t/unit-tests/u-prio-queue.c
 // (https://github.com/git/git/blob/v2.56.1/t/unit-tests/u-prio-queue.c).
 // GPL-2.0, see LICENSE.
 //
 // Same cases and expected values as upstream, run against
-// `rgit_revwalk::PrioQueue`. Upstream switches the queue to LIFO mode by
+// `ferabido_revwalk::PrioQueue`. Upstream switches the queue to LIFO mode by
 // clearing its compare function (`STACK`); every case does that first, on
 // the empty queue, so the port starts with `PrioQueue::lifo()` instead.
 // `REPLACE` is `PrioQueue::replace` (get, then put).
 
-use rgit_revwalk::PrioQueue;
+use ferabido_revwalk::PrioQueue;
 
 const MISSING: i32 = -1;
 const DUMP: i32 = -2;

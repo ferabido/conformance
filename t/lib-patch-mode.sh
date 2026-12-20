@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-patch-mode.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-patch-mode.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-patch-mode.sh). GPL-2.0, see LICENSE.
 : included from t2016 and others
 

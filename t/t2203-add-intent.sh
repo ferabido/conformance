@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t2203-add-intent.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t2203-add-intent.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t2203-add-intent.sh). GPL-2.0, see LICENSE.
 
 test_description='Intent to add'

@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-credential.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-credential.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-credential.sh). GPL-2.0, see LICENSE.
 # Shell library for testing credential handling including helpers. See t0302
 # for an example of testing a specific helper.

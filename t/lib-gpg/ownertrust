@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-gpg/ownertrust
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-gpg/ownertrust
 # (https://github.com/git/git/blob/v2.56.1/t/lib-gpg/ownertrust). GPL-2.0, see LICENSE.
 # List of assigned trustvalues, created Thu 11 Dec 2014 01:26:28 PM CET
 # (Use "gpg --import-ownertrust" to restore them)

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3060-ls-files-with-tree.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3060-ls-files-with-tree.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3060-ls-files-with-tree.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2007 Carl D. Worth

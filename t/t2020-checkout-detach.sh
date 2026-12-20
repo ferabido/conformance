@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t2020-checkout-detach.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t2020-checkout-detach.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t2020-checkout-detach.sh). GPL-2.0, see LICENSE.
 
 test_description='checkout into detached HEAD state'

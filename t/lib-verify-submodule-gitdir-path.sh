@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-verify-submodule-gitdir-path.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-verify-submodule-gitdir-path.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-verify-submodule-gitdir-path.sh). GPL-2.0, see LICENSE.
 # Helper to verify if repo $1 contains a submodule named $2 with gitdir path $3
 

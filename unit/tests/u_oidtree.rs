@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //
-// rgit-conformance: ported from git v2.56.1, path t/unit-tests/u-oidtree.c
+// ferabido-conformance: ported from git v2.56.1, path t/unit-tests/u-oidtree.c
 // (https://github.com/git/git/blob/v2.56.1/t/unit-tests/u-oidtree.c).
 // GPL-2.0, see LICENSE.
 //
 // git's oidtree is the in-memory index of loose object names used for
-// abbreviated-id lookup. rgit answers the same questions from its loose store
-// directly, so the cases run against `rgit_odb`:
+// abbreviated-id lookup. ferabido answers the same questions from its loose store
+// directly, so the cases run against `ferabido_odb`:
 // - `oidtree_insert` of a list: placeholder files in a loose store
 //   (see common/mod.rs);
 // - `oidtree_contains`: `ObjectDatabase::contains`;
@@ -15,15 +15,15 @@
 //   padded to a full id like upstream's `cl_parse_any_oid` and then cut to
 //   the query's length (`Prefix::new`), as `oidtree_each` gets `strlen(query)`.
 // Deviation: `insert_overwrites_data` is not ported. It checks the per-id
-// payload pointer an oidtree node carries; rgit's prefix lookup keeps no
+// payload pointer an oidtree node carries; ferabido's prefix lookup keeps no
 // payload per id (ids only).
 // Every case runs with SHA-1 and SHA-256.
 
 mod common;
 
 use common::{LooseIds, hash_kinds, parse_any_oid};
-use rgit_hash::{HashKind, ObjectId, Prefix};
-use rgit_odb::{LooseOptions, ObjectDatabase, PrefixMatch};
+use ferabido_hash::{HashKind, ObjectId, Prefix};
+use ferabido_odb::{LooseOptions, ObjectDatabase, PrefixMatch};
 
 /// Upstream `FILL_TREE` on a fresh tree.
 fn fill_tree(kind: HashKind, hexes: &[&str]) -> (LooseIds, ObjectDatabase) {

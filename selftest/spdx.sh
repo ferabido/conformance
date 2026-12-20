@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Self-test of ./check-spdx (rgit #241): the current tree passes; a new
-# rgit-owned script without header, a file with an MIT identifier and an
+# Self-test of ./check-spdx (ferabido #241): the current tree passes; a new
+# ferabido-owned script without header, a file with an MIT identifier and an
 # unmarked file under t/ each make it fail.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -38,7 +38,7 @@ expect_fail () {
 	echo "  failed as expected: $1"
 }
 
-echo "spdx self-test 2: rgit-owned script without header"
+echo "spdx self-test 2: ferabido-owned script without header"
 fresh
 printf '#!/bin/sh\necho hi\n' >"$tmp/repo/test-tool/sub/new-sub"
 expect_fail "script without header" "test-tool/sub/new-sub: needs"

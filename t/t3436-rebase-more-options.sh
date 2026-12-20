@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3436-rebase-more-options.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3436-rebase-more-options.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3436-rebase-more-options.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2019 Rohit Ashiwal

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t0028-working-tree-encoding.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t0028-working-tree-encoding.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t0028-working-tree-encoding.sh). GPL-2.0, see LICENSE.
 
 test_description='working-tree-encoding conversion via gitattributes'

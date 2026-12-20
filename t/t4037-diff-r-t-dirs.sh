@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4037-diff-r-t-dirs.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4037-diff-r-t-dirs.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4037-diff-r-t-dirs.sh). GPL-2.0, see LICENSE.
 
 test_description='diff -r -t shows directory additions and deletions'

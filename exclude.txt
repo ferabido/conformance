@@ -1,4 +1,4 @@
 # Cases skipped on purpose in all passes: <script> <case numbers>  # reason
-t5504-fetch-receive-strict.sh 6 7 8 9  # rgit refuses to send corrupt objects; the server reports an unpacker error instead of missing objects (intentional, rgit #528)
-t4202-log.sh 41  # "log with various grep.patternType configurations": the reference git is built without PCRE, so -P fails there; rgit always supports -P (rgit #134)
-t7810-grep.sh 39 97 217 220  # "... errors without PCRE": the reference git is built without PCRE, so -P fails there; rgit always supports -P (rgit #134)
+t5504-fetch-receive-strict.sh 6 7 8 9  # ferabido refuses to send corrupt objects; the server reports an unpacker error instead of missing objects (intentional, ferabido #528)
+t4202-log.sh 41  # "log with various grep.patternType configurations": the reference git is built without PCRE, so -P fails there; ferabido always supports -P (ferabido #134)
+t7810-grep.sh 39 97 217 220  # "... errors without PCRE": the reference git is built without PCRE, so -P fails there; ferabido always supports -P (ferabido #134)

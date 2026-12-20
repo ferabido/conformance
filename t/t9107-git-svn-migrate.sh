@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9107-git-svn-migrate.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9107-git-svn-migrate.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9107-git-svn-migrate.sh). GPL-2.0, see LICENSE.
 # Copyright (c) 2006 Eric Wong
 test_description='git svn metadata migrations from previous versions'

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3310-notes-merge-manual-resolve.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3310-notes-merge-manual-resolve.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3310-notes-merge-manual-resolve.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2010 Johan Herland

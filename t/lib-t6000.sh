@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-t6000.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-t6000.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-t6000.sh). GPL-2.0, see LICENSE.
 : included from 6002 and others
 

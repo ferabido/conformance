@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6030-bisect-porcelain.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6030-bisect-porcelain.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6030-bisect-porcelain.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2007 Christian Couder

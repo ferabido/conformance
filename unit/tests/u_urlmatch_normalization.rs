@@ -1,44 +1,44 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //
-// rgit-conformance: ported from git v2.56.1, path
+// ferabido-conformance: ported from git v2.56.1, path
 // t/unit-tests/u-urlmatch-normalization.c
 // (https://github.com/git/git/blob/v2.56.1/t/unit-tests/u-urlmatch-normalization.c).
 // GPL-2.0, see LICENSE.
 //
 // Same cases and expected values as upstream, run against
-// - `rgit_config::urlmatch::Url::parse` for URL normalization: rgit keeps
+// - `ferabido_config::urlmatch::Url::parse` for URL normalization: ferabido keeps
 //   the normalized URL as parts, not as a string, so "normalizable" is
 //   `parse` returning `Some`, "normalizes to X" is `parse(url) ==
 //   parse(X)` (X is already normalized), and the equivalence cases compare
 //   the parsed parts;
-// - `rgit_remote::parse_connect_url` for the path split (`url_parse`).
+// - `ferabido_remote::parse_connect_url` for the path split (`url_parse`).
 // Deviations:
 // - `test_urlmatch_normalization__length` is not ported: it checks the
-//   length of git's normalized string, which rgit does not build.
-// - Checks rgit does not pass yet are listed in `KNOWN_GAPS` with the
-//   reason and skipped (printed, not asserted). They belong to rgit #159
+//   length of git's normalized string, which ferabido does not build.
+// - Checks ferabido does not pass yet are listed in `KNOWN_GAPS` with the
+//   reason and skipped (printed, not asserted). They belong to ferabido #159
 //   (URL handling). All other checks are asserted.
 
-use rgit_config::urlmatch::Url;
-use rgit_remote::url::parse_connect_url;
+use ferabido_config::urlmatch::Url;
+use ferabido_remote::url::parse_connect_url;
 
-/// (input, reason) of checks rgit does not pass yet (rgit #159).
+/// (input, reason) of checks ferabido does not pass yet (ferabido #159).
 const KNOWN_GAPS: &[(&[u8], &str)] = &[
-    (b"scheme://user:pass@", "rgit accepts it, git rejects it"),
-    (b"scheme://?", "rgit accepts it, git rejects it"),
-    (b"scheme://#", "rgit accepts it, git rejects it"),
-    (b"scheme:///", "rgit accepts it, git rejects it"),
-    (b"scheme://:", "rgit accepts it, git rejects it"),
-    (b"scheme://:555", "rgit accepts it, git rejects it"),
-    (b"file://:555", "rgit accepts it, git rejects it"),
-    (b"scheme://hos%41/", "rgit accepts it, git rejects it"),
+    (b"scheme://user:pass@", "ferabido accepts it, git rejects it"),
+    (b"scheme://?", "ferabido accepts it, git rejects it"),
+    (b"scheme://#", "ferabido accepts it, git rejects it"),
+    (b"scheme:///", "ferabido accepts it, git rejects it"),
+    (b"scheme://:", "ferabido accepts it, git rejects it"),
+    (b"scheme://:555", "ferabido accepts it, git rejects it"),
+    (b"file://:555", "ferabido accepts it, git rejects it"),
+    (b"scheme://hos%41/", "ferabido accepts it, git rejects it"),
     (b"x://y/a/.", "normalized differently: path"),
     (b"x://y/a/.?", "normalized differently: path"),
     (
         b"x://y/a/./b/.././../c/././.././..",
-        "rgit accepts it, git rejects it",
+        "ferabido accepts it, git rejects it",
     ),
-    (b"http://x.y?%fg", "rgit accepts it, git rejects it"),
+    (b"http://x.y?%fg", "ferabido accepts it, git rejects it"),
     (b"X://W/%7e%41^%3a", "normalized differently: path"),
     (
         b"x://q/\x01\x02\x03\x04\x05\x06\x07\x08\x0e\x0f\x10\x11\x12",
@@ -111,16 +111,16 @@ const KNOWN_GAPS: &[(&[u8], &str)] = &[
         b"http://[2001:db8::1]/repo",
         "parse_connect_url does not split this scheme",
     ),
-    (b"xyz://q@some.host:0", "rgit accepts it, git rejects it"),
+    (b"xyz://q@some.host:0", "ferabido accepts it, git rejects it"),
     (
         b"xyz://q@some.host:0000000",
-        "rgit accepts it, git rejects it",
+        "ferabido accepts it, git rejects it",
     ),
-    (b"http://q@:8008", "rgit accepts it, git rejects it"),
-    (b"http://:8080", "rgit accepts it, git rejects it"),
-    (b"http://:", "rgit accepts it, git rejects it"),
-    (b"xyz://[::1]:000/", "rgit accepts it, git rejects it"),
-    (b"scheme://", "rgit accepts it, git rejects it"),
+    (b"http://q@:8008", "ferabido accepts it, git rejects it"),
+    (b"http://:8080", "ferabido accepts it, git rejects it"),
+    (b"http://:", "ferabido accepts it, git rejects it"),
+    (b"xyz://[::1]:000/", "ferabido accepts it, git rejects it"),
+    (b"scheme://", "ferabido accepts it, git rejects it"),
     (b"x://%41%62(^):%70+d@foo", "user name: `^` not escaped"),
     (
         b"x://q/\xc2\x80\xdf\xbf\xe0\xa0\x80\xef\xbf\xbd\xf0\x90\x80\x80\xf0\xaf\xbf\xbd",
@@ -132,7 +132,7 @@ fn verify(input: &[u8], ok: bool, what: &str) {
     if let Some((_, reason)) = KNOWN_GAPS.iter().find(|(i, _)| *i == input) {
         if !ok {
             eprintln!(
-                "known gap (rgit #159): {:?}: {what}: {reason}",
+                "known gap (ferabido #159): {:?}: {what}: {reason}",
                 String::from_utf8_lossy(input)
             );
         }

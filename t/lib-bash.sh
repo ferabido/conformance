@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-bash.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-bash.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-bash.sh). GPL-2.0, see LICENSE.
 # Shell library sourced instead of ./test-lib.sh by tests that need
 # to run under Bash; primarily intended for tests of the completion

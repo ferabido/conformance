@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //
-// rgit-conformance: ported from git v2.56.1, path t/unit-tests/u-utf8-width.c
+// ferabido-conformance: ported from git v2.56.1, path t/unit-tests/u-utf8-width.c
 // (https://github.com/git/git/blob/v2.56.1/t/unit-tests/u-utf8-width.c).
 // GPL-2.0, see LICENSE.
 //
 // Same cases and expected values as upstream, run against
-// `rgit_messages::width`: `utf8_strnwidth(s, len, skip_ansi)` is
+// `ferabido_messages::width`: `utf8_strnwidth(s, len, skip_ansi)` is
 // `display_width(&s[..len])` with `skip_ansi` and `display_width_raw`
 // without, `utf8_strwidth` is `display_width_raw`, `strbuf_utf8_align` is
 // `align` (`ALIGN_LEFT`/`ALIGN_MIDDLE`/`ALIGN_RIGHT` are `Align::*`).
 
-use rgit_messages::width::{Align, align, display_width, display_width_raw};
+use ferabido_messages::width::{Align, align, display_width, display_width_raw};
 
 fn strnwidth(s: &str, len: usize, skip_ansi: bool) -> usize {
     let s = &s[..len];

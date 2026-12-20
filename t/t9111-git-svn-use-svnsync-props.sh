@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9111-git-svn-use-svnsync-props.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9111-git-svn-use-svnsync-props.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9111-git-svn-use-svnsync-props.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2007 Eric Wong

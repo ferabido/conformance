@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //
-// rgit-conformance: ported from git v2.56.1, path t/unit-tests/u-oid-array.c
+// ferabido-conformance: ported from git v2.56.1, path t/unit-tests/u-oid-array.c
 // (https://github.com/git/git/blob/v2.56.1/t/unit-tests/u-oid-array.c).
 // GPL-2.0, see LICENSE.
 //
-// Same cases and expected values as upstream. rgit has no `oid_array`; the
-// behaviour it stands for maps onto rgit as follows:
+// Same cases and expected values as upstream. ferabido has no `oid_array`; the
+// behaviour it stands for maps onto ferabido as follows:
 // - enumerate unique (`oid_array_for_each_unique`): the sorted, de-duplicated
-//   id listing of `rgit_odb::ObjectDatabase::all_objects`. The input ids are
+//   id listing of `ferabido_odb::ObjectDatabase::all_objects`. The input ids are
 //   placeholder files in loose stores; duplicates are the same ids in further
 //   stores, since one directory cannot hold a file twice.
 // - lookup (`oid_array_lookup`): binary search of a sorted `Vec<ObjectId>`
-//   (rgit's `Ord`) with `rgit_hash::Prefix::cmp_oid`, the comparison rgit
+//   (ferabido's `Ord`) with `ferabido_hash::Prefix::cmp_oid`, the comparison ferabido
 //   offers for searching sorted id lists. The result is mapped to upstream's
 //   convention: the index if found, otherwise `-1 - insertion point`.
 // Every case runs with SHA-1 and SHA-256 (see common/mod.rs).
@@ -21,8 +21,8 @@ mod common;
 use std::sync::Arc;
 
 use common::{LooseIds, hash_kinds, parse_any_oid};
-use rgit_hash::{HashKind, ObjectId, Prefix};
-use rgit_odb::{LooseOptions, LooseStore, ObjectDatabase};
+use ferabido_hash::{HashKind, ObjectId, Prefix};
+use ferabido_odb::{LooseOptions, LooseStore, ObjectDatabase};
 
 fn fill_array(kind: HashKind, hexes: &[&str]) -> Vec<ObjectId> {
     let array: Vec<ObjectId> = hexes.iter().map(|h| parse_any_oid(kind, h)).collect();
@@ -62,7 +62,7 @@ fn t_enumeration(input: &[&str], expect: &[&str]) {
     }
 }
 
-/// Upstream `oid_array_lookup` on rgit: sort, then binary search.
+/// Upstream `oid_array_lookup` on ferabido: sort, then binary search.
 fn oid_array_lookup(array: &mut [ObjectId], query: &ObjectId) -> i64 {
     array.sort();
     let prefix = Prefix::from(*query);

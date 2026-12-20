@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9809-git-p4-client-view.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9809-git-p4-client-view.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9809-git-p4-client-view.sh). GPL-2.0, see LICENSE.
 
 test_description='git p4 client view'

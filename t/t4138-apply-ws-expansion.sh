@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4138-apply-ws-expansion.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4138-apply-ws-expansion.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4138-apply-ws-expansion.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (C) 2015 Kyle J. McKay

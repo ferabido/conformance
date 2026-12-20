@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-read-tree.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-read-tree.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-read-tree.sh). GPL-2.0, see LICENSE.
 # Helper functions to check if read-tree would succeed/fail as expected with
 # and without the dry-run option. They also test that the dry-run does not

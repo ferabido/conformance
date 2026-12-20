@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-submodule-update.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-submodule-update.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-submodule-update.sh). GPL-2.0, see LICENSE.
 # Create a submodule layout used for all tests below.
 #

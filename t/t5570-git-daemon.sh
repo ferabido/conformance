@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5570-git-daemon.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5570-git-daemon.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5570-git-daemon.sh). GPL-2.0, see LICENSE.
 
 test_description='test fetching over git protocol'

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5509-fetch-push-namespaces.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5509-fetch-push-namespaces.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5509-fetch-push-namespaces.sh). GPL-2.0, see LICENSE.
 
 test_description='fetch/push involving ref namespaces'

@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0012-no-hook-error--porcelain.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0012-no-hook-error--porcelain.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/test-0012-no-hook-error--porcelain.sh). GPL-2.0, see LICENSE.
 # Refs of upstream : main(A)
 # Refs of workbench: main(A)  tags/v123

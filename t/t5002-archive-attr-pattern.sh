@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5002-archive-attr-pattern.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5002-archive-attr-pattern.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5002-archive-attr-pattern.sh). GPL-2.0, see LICENSE.
 
 test_description='git archive attribute pattern tests'

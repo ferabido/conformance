@@ -1,21 +1,21 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# test-tool dispatcher for rgit runs.
+# test-tool dispatcher for ferabido runs.
 #
-# Installed as `test-tool` in the rgit install directory, which test-lib.sh puts
+# Installed as `test-tool` in the ferabido install directory, which test-lib.sh puts
 # in front of the reference build's t/helper on PATH (GIT_TEST_INSTALLED).
-# Subcommands with an rgit-backed substitute in sub/<name> run that script; all
+# Subcommands with a ferabido-backed substitute in sub/<name> run that script; all
 # others are handed to the reference test-tool unchanged.
 #
 # Environment:
 #   REF_TEST_TOOL                path of the reference test-tool; default: the
 #                                next `test-tool` on PATH that is not this file
-#   RGIT_TEST_TOOL_STRICT=1      a substitute must not forward unimplemented
+#   FERABIDO_TEST_TOOL_STRICT=1      a substitute must not forward unimplemented
 #                                actions to the reference binary
-#   RGIT_TEST_TOOL_FORWARD_LOG   file that receives one line per forwarded call
+#   FERABIDO_TEST_TOOL_FORWARD_LOG   file that receives one line per forwarded call
 #                                ("<subcommand> <action>")
-#   RGIT_TEST_TOOL_DISABLE       space separated substitutes to switch off
+#   FERABIDO_TEST_TOOL_DISABLE       space separated substitutes to switch off
 
 self=$(cd "$(dirname "$0")" && pwd -P)/$(basename "$0")
 here=${self%/*}
@@ -51,7 +51,7 @@ then
 fi
 if test -z "$REF_TEST_TOOL"
 then
-	echo "test-tool (rgit): reference test-tool not found; set REF_TEST_TOOL" >&2
+	echo "test-tool (ferabido): reference test-tool not found; set REF_TEST_TOOL" >&2
 	exit 127
 fi
 export REF_TEST_TOOL
@@ -78,7 +78,7 @@ do
 done
 
 sub=$1
-case " $RGIT_TEST_TOOL_DISABLE " in
+case " $FERABIDO_TEST_TOOL_DISABLE " in
 *" $sub "*) exec "$REF_TEST_TOOL" "$@" ;;
 esac
 if test -n "$sub" && test -x "$here/sub/$sub"

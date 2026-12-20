@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t7800-difftool.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t7800-difftool.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t7800-difftool.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2009, 2010, 2012, 2013 David Aguilar

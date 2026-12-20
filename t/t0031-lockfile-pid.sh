@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t0031-lockfile-pid.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t0031-lockfile-pid.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t0031-lockfile-pid.sh). GPL-2.0, see LICENSE.
 
 test_description='lock file PID info tests

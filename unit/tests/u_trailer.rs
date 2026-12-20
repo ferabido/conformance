@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //! Port of git v2.56.1 `t/unit-tests/u-trailer.c` (GPL-2.0) to
-//! `rgit-trailer`.
+//! `ferabido-trailer`.
 //!
 //! Upstream walks the trailer block with `trailer_iterator`, which ignores
-//! a `---` divider; here `rgit_trailer::parse` runs with `divider: false`
+//! a `---` divider; here `ferabido_trailer::parse` runs with `divider: false`
 //! and the default configuration. Each item of the block is checked as
 //! (raw line, key, value): trailer lines give their key and value, other
-//! lines of the block the whole line as key and an empty value. rgit keeps
+//! lines of the block the whole line as key and an empty value. ferabido keeps
 //! no raw text for trailer lines, so their raw form is only checked for
 //! the lines that are not trailers.
 
-use rgit_trailer::{Config, Line, ParseOptions, parse};
+use ferabido_trailer::{Config, Line, ParseOptions, parse};
 
 /// (raw, key, val) as in upstream's `struct contents`.
 type Contents<'a> = &'a [(&'a str, &'a str, &'a str)];

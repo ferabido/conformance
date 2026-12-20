@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-gettext.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-gettext.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-gettext.sh). GPL-2.0, see LICENSE.
 # Initialization and Icelandic locale for basic git i18n tests,
 # which source this scriptlet instead of ./test-lib.sh.

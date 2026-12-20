@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4057-diff-combined-paths.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4057-diff-combined-paths.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4057-diff-combined-paths.sh). GPL-2.0, see LICENSE.
 
 test_description='combined diff show only paths that are different to all parents'

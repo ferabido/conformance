@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4256-am-format-flowed.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4256-am-format-flowed.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4256-am-format-flowed.sh). GPL-2.0, see LICENSE.
 
 test_description='test format=flowed support of git am'

@@ -1,5 +1,5 @@
 # milestone	issue	script
-# Upstream scripts named in open M1/M2 issues of BaamStudios/rgit.
+# Upstream scripts named in open M1/M2 issues of ferabido/ferabido.
 # Regenerate: test-tool/scripts-from-issues.sh > test-tool/scripts.tsv
 M1	11	t0013-sha1dc.sh
 M1	14	t1006-cat-file.sh

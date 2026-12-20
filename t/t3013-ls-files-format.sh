@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3013-ls-files-format.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3013-ls-files-format.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3013-ls-files-format.sh). GPL-2.0, see LICENSE.
 
 test_description='git ls-files --format test'

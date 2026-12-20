@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t6016-rev-list-graph-simplify-history.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t6016-rev-list-graph-simplify-history.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t6016-rev-list-graph-simplify-history.sh). GPL-2.0, see LICENSE.
 
 # There's more than one "correct" way to represent the history graphically.

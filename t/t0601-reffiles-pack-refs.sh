@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t0601-reffiles-pack-refs.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t0601-reffiles-pack-refs.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t0601-reffiles-pack-refs.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2005 Amos Waterland

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5515-fetch-merge-logic.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5515-fetch-merge-logic.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5515-fetch-merge-logic.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2007 Santi Béjar, based on t4013 by Junio C Hamano

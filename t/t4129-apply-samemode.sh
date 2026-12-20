@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4129-apply-samemode.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4129-apply-samemode.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4129-apply-samemode.sh). GPL-2.0, see LICENSE.
 
 test_description='applying patch with mode bits'

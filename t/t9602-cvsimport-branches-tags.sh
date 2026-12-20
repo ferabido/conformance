@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9602-cvsimport-branches-tags.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9602-cvsimport-branches-tags.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9602-cvsimport-branches-tags.sh). GPL-2.0, see LICENSE.
 
 # A description of the repository used for this test can be found in

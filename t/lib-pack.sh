@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-pack.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-pack.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-pack.sh). GPL-2.0, see LICENSE.
 # Support routines for hand-crafting weird or malicious packs.
 #

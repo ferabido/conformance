@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9167-git-svn-cmd-branch-subproject.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9167-git-svn-cmd-branch-subproject.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9167-git-svn-cmd-branch-subproject.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2013 Tobias Schulte

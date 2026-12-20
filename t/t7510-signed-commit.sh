@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t7510-signed-commit.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t7510-signed-commit.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t7510-signed-commit.sh). GPL-2.0, see LICENSE.
 
 test_description='signed commit tests'

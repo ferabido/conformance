@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-chunk.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-chunk.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-chunk.sh). GPL-2.0, see LICENSE.
 # Shell library for working with "chunk" files (commit-graph, midx, etc).
 

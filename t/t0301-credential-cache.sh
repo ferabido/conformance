@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t0301-credential-cache.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t0301-credential-cache.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t0301-credential-cache.sh). GPL-2.0, see LICENSE.
 
 test_description='credential-cache tests'

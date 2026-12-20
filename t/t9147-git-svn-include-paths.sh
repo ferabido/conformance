@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9147-git-svn-include-paths.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9147-git-svn-include-paths.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9147-git-svn-include-paths.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2013 Paul Walmsley - based on t9134 by Vitaly Shukela

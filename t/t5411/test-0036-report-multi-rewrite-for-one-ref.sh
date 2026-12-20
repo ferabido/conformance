@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0036-report-multi-rewrite-for-one-ref.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0036-report-multi-rewrite-for-one-ref.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/test-0036-report-multi-rewrite-for-one-ref.sh). GPL-2.0, see LICENSE.
 test_expect_success "setup git config for remote-tracking of special refs" '
 	(

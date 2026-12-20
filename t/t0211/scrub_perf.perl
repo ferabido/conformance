@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t0211/scrub_perf.perl
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t0211/scrub_perf.perl
 # (https://github.com/git/git/blob/v2.56.1/t/t0211/scrub_perf.perl). GPL-2.0, see LICENSE.
 #
 # Scrub the variable fields from the perf trace2 output to

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9130-git-svn-authors-file.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9130-git-svn-authors-file.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9130-git-svn-authors-file.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2008 Eric Wong

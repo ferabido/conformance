@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-bundle-uri-protocol.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-bundle-uri-protocol.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-bundle-uri-protocol.sh). GPL-2.0, see LICENSE.
 # Set up and run tests of the 'bundle-uri' command in protocol v2
 #

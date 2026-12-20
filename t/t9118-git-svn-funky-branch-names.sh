@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9118-git-svn-funky-branch-names.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9118-git-svn-funky-branch-names.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9118-git-svn-funky-branch-names.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2007 Eric Wong

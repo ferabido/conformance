@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3509-cherry-pick-merge-df.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3509-cherry-pick-merge-df.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3509-cherry-pick-merge-df.sh). GPL-2.0, see LICENSE.
 
 test_description='Test cherry-pick with directory/file conflicts'

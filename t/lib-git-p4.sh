@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-git-p4.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-git-p4.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-git-p4.sh). GPL-2.0, see LICENSE.
 #
 # Library code for git p4 tests

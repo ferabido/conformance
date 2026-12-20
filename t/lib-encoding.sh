@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-encoding.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-encoding.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-encoding.sh). GPL-2.0, see LICENSE.
 # Encoding helpers
 

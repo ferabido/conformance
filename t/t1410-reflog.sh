@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t1410-reflog.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t1410-reflog.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t1410-reflog.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2007 Junio C Hamano

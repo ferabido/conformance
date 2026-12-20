@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t8015-blame-diff-algorithm.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t8015-blame-diff-algorithm.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t8015-blame-diff-algorithm.sh). GPL-2.0, see LICENSE.
 
 test_description='git blame with specific diff algorithm'

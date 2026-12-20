@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-diff-alternative.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-diff-alternative.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-diff-alternative.sh). GPL-2.0, see LICENSE.
 # Helpers shared by the test scripts for diff algorithms (patience,
 # histogram, etc).

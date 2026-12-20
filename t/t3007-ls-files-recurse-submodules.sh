@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t3007-ls-files-recurse-submodules.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t3007-ls-files-recurse-submodules.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t3007-ls-files-recurse-submodules.sh). GPL-2.0, see LICENSE.
 
 test_description='Test ls-files recurse-submodules feature

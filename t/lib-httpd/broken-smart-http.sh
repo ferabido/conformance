@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-httpd/broken-smart-http.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-httpd/broken-smart-http.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-httpd/broken-smart-http.sh). GPL-2.0, see LICENSE.
 printf "Content-Type: text/%s\n" "html"
 echo

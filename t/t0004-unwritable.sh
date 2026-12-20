@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t0004-unwritable.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t0004-unwritable.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t0004-unwritable.sh). GPL-2.0, see LICENSE.
 
 test_description='detect unwritable repository and fail correctly'

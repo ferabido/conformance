@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 //
-// rgit-conformance: ported from git v2.56.1, path t/unit-tests/lib-oid.c
+// ferabido-conformance: ported from git v2.56.1, path t/unit-tests/lib-oid.c
 // (https://github.com/git/git/blob/v2.56.1/t/unit-tests/lib-oid.c).
 // GPL-2.0, see LICENSE.
 //
@@ -10,7 +10,7 @@
 
 #![allow(dead_code)]
 
-use rgit_hash::{HashKind, ObjectId};
+use ferabido_hash::{HashKind, ObjectId};
 
 /// The hash kinds a test runs with: both, or the one GIT_TEST_DEFAULT_HASH
 /// names (upstream `cl_setup_hash_algo`).
@@ -29,7 +29,7 @@ pub fn parse_any_oid(kind: HashKind, hex: &str) -> ObjectId {
 }
 
 /// A directory of loose-object placeholder files: `<dir>/<xx>/<rest>` for
-/// each id. rgit's loose store finds ids by file name alone (existence and
+/// each id. ferabido's loose store finds ids by file name alone (existence and
 /// prefix listing), so the files can stay empty. This stands in for the
 /// in-memory containers (oid-array, oidtree) the C tests fill.
 pub struct LooseIds {

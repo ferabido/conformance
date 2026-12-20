@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9168-git-svn-partially-globbed-names.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9168-git-svn-partially-globbed-names.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9168-git-svn-partially-globbed-names.sh). GPL-2.0, see LICENSE.
 test_description='git svn globbing refspecs with prefixed globs'
 . ./lib-git-svn.sh

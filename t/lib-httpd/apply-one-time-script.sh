@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-httpd/apply-one-time-script.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-httpd/apply-one-time-script.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-httpd/apply-one-time-script.sh). GPL-2.0, see LICENSE.
 
 # If "one-time-script" exists in $HTTPD_ROOT_PATH, run the script on the HTTP

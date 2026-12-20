@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5525-fetch-tagopt.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5525-fetch-tagopt.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5525-fetch-tagopt.sh). GPL-2.0, see LICENSE.
 
 test_description='tagopt variable affects "git fetch" and is overridden by commandline.'

@@ -1,19 +1,19 @@
 # unit — ported C unit tests
 
 Rust ports of git's C unit tests (`git/t/unit-tests/u-*.c`, git v2.56.1) that
-check behaviour of formats and algorithms rgit implements. They run against
-rgit's library crates, which are pulled from
-[rgit `main`](https://github.com/BaamStudios/rgit) as git dependencies. This
+check behaviour of formats and algorithms ferabido implements. They run against
+ferabido's library crates, which are pulled from
+[ferabido `main`](https://github.com/ferabido/ferabido) as git dependencies. This
 crate is GPL-2.0 like the tests it is derived from, is never published and is
-never part of rgit (rgit issue #8, ADR 0001).
+never part of ferabido (ferabido issue #8, ADR 0001).
 
 ```sh
 cd unit
-cargo test                 # uses the rgit main commit in the local Cargo.lock
-cargo update && cargo test # pick up the latest rgit main
+cargo test                 # uses the ferabido main commit in the local Cargo.lock
+cargo update && cargo test # pick up the latest ferabido main
 ```
 
-`Cargo.lock` is not committed: the tests always follow rgit `main`.
+`Cargo.lock` is not committed: the tests always follow ferabido `main`.
 
 ## Porting rules
 
@@ -25,28 +25,28 @@ cargo update && cargo test # pick up the latest rgit main
 - Same cases and expected values as upstream. The clar harness and C helpers
   (strbuf, test-lib) are replaced by plain Rust; note other deviations in the
   file header.
-- A file is ported when the rgit type it tests is on rgit `main`; until then it
-  stays in the "pending" table with the rgit issue that brings the type.
-- Implementation work on rgit may read these ports, but never git's C/Rust
-  implementation (rgit CLEANROOM.md).
+- A file is ported when the ferabido type it tests is on ferabido `main`; until then it
+  stays in the "pending" table with the ferabido issue that brings the type.
+- Implementation work on ferabido may read these ports, but never git's C/Rust
+  implementation (ferabido CLEANROOM.md).
 
 ## Status
 
 ### Ported
 
-| Upstream file | Port | rgit crate | Issue |
+| Upstream file | Port | ferabido crate | Issue |
 |---|---|---|---|
-| `u-hash.c` | `tests/u_hash.rs` | `rgit-hash` (`Hasher`, `HashKind`) | #11, #12 |
-| `u-oid-array.c` | `tests/u_oid_array.rs` | `rgit-odb` (`ObjectDatabase::all_objects` over several loose stores), `rgit-hash` (`ObjectId` order, `Prefix::cmp_oid` search) | #8 |
-| `u-oidmap.c` | `tests/u_oidmap.rs` | `rgit-hash` (`ObjectId` as `HashMap` key) | #8 |
-| `u-oidtree.c` | `tests/u_oidtree.rs` | `rgit-odb` (`ObjectDatabase::contains`, `resolve_prefix`); `insert_overwrites_data` not ported: rgit keeps no payload per id | #8, #32 |
-| `u-urlmatch-normalization.c` | `tests/u_urlmatch_normalization.rs` | `rgit-config` (`urlmatch::Url::parse`), `rgit-remote` (`url::parse_connect_url`); `length` not ported (rgit builds no normalized string); 45 checks rgit does not pass yet are listed in `KNOWN_GAPS` and skipped | #8, #159 |
-| `u-trailer.c` | `tests/u_trailer.rs` | `rgit-trailer` (`parse` without divider); the raw text of trailer lines is not checked (rgit keeps none) | #129, #407 |
-| `u-prio-queue.c` | `tests/u_prio_queue.rs` | `rgit-revwalk` (`PrioQueue`; LIFO mode from the start instead of clearing the compare function) | #266 |
-| `u-utf8-width.c` | `tests/u_utf8_width.rs` | `rgit-messages` (`width::display_width`, `display_width_raw`, `align`) | #266 |
-| `u-dir.c` (part) | `tests/u_dir.rs` | `rgit-pathspec` (`Pathspec::common_prefix`); `within_depth` pending, see below | #8, #106 |
+| `u-hash.c` | `tests/u_hash.rs` | `ferabido-hash` (`Hasher`, `HashKind`) | #11, #12 |
+| `u-oid-array.c` | `tests/u_oid_array.rs` | `ferabido-odb` (`ObjectDatabase::all_objects` over several loose stores), `ferabido-hash` (`ObjectId` order, `Prefix::cmp_oid` search) | #8 |
+| `u-oidmap.c` | `tests/u_oidmap.rs` | `ferabido-hash` (`ObjectId` as `HashMap` key) | #8 |
+| `u-oidtree.c` | `tests/u_oidtree.rs` | `ferabido-odb` (`ObjectDatabase::contains`, `resolve_prefix`); `insert_overwrites_data` not ported: ferabido keeps no payload per id | #8, #32 |
+| `u-urlmatch-normalization.c` | `tests/u_urlmatch_normalization.rs` | `ferabido-config` (`urlmatch::Url::parse`), `ferabido-remote` (`url::parse_connect_url`); `length` not ported (ferabido builds no normalized string); 45 checks ferabido does not pass yet are listed in `KNOWN_GAPS` and skipped | #8, #159 |
+| `u-trailer.c` | `tests/u_trailer.rs` | `ferabido-trailer` (`parse` without divider); the raw text of trailer lines is not checked (ferabido keeps none) | #129, #407 |
+| `u-prio-queue.c` | `tests/u_prio_queue.rs` | `ferabido-revwalk` (`PrioQueue`; LIFO mode from the start instead of clearing the compare function) | #266 |
+| `u-utf8-width.c` | `tests/u_utf8_width.rs` | `ferabido-messages` (`width::display_width`, `display_width_raw`, `align`) | #266 |
+| `u-dir.c` (part) | `tests/u_dir.rs` | `ferabido-pathspec` (`Pathspec::common_prefix`); `within_depth` pending, see below | #8, #106 |
 
-### Pending: ported once the rgit type exists
+### Pending: ported once the ferabido type exists
 
 | Upstream file | What it tests | Needs | Issue |
 |---|---|---|---|
@@ -64,7 +64,7 @@ cargo update && cargo test # pick up the latest rgit main
 
 ### Not ported
 
-C containers and helpers without an rgit counterpart; Rust's standard library
+C containers and helpers without a ferabido counterpart; Rust's standard library
 covers them.
 
 | Upstream file | Reason |
@@ -80,9 +80,9 @@ covers them.
 | `u-odb-inmemory.c` | git's in-memory object database internals |
 
 Single cases not ported (the rest of the file is): `u-oidtree.c`
-`insert_overwrites_data` (per-id payload of git's oidtree; rgit's prefix lookup
+`insert_overwrites_data` (per-id payload of git's oidtree; ferabido's prefix lookup
 stores ids only), `u-urlmatch-normalization.c` `length` (length of git's
-normalized URL string; rgit keeps the normalized URL as parts).
+normalized URL string; ferabido keeps the normalized URL as parts).
 
 Ports run every case with SHA-1 and SHA-256; `GIT_TEST_DEFAULT_HASH` limits
 them to one, as upstream. `tests/common/mod.rs` is the port of `lib-oid.c`.

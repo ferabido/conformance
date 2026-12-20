@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-parallel-checkout.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-parallel-checkout.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-parallel-checkout.sh). GPL-2.0, see LICENSE.
 # Helpers for tests invoking parallel-checkout
 

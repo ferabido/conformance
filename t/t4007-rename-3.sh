@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4007-rename-3.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4007-rename-3.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4007-rename-3.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2005 Junio C Hamano

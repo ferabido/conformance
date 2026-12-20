@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4135/make-patches
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4135/make-patches
 # (https://github.com/git/git/blob/v2.56.1/t/t4135/make-patches). GPL-2.0, see LICENSE.
 
 do_filename() {

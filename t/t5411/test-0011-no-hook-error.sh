@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0011-no-hook-error.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5411/test-0011-no-hook-error.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5411/test-0011-no-hook-error.sh). GPL-2.0, see LICENSE.
 # Refs of upstream : main(A)
 # Refs of workbench: main(A)  tags/v123

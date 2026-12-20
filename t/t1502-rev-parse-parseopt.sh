@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t1502-rev-parse-parseopt.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t1502-rev-parse-parseopt.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t1502-rev-parse-parseopt.sh). GPL-2.0, see LICENSE.
 
 test_description='test git rev-parse --parseopt'

@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/annotate-tests.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/annotate-tests.sh
 # (https://github.com/git/git/blob/v2.56.1/t/annotate-tests.sh). GPL-2.0, see LICENSE.
 # This file isn't used as a test script directly, instead it is
 # sourced from t8001-annotate.sh and t8002-blame.sh.

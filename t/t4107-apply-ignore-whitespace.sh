@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t4107-apply-ignore-whitespace.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t4107-apply-ignore-whitespace.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t4107-apply-ignore-whitespace.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2009 Giuseppe Bilotta

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5750-bundle-uri-parse.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5750-bundle-uri-parse.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5750-bundle-uri-parse.sh). GPL-2.0, see LICENSE.
 
 test_description="Test bundle-uri bundle_uri_parse_line()"

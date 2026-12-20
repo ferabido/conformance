@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t1000-read-tree-m-3way.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t1000-read-tree-m-3way.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t1000-read-tree-m-3way.sh). GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2005 Junio C Hamano

@@ -1,7 +1,7 @@
 #!/bin/sh
-# rgit-conformance: copied from git v2.56.1, path contrib/subtree/t/t7900-subtree.sh
+# ferabido-conformance: copied from git v2.56.1, path contrib/subtree/t/t7900-subtree.sh
 # (https://github.com/git/git/blob/v2.56.1/contrib/subtree/t/t7900-subtree.sh), changed
-# where marked '# rgit:'. GPL-2.0, see LICENSE.
+# where marked '# ferabido:'. GPL-2.0, see LICENSE.
 #
 # Copyright (c) 2012 Avery Pennaraum
 # Copyright (c) 2015 Alexey Shumkin
@@ -15,12 +15,12 @@ and push subcommands of git subtree.
 GIT_TEST_DEFAULT_INITIAL_BRANCH_NAME=main
 export GIT_TEST_DEFAULT_INITIAL_BRANCH_NAME
 
-# rgit: imported as t7999 into t/ next to test-lib.sh (upstream runs it from
+# ferabido: imported as t7999 into t/ next to test-lib.sh (upstream runs it from
 # contrib/subtree/t with TEST_DIRECTORY=$(pwd)/../../../t).
 . ./test-lib.sh
 . "$TEST_DIRECTORY"/lib-gpg.sh
 
-# rgit: the reference build does not install contrib/subtree. When the git
+# ferabido: the reference build does not install contrib/subtree. When the git
 # under test has no subtree command, run git-subtree.sh of the reference
 # source tree as git-subtree (what `make -C contrib/subtree` would build).
 if ! git subtree -h >/dev/null 2>&1 &&

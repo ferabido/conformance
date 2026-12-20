@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-shell-parser.pl
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-shell-parser.pl
 # (https://github.com/git/git/blob/v2.56.1/t/lib-shell-parser.pl). GPL-2.0, see LICENSE.
 # Copyright (c) 2021-2022 Eric Sunshine <sunshine@sunshineco.com>
 #

@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t1017-cat-file-remote-object-info.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t1017-cat-file-remote-object-info.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t1017-cat-file-remote-object-info.sh). GPL-2.0, see LICENSE.
 
 test_description='git cat-file --batch-command with remote-object-info command'

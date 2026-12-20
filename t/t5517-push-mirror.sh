@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t5517-push-mirror.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t5517-push-mirror.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t5517-push-mirror.sh). GPL-2.0, see LICENSE.
 
 test_description='pushing to a mirror repository'

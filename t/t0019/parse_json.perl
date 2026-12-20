@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t0019/parse_json.perl
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t0019/parse_json.perl
 # (https://github.com/git/git/blob/v2.56.1/t/t0019/parse_json.perl). GPL-2.0, see LICENSE.
 use strict;
 use warnings;

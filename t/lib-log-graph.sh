@@ -1,4 +1,4 @@
-# rgit-conformance: copied unchanged from git v2.56.1, path t/lib-log-graph.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/lib-log-graph.sh
 # (https://github.com/git/git/blob/v2.56.1/t/lib-log-graph.sh). GPL-2.0, see LICENSE.
 # Helps shared by the test scripts for comparing log graphs.
 

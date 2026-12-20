@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t9109-git-svn-multi-glob.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t9109-git-svn-multi-glob.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t9109-git-svn-multi-glob.sh). GPL-2.0, see LICENSE.
 # Copyright (c) 2007 Eric Wong
 test_description='git svn globbing refspecs'

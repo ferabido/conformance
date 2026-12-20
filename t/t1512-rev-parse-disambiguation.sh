@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t1512-rev-parse-disambiguation.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t1512-rev-parse-disambiguation.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t1512-rev-parse-disambiguation.sh). GPL-2.0, see LICENSE.
 
 test_description='object name disambiguation

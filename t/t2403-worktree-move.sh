@@ -1,5 +1,5 @@
 #!/bin/sh
-# rgit-conformance: copied unchanged from git v2.56.1, path t/t2403-worktree-move.sh
+# ferabido-conformance: copied unchanged from git v2.56.1, path t/t2403-worktree-move.sh
 # (https://github.com/git/git/blob/v2.56.1/t/t2403-worktree-move.sh). GPL-2.0, see LICENSE.
 
 test_description='test git worktree move, remove, lock and unlock'
